@@ -75,6 +75,7 @@ export const PickerControl = ({ kind, ...props }: PickerControlProps) => (
       min={props.nativeMin}
       max={props.nativeMax}
       disabled={props.disabled}
+      readOnly={props.readOnly}
       onChange={props.onNativeChange}
     />
   </div>
