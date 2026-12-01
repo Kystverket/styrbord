@@ -3,4 +3,14 @@
   .tag:not([data-size='sm']) {
     font-weight: var(--ds-font-weight-regular);
   }
+
+  /*
+   * The text is --ds-font-size-3, which scales with data-size (on the tag or
+   * inherited from an ancestor). The icon is one step up, so it scales with it:
+   * sm 14px, md 16px, lg 18px.
+   */
+  .tag .icon > * {
+    --icon-size: var(--ds-font-size-4);
+    --icon-font-size: var(--ds-font-size-4);
+  }
 }

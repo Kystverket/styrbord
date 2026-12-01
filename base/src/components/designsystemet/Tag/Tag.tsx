@@ -25,7 +25,8 @@ const Tag = ({ radius = 'md', icon, children, className = '', ...props }: TagPro
   return (
     <DsTag className={classNames.join(' ')} style={styles} {...props}>
       {icon && (
-        <span aria-hidden style={{ marginInlineEnd: 'var(--ds-size-1)' }}>
+        <span aria-hidden className={classes.icon} style={{ marginInlineEnd: 'var(--ds-size-1)' }}>
+          {/* Tag.module.css overrides this size so the icon follows the tag's data-size */}
           <Icon material={icon} size="2xs" />
         </span>
       )}
