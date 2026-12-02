@@ -25,6 +25,17 @@ function getSizeClass(size: SideSheetSize): string {
   return fixedSizeClass[size] ?? classes['size-md'];
 }
 
+/**
+ * `--side-sheet-width` held within `minWidth`/`maxWidth`, or `undefined` when neither is set.
+ * `maxWidth` wins if they conflict, matching the resize handle's bounds.
+ */
+function getLimitedWidth(minWidth: number | undefined, maxWidth: number | undefined): string | undefined {
+  let width = 'var(--side-sheet-width)';
+  if (minWidth !== undefined) width = `max(${minWidth}px, ${width})`;
+  if (maxWidth !== undefined) width = `min(${width}, ${maxWidth}px)`;
+  return minWidth === undefined && maxWidth === undefined ? undefined : width;
+}
+
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -129,6 +140,8 @@ const SideSheetRoot = forwardRef<HTMLElement, SideSheetProps>(function SideSheet
     placement = 'right',
     size = 'md',
     allowResize = false,
+    minWidth,
+    maxWidth,
     pinnable = false,
     pinned: pinnedProp,
     defaultPinned = false,
@@ -187,6 +200,7 @@ const SideSheetRoot = forwardRef<HTMLElement, SideSheetProps>(function SideSheet
   const [resizing, setResizing] = useState(false);
   useEffect(() => setResizedWidth(null), [size]);
   const showResizeHandle = allowResize && open && !isPhone;
+  const limitedWidth = allowResize && !isPhone ? getLimitedWidth(minWidth, maxWidth) : undefined;
 
   const previousFocusRef = useRef<Element | null>(null);
 
@@ -246,6 +260,9 @@ const SideSheetRoot = forwardRef<HTMLElement, SideSheetProps>(function SideSheet
     // Inline, so it beats the size class without touching any other CSS. `.push.closed` sets
     // `width: 0 !important`, so this can't hold a closed sheet open.
     ...(allowResize && resizedWidth !== null && { '--side-sheet-width': `${resizedWidth}px` }),
+    // Pulls a `size` outside `minWidth`/`maxWidth` into range. On `width` rather than as
+    // min-width/max-width, so `.push.closed`'s `width: 0 !important` still closes the sheet.
+    ...(limitedWidth && { width: limitedWidth }),
   } as React.CSSProperties;
 
   function getPinIcon() {
@@ -346,6 +363,8 @@ const SideSheetRoot = forwardRef<HTMLElement, SideSheetProps>(function SideSheet
             sheetRef={sheetRef}
             placement={placement}
             pinned={isPinned}
+            minWidth={minWidth}
+            maxWidth={maxWidth}
             onResize={setResizedWidth}
             onResizingChange={setResizing}
             onReset={() => setResizedWidth(null)}

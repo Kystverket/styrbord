@@ -18,6 +18,17 @@ export interface SideSheetProps {
    */
   allowResize?: boolean;
   /**
+   * With `allowResize`: the narrowest the user can make the sheet, in px. A starting `size` below
+   * it is widened to it. Never more than `maxWidth`. Default: `320`.
+   */
+  minWidth?: number;
+  /**
+   * With `allowResize`: the widest the user can make the sheet, in px. A starting `size` above it
+   * is narrowed to it. The sheet is also never wider than 80 % of the nearest `SideSheet.Layout`
+   * when pinned, or of the viewport otherwise. Default: no limit beyond that.
+   */
+  maxWidth?: number;
+  /**
    * Show a pin button in the header that lets the user toggle overlay/push.
    * Default: `false`.
    */

@@ -223,6 +223,38 @@ export const Resizable: StoryFn<typeof SideSheet> = (args) => {
 Resizable.storyName = 'Justerbar bredde';
 Resizable.args = { allowResize: true };
 
+export const ResizableInWrapper: StoryFn<typeof SideSheet> = (args) => {
+  const [open, setOpen] = useState(true);
+  const [pinned, setPinned] = useState(true);
+
+  return (
+    <SideSheet.Layout style={{ height: '100%' }}>
+      <PageContent onOpen={() => setOpen(true)} />
+      {/* The app's own cell around the sheet, e.g. a slot the sheet is portalled into. It is
+          exactly as wide as the sheet, so the bounds are measured on SideSheet.Layout instead. */}
+      <div style={{ display: 'flex', flexShrink: 0 }}>
+        <SideSheet
+          {...args}
+          open={open}
+          onClose={() => setOpen(false)}
+          title="Grenser for bredde"
+          pinnable
+          pinned={pinned}
+          onPinnedChange={setPinned}
+        >
+          <Paragraph>
+            Panelet ligger i en egen celle inne i <code>SideSheet.Layout</code>, og har{' '}
+            <code>minWidth=&#123;400&#125;</code> og <code>maxWidth=&#123;800&#125;</code>. Det kan dras mellom 400 og
+            800 px, men aldri bredere enn 80 % av layouten.
+          </Paragraph>
+        </SideSheet>
+      </div>
+    </SideSheet.Layout>
+  );
+};
+ResizableInWrapper.storyName = 'Justerbar bredde med grenser';
+ResizableInWrapper.args = { allowResize: true, minWidth: 400, maxWidth: 800 };
+
 export const LeftPlacement: StoryFn<typeof SideSheet> = (args) => {
   const [open, setOpen] = useState(false);
 
