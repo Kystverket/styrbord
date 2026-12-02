@@ -116,6 +116,7 @@
     "invalidFormat": "Invalid time. Enter the time as hh:mm or hhmm",
     "invalidTime": "This time does not exist. Check the hours and minutes",
     "open": "Open time picker",
+    "outsideRange": "The time must be between {{min}} and {{max}}",
     "placeholder": "hh:mm"
   }
 }
