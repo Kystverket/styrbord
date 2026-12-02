@@ -1,0 +1,188 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-12);
+  color: var(--ds-color-neutral-text-default);
+  font-family: var(--ds-font-family);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-2);
+}
+
+.category {
+  color: var(--ds-color-neutral-text-subtle);
+  font-size: var(--ds-body-sm-font-size);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-size-3);
+}
+
+.intro {
+  max-width: 70ch;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-size-4);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-size-2);
+}
+
+/* Pills, not radio buttons: the selected one is shown by its fill alone. The input stays for keyboard and
+   screen readers, just out of sight. */
+.pills :global(.ds-chip):has(input) {
+  padding-inline-start: var(--dsc-chip-padding-inline);
+}
+
+.pills :global(.ds-chip) > input {
+  opacity: 0;
+  pointer-events: none;
+}
+.example {
+  border: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+  border-radius: var(--ds-border-radius-lg);
+  overflow: hidden;
+}
+
+/* `data-color-scheme` is set here, so the tokens below resolve to the scheme of the preview, not of the page. */
+/* Left-aligned at full width, like Storybook's own canvas; centred only vertically. */
+.preview {
+  display: grid;
+  align-content: center;
+  min-height: 14rem;
+  padding: var(--ds-size-8) var(--ds-size-6);
+  background: var(--ds-color-neutral-background-default);
+  color: var(--ds-color-neutral-text-default);
+  overflow: auto;
+}
+
+.preview > * {
+  max-width: 100%;
+}
+
+.frame {
+  width: 100%;
+}
+
+/* Narrowed ("Mobilbredde"): the example sits at the left with a drag handle to its right. The story renders in
+   the page, not an iframe, so the layout and container queries respond to the width — media queries still see
+   the browser window. */
+.preview[data-resizable] {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+  /* The space the example doesn't use: dark and hatched, so it reads as outside the viewport. */
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ds-color-neutral-surface-active) 0 var(--ds-size-2),
+    var(--ds-color-neutral-border-subtle) var(--ds-size-2) var(--ds-size-4)
+  );
+}
+
+/* `border-box`, so the width shown is the width the example gets, padding included — like a viewport. */
+.preview[data-resizable] > .frame {
+  flex: none;
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  padding: var(--ds-size-8) var(--ds-size-4);
+  background: var(--ds-color-neutral-background-default);
+  container-type: inline-size;
+}
+
+.handle {
+  flex: none;
+  position: relative;
+  width: var(--ds-size-4);
+  cursor: ew-resize;
+  touch-action: none;
+  border-radius: var(--ds-border-radius-full);
+}
+
+/* The grip: a short bar in the middle. */
+.handle::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--ds-size-1);
+  height: var(--ds-size-10);
+  translate: -50% -50%;
+  border-radius: var(--ds-border-radius-full);
+  background: var(--ds-color-neutral-border-strong);
+}
+
+.handle:hover {
+  background: var(--ds-color-neutral-background-default);
+}
+
+.handle:focus-visible {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+}
+
+.width {
+  margin-inline-end: auto;
+  align-self: center;
+  padding-inline: var(--ds-size-2);
+  color: var(--ds-color-neutral-text-subtle);
+  font-size: var(--ds-body-sm-font-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.toolbar button[aria-pressed='true'] {
+  background: var(--ds-color-neutral-surface-tinted);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-size-2);
+  padding: var(--ds-size-1) var(--ds-size-2);
+  border-top: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+  background: var(--ds-color-neutral-background-tinted);
+}
+
+.code {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.codeContent {
+  align-self: stretch;
+}
+
+/* Storybook's Source block brings its own margin. */
+.codeContent > * {
+  margin: 0 !important;
+}
+
+.codeContent[data-collapsed] {
+  max-height: 22rem;
+  overflow: hidden;
+}
+
+.codeContent[data-collapsed][data-overflowing] {
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+}
+
+.codeSkeleton {
+  align-self: stretch;
+  border-radius: var(--ds-border-radius-md);
+}
+
+.codeToggle {
+  margin-top: calc(var(--ds-size-2) * -1);
+}

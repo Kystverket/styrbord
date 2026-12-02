@@ -29,6 +29,11 @@ const meta: Meta<typeof Avatar> = {
       alignItems: 'center',
       flexWrap: 'wrap',
     },
+    docs: {
+      description: {
+        component: '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/avatar/overview)',
+      },
+    },
   },
 };
 

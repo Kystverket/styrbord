@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/react-vite';
 import { themes } from 'storybook/theming';
 import StyrbordDecorator from '../storybook/styrbordDecorator';
 import { transformSource } from '../storybook/sourceTransform';
+import DocsPage from '../storybook/DocsPage/DocsPage';
 
 import '../storybook/storybook-style.scss';
 
@@ -52,6 +53,7 @@ const preview: Preview = {
   parameters: {
     docs: {
       theme: themes.light,
+      page: DocsPage,
       // Show each story as written, with its args filled in. See sourceTransform.ts.
       source: { transform: transformSource },
     },
