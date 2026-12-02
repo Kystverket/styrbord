@@ -10,6 +10,14 @@ export function useSideSheetLayoutContext() {
 }
 
 /**
+ * The nearest `SideSheet.Layout` element around `el` in the DOM. Looked up in the DOM rather than
+ * through context, so that a sheet portalled into a wrapper inside the Layout still finds it.
+ */
+export function findSideSheetLayout(el: Element): HTMLElement | null {
+  return el.closest<HTMLElement>(`.${classes.layout}`);
+}
+
+/**
  * Required wrapper when using `pinnable` or `defaultPinned`.
  *
  * Renders as a flex container so that a pinned SideSheet takes a fixed width
