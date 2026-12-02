@@ -34,10 +34,9 @@
   gap: var(--ds-size-4);
 }
 
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ds-size-2);
+/* Unpicked pills are white, like the surface they sit on, so only the picked one stands out. */
+.pills :global(.ds-chip) {
+  --dsc-chip-background: var(--ds-color-neutral-background-default);
 }
 
 /* Pills, not radio buttons: the selected one is shown by its fill alone. The input stays for keyboard and
@@ -50,6 +49,7 @@
   opacity: 0;
   pointer-events: none;
 }
+
 .example {
   border: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
   border-radius: var(--ds-border-radius-lg);

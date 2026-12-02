@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { ArgTypes, Description, DocsContext, Source, Story, Unstyled, useOf } from '@storybook/addon-docs/blocks';
-import { Button, ChipRadio, Heading, Icon, Skeleton, Tag } from '~/main';
+import { Button, ChipRadio, Heading, Icon, IconButton, Skeleton, Surface, Tag } from '~/main';
 import type { DataColor } from '~/main';
 import type { CSFFile, PreparedStory } from 'storybook/internal/types';
 import { storyCode, type StoryCode } from '../sourceTransform';
@@ -75,12 +75,23 @@ const DocsPage = () => {
 
         {story && (
           <section className={classes.section}>
-            <Heading level={2} data-size="md">
+            {/* <Heading level={2} data-size="md">
               Eksempler
-            </Heading>
+            </Heading> */}
 
             {stories.length > 1 && (
-              <div className={classes.pills} role="radiogroup" aria-label="Eksempler">
+              <Surface
+                horizontal
+                wrap
+                gap={2}
+                p={2}
+                data-color="neutral"
+                data-color-variant="default"
+                radius="lg"
+                className={classes.pills}
+                role="radiogroup"
+                aria-label="Eksempler"
+              >
                 {stories.map(({ id, name: storyName }) => (
                   <ChipRadio
                     key={id}
@@ -88,12 +99,13 @@ const DocsPage = () => {
                     value={id}
                     checked={id === story.id}
                     onChange={() => select(id)}
+                    data-color={id === story.id ? 'primary' : 'neutral'}
                     data-size="md"
                   >
                     {storyName}
                   </ChipRadio>
                 ))}
-              </div>
+              </Surface>
             )}
 
             <div className={classes.example}>
@@ -124,6 +136,17 @@ const DocsPage = () => {
                   <Icon material={colorScheme === 'dark' ? 'light_mode' : 'dark_mode'} size="xs" />
                   {colorScheme === 'dark' ? 'Lyst tema' : 'Mørkt tema'}
                 </Button>
+                {/* The docs page renders in Storybook's preview iframe: `_top` navigates the manager, not the frame. */}
+                <IconButton
+                  variant="ghost"
+                  size="sm"
+                  href={`./?path=/story/${story.id}`}
+                  target="_top"
+                  aria-label="Åpne i canvas"
+                  tooltip="Åpne i canvas"
+                >
+                  <Icon material="open_in_new" size="xs" />
+                </IconButton>
               </div>
             </div>
 
