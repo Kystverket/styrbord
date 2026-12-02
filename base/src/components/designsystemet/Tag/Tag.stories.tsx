@@ -146,6 +146,30 @@ export const WithIcon: Story = {
   },
 };
 
+/** The icon follows the tag's size, whether `data-size` is set on the tag or inherited from an ancestor. */
+export const WithIconSizes: StoryFn<typeof Tag> = ({ ...rest }) => {
+  return (
+    <Surface gap={4}>
+      <Surface horizontal wrap gap={2} align="center">
+        {sizes.map((size) => (
+          <Tag key={size} icon="calendar_month" data-size={size} {...rest}>
+            data-size=&quot;{size}&quot;
+          </Tag>
+        ))}
+      </Surface>
+      <Surface horizontal wrap gap={2} align="center">
+        {sizes.map((size) => (
+          <div key={size} data-size={size}>
+            <Tag icon="calendar_month" {...rest}>
+              arvet {size}
+            </Tag>
+          </div>
+        ))}
+      </Surface>
+    </Surface>
+  );
+};
+
 export const PlainBackground: Story = {
   args: {
     children: 'Status',
