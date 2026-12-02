@@ -108,6 +108,17 @@ export const usePickerText = ({
       const key = kind.pattern.test(trimmed) ? kind.invalidValueKey : 'invalidFormat';
       return { parsed: undefined, error: t(`${kind.ns}.${key}`) };
     }
+    // A time range whose min is after its max runs over midnight (22:00–02:00), as on a native time
+    // input: anything from min onwards or up to max is fine.
+    if (kind.nativeType === 'time' && min && max && kind.compare(min, max) > 0) {
+      if (kind.compare(parsed, min) < 0 && kind.compare(parsed, max) > 0) {
+        return {
+          parsed: undefined,
+          error: t('timePicker.outsideRange', { min: kind.format(min), max: kind.format(max) }),
+        };
+      }
+      return { parsed, error: undefined };
+    }
     if (min && kind.compare(parsed, min) < 0) {
       return { parsed: undefined, error: t(`${kind.ns}.beforeMin`, { [kind.limitParam]: kind.format(min) }) };
     }

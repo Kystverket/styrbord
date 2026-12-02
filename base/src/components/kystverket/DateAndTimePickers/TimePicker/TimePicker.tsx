@@ -27,7 +27,10 @@ export interface TimePickerProps {
   onChange?: (date: Date | undefined) => void;
   /** Only the time of day is compared. */
   minTime?: Date;
-  /** Only the time of day is compared. */
+  /**
+   * Only the time of day is compared. A `maxTime` before `minTime` makes a range over midnight:
+   * 22:00 to 02:00 accepts 23:00 and 01:00.
+   */
   maxTime?: Date;
   disabled?: boolean;
   readOnly?: boolean;
