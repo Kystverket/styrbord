@@ -108,6 +108,8 @@ const DocsPage = () => {
               </Surface>
             )}
 
+            <Description of={story.moduleExport} />
+
             <div className={classes.example}>
               <div
                 ref={previewRef}

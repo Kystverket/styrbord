@@ -110,7 +110,8 @@
   width: var(--ds-size-4);
   cursor: ew-resize;
   touch-action: none;
-  border-radius: var(--ds-border-radius-full);
+  border-radius: 0 var(--ds-border-radius-full) var(--ds-border-radius-full) 0;
+  transition: background 50ms;
 }
 
 /* The grip: a short bar in the middle. */
@@ -126,6 +127,7 @@
 }
 
 .handle:hover {
+  transition: background 40ms;
   background: var(--ds-color-neutral-background-default);
 }
 
@@ -172,6 +174,14 @@
 /* Storybook's Source block brings its own margin. */
 .codeContent > * {
   margin: 0 !important;
+}
+
+/* The copy button floats in the bottom corner instead of taking a column beside the code. */
+.codeContent :global(.docblock-source) > :has(> button) {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  z-index: 1;
 }
 
 .codeContent[data-collapsed] {
