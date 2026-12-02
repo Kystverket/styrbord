@@ -70,6 +70,13 @@
       -1px 1px 0 #000,
       1px 1px 0 #000; /* Creates a 1px border by casting shadows in 4 diagonals */
   }
+  // The initials, trimmed to cap height and baseline so the flex centring centres the letters themselves.
+  // Browsers without `text-box` keep Designsystemet's centring.
+  .text {
+    line-height: normal;
+    text-box: trim-both cap alphabetic;
+  }
+
   // Sizes — set Designsystemet's own variables, which size the avatar and its initials
 
   .sizexs {

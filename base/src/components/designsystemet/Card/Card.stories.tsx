@@ -10,6 +10,13 @@ const meta = {
   component: Card,
   decorators: [StyrbordDecorator],
   tags: ['autodocs', 'ds-override'],
+  parameters: {
+    docs: {
+      description: {
+        component: '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/card/overview)',
+      },
+    },
+  },
   argTypes: {
     variant: {
       options: ['default', 'tinted'],

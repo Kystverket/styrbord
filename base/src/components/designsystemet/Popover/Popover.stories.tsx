@@ -1,5 +1,5 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Fragment, useEffect, useId, useState } from 'react';
 
 import { Popover, Paragraph, Button, Surface, Icon } from '~/main';
@@ -55,7 +55,8 @@ export default {
     const button = canvas.getByRole('button');
     await userEvent.click(button);
     const popover = ctx.canvasElement.querySelector('[popover]');
-    await expect(popover).toBeVisible();
+    // The popover opens a tick after the click, not during it.
+    await waitFor(() => expect(popover).toBeVisible());
   },
 } satisfies Meta;
 

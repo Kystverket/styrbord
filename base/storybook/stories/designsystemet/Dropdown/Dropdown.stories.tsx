@@ -1,6 +1,6 @@
 import { Dropdown, Button, Icon } from '~/main';
 import type { Meta, StoryFn } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Fragment, useId, useState } from 'react';
 import { styrbordSemanticColors } from '@kystverket/styrbord-tokens/colors';
 
@@ -29,7 +29,7 @@ export default {
     },
     docs: {
       description: {
-        component: '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/select/overview)',
+        component: '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/dropdown/overview)',
       },
     },
   },
@@ -44,7 +44,8 @@ export default {
     const button = within(ctx.canvasElement).getByRole('button');
     await userEvent.click(button);
     const dropdown = ctx.canvasElement.querySelector('[popover]');
-    await expect(dropdown).toBeVisible();
+    // The popover opens a tick after the click, not during it.
+    await waitFor(() => expect(dropdown).toBeVisible());
   },
 } satisfies Meta;
 

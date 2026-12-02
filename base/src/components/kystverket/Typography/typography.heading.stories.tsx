@@ -10,6 +10,13 @@ const meta = {
   component: Heading,
   decorators: [StyrbordDecorator],
   tags: ['autodocs', 'ds-override'],
+  parameters: {
+    docs: {
+      description: {
+        component: '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/heading/overview)',
+      },
+    },
+  },
   argTypes: {},
 } satisfies Meta<typeof Heading>;
 

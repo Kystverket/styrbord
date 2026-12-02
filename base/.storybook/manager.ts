@@ -4,6 +4,13 @@ import StyrbordTheme from './StyrbordTheme';
 
 addons.setConfig({
   theme: StyrbordTheme,
+  sidebar: {
+    filters: {
+      // A component with a docs page shows its examples there (DocsPage), so the sidebar links only to the page.
+      // Stories without one stay listed, or they could not be reached at all.
+      patterns: (item) => item.type !== 'story' || !item.tags?.includes('autodocs'),
+    },
+  },
   tagBadges: [
     {
       tags: 'ds-override',
@@ -13,7 +20,7 @@ addons.setConfig({
         fgColor: '#4aa4e7',
       },
       display: {
-        sidebar: ['component'],
+        sidebar: ['component', 'docs'],
         toolbar: false,
       },
     },
@@ -25,7 +32,7 @@ addons.setConfig({
         fgColor: '#e7a44a',
       },
       display: {
-        sidebar: ['component'],
+        sidebar: ['component', 'docs'],
         toolbar: false,
       },
     },
@@ -37,7 +44,7 @@ addons.setConfig({
         fgColor: '#800000',
       },
       display: {
-        sidebar: ['component', 'group'],
+        sidebar: ['component', 'group', 'docs'],
         toolbar: false,
       },
     },
@@ -49,7 +56,7 @@ addons.setConfig({
         fgColor: '#000667',
       },
       display: {
-        sidebar: ['component'],
+        sidebar: ['component', 'docs'],
         toolbar: false,
       },
     },
@@ -61,7 +68,7 @@ addons.setConfig({
         fgColor: '#ffffff',
       },
       display: {
-        sidebar: ['component'],
+        sidebar: ['component', 'docs'],
         toolbar: false,
       },
     },

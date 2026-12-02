@@ -89,13 +89,13 @@ Noe brukeren bør vite, men som ikke stopper hen (for eksempel at et navn allere
 
 ## Dato og klokkeslett
 
-Start med hva tjenesten trenger å vite, og be ikke om mer presisjon enn det. Nettleserens egne felt er
-nesten alltid bedre enn en egenutviklet datovelger.
+Start med hva tjenesten trenger å vite, og be ikke om mer presisjon enn det. Bruk Styrbords datofelt framfor en
+egenutviklet datovelger.
 
 | Behov                                       | Løsning                                                                                                           |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Dato brukeren kan (fødselsdato, utløpsdato) | Tre `TextInput` for dag, måned og år i en `Fieldset`, med `inputMode="numeric"` og `autoComplete="bday-day"` osv. |
-| Dato i nær fortid eller framtid             | `Datepicker` (nettleserens `type="date"`)                                                                         |
+| Dato i nær fortid eller framtid             | `Datepicker`                                                                                                      |
 | Start- og sluttdato                         | To `Datepicker` i riktig rekkefølge. Valider at slutt ikke er før start, og si hvordan feilen rettes              |
 | Klokkeslett eller tidsrom                   | `TimePicker`, eller to merket «Fra kl.» og «Til kl.»                                                              |
 | Omtrentlig tidspunkt                        | `Select` for måned og år                                                                                          |
@@ -103,8 +103,14 @@ nesten alltid bedre enn en egenutviklet datovelger.
 | Relativt tidspunkt (påminnelse)             | `Select` med for eksempel «1 time før», «1 dag før»                                                               |
 
 - Ikke bruk `type="number"` til dag, måned eller år: tallfelt har piler og validering som ikke passer.
-- Formatet i `type="date"` følger operativsystemet, ikke språket på siden. Vis gjerne valgt dato med ord, eller
-  be om bekreftelse før lagring, når datoen er viktig.
+- `Datepicker`, `TimePicker` og `DateTimePicker` er tekstfelt med fast format (`dd.mm.åååå`, `tt:mm`), uavhengig
+  av operativsystemet. Brukeren kan skrive med eller uten skilletegn (`24122026`, `1430`), og knappen i feltet
+  åpner nettleserens egen velger (for klokkeslett bare der nettleseren har en). Ugyldig format, en dato som ikke
+  finnes og verdier utenfor `minDate`/`maxDate` (`minTime`/`maxTime` i `TimePicker`) får innebygde feilmeldinger
+  når feltet mister fokus. `onChange` får da `undefined`.
+- Egen `error` erstatter de innebygde meldingene. Bruk den til regler komponenten ikke kjenner, som at sluttdato
+  ikke er før startdato.
+- `maxTime` før `minTime` i `TimePicker` gir et tidsrom over midnatt: 22:00–02:00 godtar både 23:00 og 01:00.
 
 ## Knapper og oppsett
 

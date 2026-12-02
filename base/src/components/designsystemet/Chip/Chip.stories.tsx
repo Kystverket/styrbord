@@ -2,99 +2,9 @@ import { Surface, Chip, ChipButtonProps } from '~/main';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { styrbordPaletteColors, styrbordSemanticColors } from '@kystverket/styrbord-tokens/colors';
 
-const chipVariants = ['Radio', 'Checkbox', 'Removable', 'Button'] as const;
-
-type ChipVariant = (typeof chipVariants)[number];
-
-type ChipStoryArgs = {
-  variant: ChipVariant;
-  label: string;
-  color: ChipColor;
-  disabled: boolean;
-};
-
 type ChipColor = NonNullable<ChipButtonProps['data-color']>;
 
 const chipColors: ChipColor[] = [...styrbordSemanticColors, ...styrbordPaletteColors];
-const sizes = ['sm', 'md', 'lg'] as const;
-
-const defaultVariantArgs: ChipStoryArgs = {
-  variant: 'Radio',
-  label: 'Nynorsk',
-  color: 'none',
-  disabled: false,
-};
-
-const variantArgTypes = {
-  variant: {
-    control: { type: 'select' as const },
-    options: chipVariants,
-  },
-  label: {
-    control: { type: 'text' as const },
-  },
-  color: {
-    control: { type: 'select' as const },
-    description: 'Subtle is mainly used for Removable variant',
-    options: chipColors,
-  },
-  disabled: {
-    control: { type: 'boolean' as const },
-  },
-};
-
-const renderChip = (
-  variant: ChipVariant,
-  label: string,
-  size?: 'sm' | 'md' | 'lg',
-  color?: ChipColor,
-  disabled?: boolean,
-) => {
-  switch (variant) {
-    case 'Radio': {
-      return (
-        <Chip.Radio
-          data-size={size}
-          data-color={color}
-          disabled={disabled}
-          name="preview-radio"
-          value={size ?? 'preview'}
-          defaultChecked
-        >
-          {label}
-        </Chip.Radio>
-      );
-    }
-    case 'Checkbox': {
-      return (
-        <Chip.Checkbox
-          data-size={size}
-          data-color={color}
-          disabled={disabled}
-          name="preview-checkbox"
-          value={size ?? 'preview'}
-          defaultChecked
-        >
-          {label}
-        </Chip.Checkbox>
-      );
-    }
-    case 'Removable': {
-      return (
-        <Chip.Removable data-size={size} data-color={color} disabled={disabled} aria-label={`Slett ${label}`}>
-          {label}
-        </Chip.Removable>
-      );
-    }
-    case 'Button': {
-      return (
-        <Chip.Button data-size={size} data-color={color} disabled={disabled}>
-          {label}
-        </Chip.Button>
-      );
-    }
-  }
-};
 
 const meta = {
   title: 'Components/Form/Chip',
@@ -112,44 +22,43 @@ const meta = {
 
 export default meta;
 
-type Story = StoryObj<ChipStoryArgs>;
+type Story = StoryObj<typeof Chip.Radio>;
 
 export const Preview: Story = {
-  render: ({ variant, label, color, disabled }) => renderChip(variant, label, 'md', color, disabled),
-  args: defaultVariantArgs,
-  argTypes: variantArgTypes,
+  render: (args) => <Chip.Radio {...args}>Nynorsk</Chip.Radio>,
+  args: {
+    name: 'preview',
+    value: 'nynorsk',
+    defaultChecked: true,
+  },
 };
 
-/**
- * Go into the story itself to have an option to switch between variants
- */
 export const Sizes: Story = {
-  render: ({ variant, label, disabled }) => (
+  render: () => (
     <Surface gap={2}>
-      {sizes.map((size) => {
-        return (
-          <span key={size}>{renderChip(variant, `${label} ${size.toUpperCase()}`, size, undefined, disabled)}</span>
-        );
-      })}
+      <Chip.Radio data-size="sm" name="sizes" value="sm" defaultChecked>
+        Nynorsk SM
+      </Chip.Radio>
+      <Chip.Radio data-size="md" name="sizes" value="md">
+        Nynorsk MD
+      </Chip.Radio>
+      <Chip.Radio data-size="lg" name="sizes" value="lg">
+        Nynorsk LG
+      </Chip.Radio>
     </Surface>
   ),
-  args: defaultVariantArgs,
-  argTypes: variantArgTypes,
 };
 
 export const Colors: Story = {
-  render: ({ variant, label, disabled }) => (
+  render: () => (
     <Surface gap={2}>
-      {chipColors.map((color) => {
-        return <span key={color}>{renderChip(variant, `${label} ${color}`, 'md', color, disabled)}</span>;
-      })}
+      {chipColors.map((color) => (
+        <Chip.Checkbox key={color} data-color={color} name="colors" value={color} defaultChecked>
+          {color}
+        </Chip.Checkbox>
+      ))}
     </Surface>
   ),
-  args: {
-    ...defaultVariantArgs,
-    label: '',
-  },
-  argTypes: variantArgTypes,
   parameters: {
     customStyles: {
       display: 'grid',

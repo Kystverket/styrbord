@@ -1,4 +1,4 @@
-import { FC, useContext } from 'react';
+import { FC, ReactNode, useContext } from 'react';
 import { Avatar as DsAvatar, AvatarProps as DsAvatarProps, MergeRight, Tooltip } from '@digdir/designsystemet-react';
 import BoringAvatar from 'boring-avatars';
 import classes from './Avatar.module.scss';
@@ -115,17 +115,23 @@ export const Avatar: FC<AvatarProps> = ({
     <BoringAvatar variant={autoMode} name={seedAutoFrom ?? ''} colors={boringColors} size="100%" square />
   ) : null;
 
+  // Text gets its own box so the CSS can trim it to cap height and centre that: Designsystemet renders it as bare
+  // text in a flex container, which centres the font's em box and leaves the letters off-centre.
+  const asText = (node: ReactNode) =>
+    typeof node === 'string' || typeof node === 'number' ? <span className={classes.text}>{node}</span> : node;
+
   if (isBoring && children) {
     content = (
       <>
-        <div className={classes.boringChildren}>{children}</div>
+        <div className={classes.boringChildren}>{asText(children)}</div>
         {boringAvatar}
       </>
     );
   } else if (isBoring && !children) {
     content = boringAvatar;
   } else {
-    content = children;
+    // Designsystemet falls back to `initials` when there are no children; wrap those too.
+    content = asText(children ?? rest.initials);
   }
 
   // Only wrap when the check overlay is used, so .ds-avatar stays a direct child of e.g. AvatarStack's <li>
