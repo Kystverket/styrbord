@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.21.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.20.0...styrbord-v2.21.0) (2026-12-02)
+
+
+### Features
+
+* **base:** minWidth og maxWidth på SideSheet, og mål bredden på SideSheet.Layout ([#440](https://github.com/Kystverket/styrbord/issues/440)) ([54788b8](https://github.com/Kystverket/styrbord/commit/54788b84e29349bccaa5d4209020ec89e88484d7))
+* **base:** Oppdater kodevisning i stories samt oppdatere look og feel på stories ([#442](https://github.com/Kystverket/styrbord/issues/442)) ([49998ee](https://github.com/Kystverket/styrbord/commit/49998ee1ba87a7005fbb289ca704e2c51afbc1a1))
+* Change how Date/Time pickers work to make it more compatible with input on phone ([#437](https://github.com/Kystverket/styrbord/issues/437)) ([524544f](https://github.com/Kystverket/styrbord/commit/524544f5e68a7fe0b60ff94ed61780e2333a8c1d))
+
+
+### Bug Fixes
+
+* **base:** gyldig markup i Logo, Link og Footer (WCAG 4.1.1) ([#439](https://github.com/Kystverket/styrbord/issues/439)) ([9c221db](https://github.com/Kystverket/styrbord/commit/9c221dbb7f0e278481217c8d30e8e26d8e442ce8))
+* **base:** ikonet i Tag følger tag-størrelsen ([#438](https://github.com/Kystverket/styrbord/issues/438)) ([f1c911e](https://github.com/Kystverket/styrbord/commit/f1c911ee6644a43df0ebd82c72a85a6e49318234))
+
 ## [2.20.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.19.0...styrbord-v2.20.0) (2026-11-26)
 
 
