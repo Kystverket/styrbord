@@ -1,0 +1,9 @@
+// Museo Sans' line box has more room below the text than above, so the label rides high in the chip. Trim the label
+// to cap height and baseline, and centre that instead: Designsystemet's padding centres a full line (`1lh`), which
+// would leave the trimmed text at the top. Browsers without `text-box` keep the stock chip.
+@supports (text-box: trim-both cap alphabetic) {
+  .ds-chip {
+    text-box: trim-both cap alphabetic;
+    padding-block: calc(0.5 * (var(--dsc-chip-height) - 1cap) - var(--dsc-chip-border-width));
+  }
+}

@@ -12,7 +12,7 @@ export default {
     docs: {
       description: {
         component:
-          '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/skiplinks/overview)',
+          '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/skip-link/overview)',
       },
     },
   },

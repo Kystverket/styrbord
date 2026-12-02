@@ -6,56 +6,205 @@ import type { ParserOptions } from 'prettier';
 const loadPrettier = () =>
   Promise.all([import('prettier/standalone'), import('prettier/plugins/babel'), import('prettier/plugins/estree')]);
 
+/** A story's code two ways: the JSX it renders, and the whole function with its hooks and handlers. */
+export type StoryCode = { jsx: string; full: string };
+
+export type StoryCodeOptions = {
+  /** The meta's `component` and title, for stories that render through the default render. */
+  defaultRender?: { component: unknown; title: string };
+  /** The source of another story in the same file, by export name. */
+  resolve?: (exportName: string) => string | undefined;
+  depth?: number;
+};
+
 /**
- * `docs.source.transform` for every story: show the JSX the story renders, as it is written, with the args
- * filled in.
+ * The code of a story written as a function (or with `render`), as it is written, with the args filled in:
+ * `{...args}` becomes attributes, `args.x` becomes the value — or disappears with its attribute when unset — and
+ * destructured parameters are filled in the same way, so the function needs no parameter. Where args are used in
+ * a way that can't be written out as values (passed on whole), the code is shown with `args` as written.
  *
- * Storybook's default only gets half of this right. A story that takes `args` gets a snippet generated from the
- * rendered output — ids like `_r_u_`, and `React.ForwardRef` in place of component names; a story that doesn't
- * gets its whole source, `args =>` and hooks included. Showing the source for every story (`type: 'code'`)
- * leaves `{...args}` in it and turns the many `{ args: {...} }` stories into a bare object. So:
+ * `jsx` is what the function returns — the expression body, or the argument of its one top-level `return`;
+ * `full` is the whole function.
  *
- * - A story written as a function (or with `render`) shows the JSX it returns. Setup above the `return` (hooks,
- *   refs, handlers) is left out; a function without a single top-level `return` is shown whole. `args` is
- *   replaced by the story's actual values: `{...args}` becomes attributes, `args.x` becomes the value — or
- *   disappears with its attribute when unset — and destructured parameters are filled in the same way.
- * - A story that is only `args` keeps Storybook's generated snippet, which is already the right shape.
- * - Anything this can't rewrite safely (`args` passed on whole, a `render` that is a reference) also keeps
- *   Storybook's output. `parameters.docs.source.code` still wins over all of it.
+ * A story without a render function of its own:
+ * - `render: Other` or `...Other`, where `Other` is another story in the file (`resolve` gives its source): that
+ *   story's code, with this story's args.
+ * - Only `{ args }`: it renders through the default render, `<Component {...args} />`, and is written out that
+ *   way from `defaultRender` — the element with its args as attributes.
+ * - `render: helper`, a function defined in the stories file: in this repo these are state wrappers around the
+ *   meta's component (`renderInteractive`), so it is written out like the default render too.
+ *
+ * Returns `undefined` when none of that applies, or without `defaultRender` (the meta has its own `render`).
+ */
+export const storyCode = async (
+  original: string,
+  args: Record<string, unknown>,
+  options: StoryCodeOptions = {},
+): Promise<StoryCode | undefined> => {
+  const loaded = await loadPrettier();
+  const format = (code: string) => formatCode(code, loaded);
+  const text = `(${original})`;
+  const ast = (await loaded[1].parsers['babel-ts'].parse(text, {} as ParserOptions)) as {
+    program: { body: Node[] };
+  };
+  const story = unwrap(ast.program.body[0]?.expression);
+  const fn = findRenderFunction(story);
+
+  if (!fn) {
+    if (story?.type !== 'ObjectExpression') return undefined;
+    const properties = story.properties as Node[];
+    const render = unwrap(
+      properties.find((property) => property.type === 'ObjectProperty' && propertyName(property) === 'render')?.value,
+    );
+    if (render && render.type !== 'Identifier') return undefined;
+    const spread = properties.find(
+      (property) => property.type === 'SpreadElement' && property.argument.type === 'Identifier',
+    );
+    const other = render?.name ?? spread?.argument.name;
+
+    if (other !== undefined) {
+      const source = options.resolve?.(other);
+      if (source !== undefined && (options.depth ?? 0) < 3)
+        return storyCode(source, args, { ...options, depth: (options.depth ?? 0) + 1 });
+      // A spread that can't be followed may bring its own render; a render helper is a state wrapper.
+      if (!render) return undefined;
+    }
+
+    if (!options.defaultRender) return undefined;
+    const name = componentName(options.defaultRender.component, options.defaultRender.title);
+    const jsx = await format(serializeElementOf(name, args));
+    return { jsx, full: jsx };
+  }
+
+  const returned = returnedNode(fn);
+  const build = async (edits: Edit[] | undefined): Promise<StoryCode> => {
+    const jsx = returned ? await format(applyEdits(text, returned, edits ?? [])) : undefined;
+    if (fn.body.type !== 'BlockStatement' && jsx !== undefined && edits) return { jsx, full: jsx };
+    // A `function` on its own line would be read as a declaration, which needs a name.
+    const asWritten = fn.type === 'FunctionExpression' ? `(${applyEdits(text, fn, [])})` : applyEdits(text, fn, []);
+    const full = await format(edits ? `() => ${applyEdits(text, fn.body, edits)}` : asWritten);
+    return { jsx: jsx ?? full, full };
+  };
+
+  const edits = inlineArgs(fn, fn.body, text, args);
+  // Filling in the args can still produce something that doesn't parse; show the story as written then.
+  return edits ? build(edits).catch(() => build(undefined)) : build(undefined);
+};
+
+/**
+ * `docs.source.transform` for every story, used where `DocsPage` falls back to Storybook's Source block (and by
+ * anything else that shows a story's code). Storybook's default only gets half of this right: a story that
+ * takes `args` gets a snippet generated from the rendered output — ids like `_r_u_`, `React.ForwardRef` in
+ * place of component names; a story that doesn't gets its whole source, `args` and all. So:
+ *
+ * - A story written as a function shows the whole function, see `storyCode`.
+ * - A story that is only `args` keeps Storybook's generated snippet, minus its `React.Fragment` wrappers and keys.
+ *   (`DocsPage` writes those out itself, as it knows whether the meta has a `render`.)
+ * - `parameters.docs.source.code` still wins over all of it.
  */
 export const transformSource = async (code: string, context: StoryContext): Promise<string> => {
   const original: unknown = context.parameters.docs?.source?.originalSource;
   if (typeof original !== 'string') return code;
 
   try {
-    const [prettier, babelPlugin, estreePlugin] = await loadPrettier();
-    const text = `(${original})`;
-    const ast = (await babelPlugin.parsers['babel-ts'].parse(text, {} as ParserOptions)) as {
-      program: { body: Node[] };
-    };
-    const fn = findRenderFunction(unwrap(ast.program.body[0]?.expression));
-    if (!fn) return code;
-
-    const shown = renderedNode(fn);
-    const edits = inlineArgs(fn, shown, text, context.args ?? {});
-    if (!edits) return code;
-
-    const snippet = applyEdits(text, shown, edits);
-    const formatted = await prettier.format(
-      shown === fn.body && shown.type === 'BlockStatement' ? `() => ${snippet}` : snippet,
-      { parser: 'babel-ts', plugins: [babelPlugin, estreePlugin], singleQuote: true, printWidth: 120 },
-    );
-    return formatted.trim().replace(/;$/, '');
+    // No `defaultRender`: the meta's own `render` can't be told apart here, so args-only stories keep the snippet.
+    const result = await storyCode(original, context.args ?? {});
+    if (result) return result.full;
+    // An args-only story: until the story has rendered, Storybook passes the bare `{ args }` object, which is
+    // replaced by the generated snippet a moment later. Show nothing in between (DocsPage shows a skeleton).
+    if (code === original && context.parameters.__isArgsStory) return '';
+    return code === original ? code : await tidySnippet(code, await loadPrettier());
   } catch {
     return code;
   }
 };
 
-/** What the story returns: the expression body, or the argument of the one top-level `return`. */
-const renderedNode = (fn: Node): Node => {
+/** What the function returns: the expression body, or the argument of its one top-level `return`. */
+const returnedNode = (fn: Node): Node | undefined => {
   if (fn.body.type !== 'BlockStatement') return fn.body;
   const returns = (fn.body.body as Node[]).filter((statement) => statement.type === 'ReturnStatement');
-  return returns.length === 1 && returns[0].argument ? returns[0].argument : fn.body;
+  return returns.length === 1 && returns[0].argument ? returns[0].argument : undefined;
+};
+
+type Prettier = Awaited<ReturnType<typeof loadPrettier>>;
+
+const formatCode = async (code: string, [prettier, babelPlugin, estreePlugin]: Prettier) =>
+  (
+    await prettier.format(code, {
+      parser: 'babel-ts',
+      plugins: [babelPlugin, estreePlugin],
+      singleQuote: true,
+      printWidth: 120,
+    })
+  )
+    .trim()
+    .replace(/;$/, '');
+
+/**
+ * The name to write a meta's `component` as. Designsystemet's components reach the browser renamed by their
+ * bundler (`Checkbox2`), so a trailing digit is dropped; a `Wrapper` defined in the stories file (state for a
+ * controlled component) stands in for the component the page is about, so it is written as that, from the title.
+ */
+const componentName = (component: unknown, title: string): string => {
+  const name = elementName(component);
+  return name === 'Wrapper' || name === 'Component' ? (title.split('/').at(-1) ?? name).replace(/\s+/g, '') : name;
+};
+
+/** `<Name …args />`, with `children` from the args as its content. */
+const serializeElementOf = (name: string, args: Record<string, unknown>) => {
+  const { children, ...props } = args;
+  const attributes = Object.entries(props)
+    .map(([key, value]) => serializeAttribute(key, value))
+    .filter(Boolean)
+    .join(' ');
+  const opening = [name, attributes].filter(Boolean).join(' ');
+  const content = serializeChild(children);
+  return content ? `<${opening}>${content}</${name}>` : `<${opening} />`;
+};
+
+/**
+ * Storybook's generated snippet writes children passed as an array as `<React.Fragment key=".0">`. Unwraps
+ * fragments inside another element, writes the rest as `<>`, and drops `key`s, which say nothing about usage.
+ */
+const tidySnippet = async (code: string, loaded: Prettier): Promise<string> => {
+  if (!/\bkey=|Fragment\b/.test(code)) return code;
+  const text = `<>${code}</>`;
+  const ast = (await loaded[1].parsers['babel-ts'].parse(text, {} as ParserOptions)) as {
+    program: { body: Node[] };
+  };
+  const edits: Edit[] = [];
+
+  const walk = (node: Node, parent: Node | undefined) => {
+    if (node.type === 'JSXElement') {
+      const name = text.slice(node.openingElement.name.start, node.openingElement.name.end);
+      if (name === 'React.Fragment' || name === 'Fragment') {
+        const nested = parent?.type === 'JSXElement' || parent?.type === 'JSXFragment';
+        edits.push({ start: node.openingElement.start, end: node.openingElement.end, text: nested ? '' : '<>' });
+        if (node.closingElement)
+          edits.push({ start: node.closingElement.start, end: node.closingElement.end, text: nested ? '' : '</>' });
+        (node.children as Node[]).forEach((child) => walk(child, node));
+        return;
+      }
+    }
+    if (node.type === 'JSXAttribute' && node.name.type === 'JSXIdentifier' && node.name.name === 'key') {
+      edits.push({ start: node.start, end: node.end, text: '' });
+      return;
+    }
+    for (const [key, child] of Object.entries(node)) {
+      if (key === 'loc' || key === 'extra') continue;
+      if (Array.isArray(child)) child.forEach((item) => isNode(item) && walk(item, node));
+      else if (isNode(child)) walk(child, node);
+    }
+  };
+
+  // Start inside the wrapper, so a fragment at the top stays one.
+  const wrapper = unwrap(ast.program.body[0]?.expression);
+  if (wrapper?.type !== 'JSXFragment') return code;
+  (wrapper.children as Node[]).forEach((child) => walk(child, undefined));
+  if (!edits.length) return code;
+
+  const inner = { start: wrapper.openingFragment.end, end: wrapper.closingFragment.start } as Node;
+  return formatCode(applyEdits(text, inner, edits), loaded);
 };
 
 // A Babel AST node, loosely typed: the parser comes from Prettier's plugin, which doesn't export node types.
@@ -209,6 +358,18 @@ const inlineArgs = (fn: Node, shown: Node, text: string, args: Record<string, un
       return;
     }
 
+    // An arg that is assigned to can't become a value.
+    if (
+      (parent?.type === 'AssignmentExpression' && parent.left === node) ||
+      (parent?.type === 'UpdateExpression' && parent.argument === node)
+    ) {
+      const target = node.type === 'MemberExpression' ? node.object : node;
+      if (isNamed(target, spreadName) || (target.type === 'Identifier' && bindings.has(target.name))) {
+        supported = false;
+        return;
+      }
+    }
+
     if (node.type === 'MemberExpression' && isNamed(node.object, spreadName)) {
       const key = node.computed
         ? node.property.type === 'StringLiteral'
@@ -264,9 +425,11 @@ const isReference = (node: Node, parent: Node | undefined) => {
   return true;
 };
 
+/** The text of `range`, with the edits that fall inside it applied. */
 const applyEdits = (text: string, range: Node, edits: Edit[]) => {
   let result = text.slice(range.start, range.end);
-  for (const edit of [...edits].sort((a, b) => b.start - a.start)) {
+  const inside = edits.filter((edit) => edit.start >= range.start && edit.end <= range.end);
+  for (const edit of inside.sort((a, b) => b.start - a.start)) {
     result = result.slice(0, edit.start - range.start) + edit.text + result.slice(edit.end - range.start);
   }
   return result;
@@ -305,6 +468,15 @@ const serializeChild = (value: unknown): string => {
   return expression === undefined ? '' : `{${expression}}`;
 };
 
+/** An unnamed compound root (`Breadcrumbs`), named after its parts' display names (`Breadcrumbs.List`). */
+const compoundName = (component: object): string | undefined => {
+  for (const part of Object.values(component)) {
+    const partName = (part as { displayName?: unknown } | null)?.displayName;
+    if (typeof partName === 'string' && partName.includes('.')) return partName.split('.')[0];
+  }
+  return undefined;
+};
+
 const elementName = (type: unknown): string => {
   if (typeof type === 'string') return type;
   if (type === Fragment) return '';
@@ -314,25 +486,22 @@ const elementName = (type: unknown): string => {
     render?: { displayName?: string; name?: string };
     type?: { displayName?: string; name?: string };
   };
-  return (
+  const name =
     component.displayName ||
     component.render?.displayName ||
     component.render?.name ||
     component.type?.displayName ||
     component.type?.name ||
     component.name ||
-    'Component'
-  );
+    compoundName(component) ||
+    'Component';
+  // Bundlers rename on collision (`Checkbox` → `Checkbox2`).
+  return name.replace(/(?<=[a-z])\d+$/, '');
 };
 
 const serializeElement = (element: ReactElement): string => {
   const name = elementName(element.type);
-  const { children, ...props } = (element.props ?? {}) as Record<string, unknown>;
-  const attributes = Object.entries(props)
-    .map(([key, value]) => serializeAttribute(key, value))
-    .filter(Boolean)
-    .join(' ');
-  const opening = [name, attributes].filter(Boolean).join(' ');
-  const content = serializeChild(children);
-  return content || !name ? `<${opening}>${content}</${name}>` : `<${opening} />`;
+  // A fragment has no name, and `<>` can't close itself.
+  if (!name) return `<>${serializeChild((element.props as { children?: unknown })?.children)}</>`;
+  return serializeElementOf(name, (element.props ?? {}) as Record<string, unknown>);
 };

@@ -7,6 +7,13 @@ export default {
   title: 'Components/Data display/List',
   component: List.Unordered,
   tags: ['autodocs', 'ds'],
+  parameters: {
+    docs: {
+      description: {
+        component: '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/list/overview)',
+      },
+    },
+  },
 } satisfies Meta;
 
 export const Preview: Story = (args) => (

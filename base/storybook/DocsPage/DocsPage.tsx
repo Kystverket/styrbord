@@ -1,0 +1,388 @@
+import { useContext, useEffect, useRef, useState } from 'react';
+import { ArgTypes, Description, DocsContext, Source, Story, Unstyled, useOf } from '@storybook/addon-docs/blocks';
+import { Button, ChipRadio, Heading, Icon, IconButton, Skeleton, Surface, Tag } from '~/main';
+import type { DataColor } from '~/main';
+import type { CSFFile, PreparedStory } from 'storybook/internal/types';
+import { storyCode, type StoryCode } from '../sourceTransform';
+import classes from './DocsPage.module.css';
+
+/** The sidebar badges, spelled out. Same tags as `tagBadges` in `.storybook/manager.ts`. */
+const tagLabels: Record<string, { label: string; color: DataColor }> = {
+  kyv: { label: '⚓ Kystverket', color: 'primary' },
+  'ds-override': { label: '🌈+⚓ Designsystemet, tilpasset', color: 'info' },
+  ds: { label: '🌈 Designsystemet', color: 'info' },
+  beta: { label: '🔥 Beta', color: 'warning' },
+  deprecated: { label: 'Utgått', color: 'danger' },
+};
+
+type ColorScheme = 'light' | 'dark';
+
+/**
+ * The docs page for every component, in place of Storybook's autodocs page: category, name and intro, the stories
+ * as pills that switch one preview with its code underneath, then the props.
+ */
+const DocsPage = () => {
+  const { preparedMeta, csfFile } = useOf('meta', ['meta']);
+  const { componentStories, getStoryContext } = useContext(DocsContext);
+
+  // Same selection as Storybook's own Stories block.
+  const stories = componentStories().filter((story) => story.tags?.includes('autodocs') && !story.usesMount);
+  const [selectedId, setSelectedId] = useState(stories[0]?.id);
+  const story = stories.find(({ id }) => id === selectedId) ?? stories[0];
+
+  // While the next example loads, preview and code keep the height of the last one, so the page doesn't jump
+  // twice — once to empty, once to the new size. Released when its code is ready.
+  const previewRef = useRef<HTMLDivElement>(null);
+  const codeRef = useRef<HTMLDivElement>(null);
+  const [held, setHeld] = useState<{ preview: number; code: number }>();
+  const select = (id: string) => {
+    if (previewRef.current && codeRef.current)
+      setHeld({ preview: previewRef.current.offsetHeight, code: codeRef.current.offsetHeight });
+    setSelectedId(id);
+  };
+
+  const globalScheme: ColorScheme = story && getStoryContext(story).globals?.colorScheme === 'dark' ? 'dark' : 'light';
+  const [scheme, setScheme] = useState<ColorScheme>();
+  const colorScheme = scheme ?? globalScheme;
+  // Preview width in px, or `undefined` for the full box. "Mobilbredde" starts at a phone's width.
+  const [width, setWidth] = useState<number>();
+
+  const titleParts = preparedMeta.title.split('/');
+  const name = titleParts.at(-1);
+  const category = titleParts.slice(0, -1).join(' · ');
+  const tags = (preparedMeta.tags ?? []).filter((tag) => tag in tagLabels);
+  const subcomponents = Object.entries(preparedMeta.subcomponents ?? {});
+
+  return (
+    <Unstyled>
+      <div className={classes.page}>
+        <header className={classes.header}>
+          {category && <span className={classes.category}>{category}</span>}
+          <div className={classes.titleRow}>
+            <Heading level={1} data-size="lg">
+              {name}
+            </Heading>
+            {tags.map((tag) => (
+              <Tag key={tag} data-color={tagLabels[tag].color} data-size="sm">
+                {tagLabels[tag].label}
+              </Tag>
+            ))}
+          </div>
+          <div className={classes.intro}>
+            <Description />
+          </div>
+        </header>
+
+        {story && (
+          <section className={classes.section}>
+            {/* <Heading level={2} data-size="md">
+              Eksempler
+            </Heading> */}
+
+            {stories.length > 1 && (
+              <Surface
+                horizontal
+                wrap
+                gap={2}
+                p={2}
+                data-color="neutral"
+                data-color-variant="default"
+                radius="lg"
+                className={classes.pills}
+                role="radiogroup"
+                aria-label="Eksempler"
+              >
+                {stories.map(({ id, name: storyName }) => (
+                  <ChipRadio
+                    key={id}
+                    name="docs-example"
+                    value={id}
+                    checked={id === story.id}
+                    onChange={() => select(id)}
+                    data-color={id === story.id ? 'primary' : 'neutral'}
+                    data-size="md"
+                  >
+                    {storyName}
+                  </ChipRadio>
+                ))}
+              </Surface>
+            )}
+
+            <div className={classes.example}>
+              <div
+                ref={previewRef}
+                className={classes.preview}
+                data-color-scheme={colorScheme}
+                data-resizable={width !== undefined || undefined}
+                style={held ? { minHeight: held.preview } : undefined}
+              >
+                <div className={classes.frame} style={width !== undefined ? { width } : undefined}>
+                  <Story key={story.id} of={story.moduleExport} />
+                </div>
+                {width !== undefined && <ResizeHandle width={width} onResize={setWidth} />}
+              </div>
+              <div className={classes.toolbar}>
+                {width !== undefined && <span className={classes.width}>{Math.round(width)} px</span>}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-pressed={width !== undefined}
+                  onClick={() => setWidth(width === undefined ? PHONE_WIDTH : undefined)}
+                >
+                  <PhoneIcon />
+                  Mobilbredde
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => setScheme(colorScheme === 'dark' ? 'light' : 'dark')}>
+                  <Icon material={colorScheme === 'dark' ? 'light_mode' : 'dark_mode'} size="xs" />
+                  {colorScheme === 'dark' ? 'Lyst tema' : 'Mørkt tema'}
+                </Button>
+                {/* The docs page renders in Storybook's preview iframe: `_top` navigates the manager, not the frame. */}
+                <IconButton
+                  variant="ghost"
+                  size="sm"
+                  href={`./?path=/story/${story.id}`}
+                  target="_top"
+                  aria-label="Åpne i canvas"
+                  tooltip="Åpne i canvas"
+                >
+                  <Icon material="open_in_new" size="xs" />
+                </IconButton>
+              </div>
+            </div>
+
+            <div ref={codeRef}>
+              <StorySource
+                key={story.id}
+                story={story}
+                csfFile={csfFile}
+                heldHeight={held?.code}
+                onReady={() => requestAnimationFrame(() => setHeld(undefined))}
+              />
+            </div>
+          </section>
+        )}
+
+        {preparedMeta.component && (
+          <section className={classes.section}>
+            <Heading level={2} data-size="md">
+              Props
+            </Heading>
+            {subcomponents.length > 0 && (
+              <Heading level={3} data-size="xs">
+                {name}
+              </Heading>
+            )}
+            <ArgTypes />
+            {subcomponents.map(([subName, subcomponent]) => (
+              <div key={subName}>
+                <Heading level={3} data-size="xs">
+                  {subName}
+                </Heading>
+                <ArgTypes of={subcomponent} />
+              </div>
+            ))}
+          </section>
+        )}
+      </div>
+    </Unstyled>
+  );
+};
+
+const PHONE_WIDTH = 375;
+const MIN_WIDTH = 240;
+
+/**
+ * The bar to the right of a narrowed preview: drag it (or use the arrow keys) to widen or narrow the example
+ * and see where its layout gives. Stops at the edge of the preview box.
+ */
+const ResizeHandle = ({ width, onResize }: { width: number; onResize: (width: number) => void }) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const clamp = (next: number) => {
+    const handle = ref.current;
+    const frame = handle?.previousElementSibling as HTMLElement | null;
+    const box = handle?.parentElement;
+    if (!handle || !frame || !box) return next;
+    // The widest the frame can be: the box's content width, minus the handle.
+    const style = getComputedStyle(box);
+    const max = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - handle.offsetWidth;
+    return Math.min(Math.max(next, MIN_WIDTH), max);
+  };
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    const frame = ref.current?.previousElementSibling as HTMLElement | null;
+    if (!frame) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const left = frame.getBoundingClientRect().left;
+    const move = (moveEvent: PointerEvent) => onResize(clamp(moveEvent.clientX - left));
+    const target = event.currentTarget;
+    target.addEventListener('pointermove', move);
+    target.addEventListener('pointerup', () => target.removeEventListener('pointermove', move), { once: true });
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const step = event.shiftKey ? 50 : 10;
+    if (event.key === 'ArrowRight') onResize(clamp(width + step));
+    else if (event.key === 'ArrowLeft') onResize(clamp(width - step));
+    else return;
+    event.preventDefault();
+  };
+
+  return (
+    <div
+      ref={ref}
+      className={classes.handle}
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Bredde på eksempelet"
+      aria-valuenow={Math.round(width)}
+      aria-valuemin={MIN_WIDTH}
+      tabIndex={0}
+      onPointerDown={onPointerDown}
+      onKeyDown={onKeyDown}
+    />
+  );
+};
+
+/** Styrbord's icon set has no phone, so it is drawn here, sized like `<Icon size="xs" />`. */
+const PhoneIcon = () => (
+  <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+    <rect x="6" y="2" width="12" height="20" rx="2" />
+    <path d="M11 18h2" strokeLinecap="round" />
+  </svg>
+);
+
+/**
+ * The story's code: the JSX it renders, and on request the whole function with its hooks and handlers. An
+ * args-only story is written out as its component with the args as attributes; see `storyCode` for the rest. A
+ * story it can't write out, or one that sets `docs.source.code`, gets Storybook's Source block as configured in
+ * `preview.ts`.
+ */
+const StorySource = ({
+  story,
+  csfFile,
+  ...panel
+}: { story: PreparedStory; csfFile: CSFFile } & Omit<CodePanelProps, 'more' | 'children'>) => {
+  const { getStoryContext, componentStories } = useContext(DocsContext);
+  const source = story.parameters.docs?.source;
+  // `undefined` while formatting, `null` when Storybook's Source block shows it instead.
+  const [code, setCode] = useState<StoryCode | null>();
+
+  useEffect(() => {
+    if (typeof source?.originalSource !== 'string' || source.code !== undefined) {
+      setCode(null);
+      return;
+    }
+    let current = true;
+    const context = getStoryContext(story);
+    const defaultRender =
+      story.component && !csfFile.meta.render ? { component: story.component, title: story.title } : undefined;
+    // `render: Group` / `...Preview`: the story exported under that name in the same file.
+    const resolve = (exportName: string) => {
+      const moduleExport = csfFile.moduleExports[exportName];
+      const other = componentStories().find((candidate) => candidate.moduleExport === moduleExport);
+      const otherSource: unknown = other?.parameters.docs?.source?.originalSource;
+      return typeof otherSource === 'string' ? otherSource : undefined;
+    };
+    storyCode(source.originalSource, context.unmappedArgs ?? context.args ?? {}, { defaultRender, resolve }).then(
+      (result) => current && setCode(result ?? null),
+      () => current && setCode(null),
+    );
+    return () => {
+      current = false;
+    };
+  }, [story, source, getStoryContext, componentStories, csfFile]);
+
+  return (
+    <CodePanel {...panel} more={!!code && code.full !== code.jsx}>
+      {(expanded) => {
+        if (code === undefined) return null;
+        if (code === null) return <Source of={story.moduleExport} dark />;
+        return <Source code={expanded ? code.full : code.jsx} language="tsx" format={false} dark />;
+      }}
+    </CodePanel>
+  );
+};
+
+/**
+ * The code under the preview, cut to a few lines until the reader asks for the rest — and, with `more`, until
+ * then only the JSX part.
+ */
+type CodePanelProps = {
+  more: boolean;
+  children: (expanded: boolean) => React.ReactNode;
+  /** Height for the skeleton while the code loads: the previous example's, so the page keeps its place. */
+  heldHeight?: number;
+  /** Called once the code is showing. */
+  onReady?: () => void;
+};
+
+const CodePanel = ({ more, children, heldHeight, onReady }: CodePanelProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [overflowing, setOverflowing] = useState(false);
+  const [pending, setPending] = useState(true);
+
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
+  useEffect(() => {
+    if (!pending) onReadyRef.current?.();
+  }, [pending]);
+
+  // The code arrives after the story renders and is formatted, so keep watching rather than measure once. Until
+  // then the Source block shows nothing or "Transforming...", and a skeleton holds its place.
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const update = () => {
+      const code = element.querySelector('pre')?.textContent?.trim() ?? '';
+      setPending(code === '' || code === 'Transforming...');
+      if (element.hasAttribute('data-collapsed')) setOverflowing(element.scrollHeight > element.clientHeight + 1);
+    };
+    const mutations = new MutationObserver(update);
+    mutations.observe(element, { childList: true, subtree: true, characterData: true });
+    const resizes = new ResizeObserver(update);
+    resizes.observe(element);
+    update();
+    return () => {
+      mutations.disconnect();
+      resizes.disconnect();
+    };
+  }, []);
+
+  return (
+    <div className={classes.code}>
+      {pending && (
+        <Skeleton
+          variant="rectangle"
+          height={heldHeight ? `${heldHeight}px` : '10rem'}
+          className={classes.codeSkeleton}
+        />
+      )}
+      <div
+        ref={ref}
+        className={classes.codeContent}
+        data-collapsed={!expanded || undefined}
+        data-overflowing={overflowing || undefined}
+        hidden={pending}
+      >
+        {children(expanded)}
+      </div>
+      {!pending && (overflowing || expanded || more) && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className={classes.codeToggle}
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? 'Vis mindre kode' : more ? 'Vis hele koden' : 'Vis mer kode'}
+          <Icon material={expanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'} size="xs" />
+        </Button>
+      )}
+    </div>
+  );
+};
+
+export default DocsPage;

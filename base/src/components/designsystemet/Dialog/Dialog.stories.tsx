@@ -34,7 +34,7 @@ export default {
     },
     docs: {
       description: {
-        component: '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/modal/overview)',
+        component: '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/dialog/overview)',
       },
     },
   },

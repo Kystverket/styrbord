@@ -9,6 +9,14 @@ const meta = {
   component: Paragraph,
   decorators: [StyrbordDecorator],
   tags: ['autodocs', 'ds-override'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/paragraph/overview)',
+      },
+    },
+  },
   argTypes: {
     'data-size': {
       control: 'select',

@@ -6,7 +6,8 @@ import { SprakProvider } from '@kystverket/sprak-react';
 
 const StyrbordDecorator = (Story: PartialStoryFn, context: StoryContext) => {
   const locale = context.globals?.locale ?? 'nb-NO';
-  const colorScheme = context.globals?.colorScheme ?? 'light';
+  // On a docs page the preview box sets the scheme (DocsPage has its own light/dark switch), so leave it to that.
+  const colorScheme = context.viewMode === 'docs' ? undefined : (context.globals?.colorScheme ?? 'light');
 
   const sizeScale = context.globals?.sizeScale ?? 'current';
 
