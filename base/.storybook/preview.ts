@@ -1,6 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 import { themes } from 'storybook/theming';
 import StyrbordDecorator from '../storybook/styrbordDecorator';
+import { transformSource } from '../storybook/sourceTransform';
 
 import '../storybook/storybook-style.scss';
 
@@ -51,6 +52,8 @@ const preview: Preview = {
   parameters: {
     docs: {
       theme: themes.light,
+      // Show each story as written, with its args filled in. See sourceTransform.ts.
+      source: { transform: transformSource },
     },
     controls: {
       matchers: {
