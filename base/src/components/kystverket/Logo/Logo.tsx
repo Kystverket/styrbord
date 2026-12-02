@@ -57,15 +57,19 @@ const logoVariants: Record<LogoVariant, { default: LogoImage; white: LogoImage }
   },
 };
 
+/**
+ * Rundes til hele piksler: `width`/`height` på `<svg>` er HTML-attributter, og HTML godtar
+ * bare heltall der. Desimaltall fra sideforholdet ga ugyldig markup (WCAG 4.1.1).
+ */
 function logoSize(logo: LogoImage, height?: number, width?: number): { height: number; width: number } {
   const logoRatio = logo.width / logo.height;
 
   if (height && width) {
-    return { height, width };
+    return { height: Math.round(height), width: Math.round(width) };
   } else if (height) {
-    return { height, width: height * logoRatio };
+    return { height: Math.round(height), width: Math.round(height * logoRatio) };
   } else if (width) {
-    return { height: width / logoRatio, width };
+    return { height: Math.round(width / logoRatio), width: Math.round(width) };
   }
   return { height: logo.height, width: logo.width };
 }

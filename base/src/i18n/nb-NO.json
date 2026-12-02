@@ -116,7 +116,6 @@
     "invalidFormat": "Ugyldig klokkeslett. Skriv klokkeslettet som tt:mm eller ttmm",
     "invalidTime": "Klokkeslettet finnes ikke. Sjekk timer og minutter",
     "open": "Åpne klokkeslettvelger",
-    "outsideRange": "Klokkeslettet må være mellom {{min}} og {{max}}",
     "placeholder": "tt:mm"
   }
 }

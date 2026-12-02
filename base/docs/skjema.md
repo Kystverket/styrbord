@@ -110,7 +110,6 @@ egenutviklet datovelger.
   når feltet mister fokus. `onChange` får da `undefined`.
 - Egen `error` erstatter de innebygde meldingene. Bruk den til regler komponenten ikke kjenner, som at sluttdato
   ikke er før startdato.
-- `maxTime` før `minTime` i `TimePicker` gir et tidsrom over midnatt: 22:00–02:00 godtar både 23:00 og 01:00.
 
 ## Knapper og oppsett
 

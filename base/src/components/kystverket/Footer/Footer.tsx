@@ -104,7 +104,7 @@ export function Footer({ additionalLogo, text = '', copyright = '', contacts, li
                   window.location.href = e.target.value;
                 }}
               >
-                <Select.Option disabled value="" aria-hidden="true" hidden>
+                <Select.Option disabled value="" hidden>
                   {t('footer.contact')}
                 </Select.Option>
                 {contacts.map((link: LinkToSite, index: number) => (
