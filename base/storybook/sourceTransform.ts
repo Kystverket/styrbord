@@ -244,6 +244,8 @@ const propertyName = (property: Node): string | undefined => {
  * the function uses its args in a way that can't be written out as values.
  */
 const inlineArgs = (fn: Node, shown: Node, text: string, args: Record<string, unknown>): Edit[] | undefined => {
+  // Only `args` is filled in. Dropping the parameter list would leave a second one (`context`) undefined.
+  if (fn.params.length > 1) return undefined;
   let param: Node | undefined = fn.params[0];
   if (param?.type === 'AssignmentPattern') param = param.left;
 
@@ -289,6 +291,13 @@ const inlineArgs = (fn: Node, shown: Node, text: string, args: Record<string, un
     const [parent, grandparent] = [parents.at(-1), parents.at(-2)];
     const expression =
       value.kind === 'value' ? serializeValue(value.value) : value.kind === 'code' ? value.code : undefined;
+    const inJsx = parent?.type === 'JSXExpressionContainer';
+    // An arg that is there but can't be written out (a callback) would become `undefined` in code, so
+    // `args.onChange(next)` turned into `undefined(next)`. In JSX the attribute or child is just left out.
+    if (value.kind === 'value' && expression === undefined && !inJsx) {
+      supported = false;
+      return;
+    }
 
     // `args.x ?? fallback` reads as whichever side applies.
     if (parent?.type === 'LogicalExpression' && parent.operator === '??' && parent.left === node) {
