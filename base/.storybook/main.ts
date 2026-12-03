@@ -33,5 +33,9 @@ const config: StorybookConfig = {
   staticDirs: ['../assets'],
 
   docs: {},
+
+  // The code shown for a story is written out from the components' runtime names. A production build minifies
+  // them (`Accent` became `GMt`, `Surface` lost its name and showed as `Component`), so keep them.
+  viteFinal: (viteConfig) => ({ ...viteConfig, esbuild: { ...viteConfig.esbuild, keepNames: true } }),
 };
 export default config;
