@@ -25,9 +25,17 @@ import {
   DRAW_CONTRAST_COLOR,
   DRAW_FILL_OPACITY,
   DRAW_MIDPOINT_COLOR,
-  DRAW_SELECTED_OUTLINE_COLOR,
   DRAW_SELECTION_POINT_COLOR,
 } from "~/utility/mapColors";
+
+/**
+ * How close (px) a press must be to a feature, corner or midpoint to hit it
+ * in select mode. terra-draw's default is 40, which is far wider than what is
+ * drawn: zoomed out, a press on a point next to a selected line grabbed the
+ * line instead, although hovering the point showed its tooltip. 12 px around
+ * the centre still gives a 24 px target.
+ */
+export const SELECT_POINTER_DISTANCE = 12;
 
 /** Drawing modes that terra-draw handles natively. */
 type TerraDrawableMode = Exclude<DrawMode, "directional-point">;
@@ -86,6 +94,14 @@ export interface UseTerraDrawOptions {
    * Receives array of selected features, or null when selection is cleared.
    */
   onSelect?: (features: Feature<Geometry, GeoJsonProperties>[] | null) => void;
+  /**
+   * @internal Called with the selected features whenever they change —
+   * selected, deselected, deleted, or dragged/reshaped. Fires on every
+   * pointer move while dragging, so it must not set React state.
+   */
+  onSelectionShapeChange?: (
+    features: Feature<Geometry, GeoJsonProperties>[],
+  ) => void;
 }
 
 export interface UseTerraDrawResult {
@@ -99,6 +115,53 @@ export interface UseTerraDrawResult {
   getSnapshot: () => Feature<Geometry, GeoJsonProperties>[];
   /** True once terra-draw has been initialised and is ready to accept features. */
   isReady: boolean;
+  /**
+   * True while a line or polygon is being drawn and has enough points to be
+   * finished (2 for a line, 3 for a polygon).
+   */
+  canFinish: boolean;
+  /** Finishes the line or polygon being drawn, as Enter would. */
+  finishDrawing: () => void;
+}
+
+/** Points a drawing needs before it can be finished. */
+const MIN_POINTS_TO_FINISH: Record<string, number> = {
+  linestring: 2,
+  polygon: 3,
+};
+
+/**
+ * How many points of the feature being drawn are placed, not counting the one
+ * that follows the cursor. terra-draw marks that feature `currentlyDrawing`.
+ * The polygon mode stores the count as `committedCoordinateCount`; the line
+ * mode does not, so there it is the coordinates minus the cursor point.
+ */
+function getCommittedPointCount(draw: TerraDraw): number {
+  const drawing = draw
+    .getSnapshot()
+    .find((f: GeoJSONStoreFeatures) => f.properties?.currentlyDrawing);
+  if (!drawing) return 0;
+  const stored = drawing.properties?.committedCoordinateCount;
+  if (typeof stored === "number") return stored;
+  if (drawing.geometry.type === "LineString") {
+    return drawing.geometry.coordinates.length - 1;
+  }
+  return 0;
+}
+
+/** The user features terra-draw currently has selected, as plain GeoJSON. */
+function getSelectedFeatures(
+  draw: TerraDraw,
+): Feature<Geometry, GeoJsonProperties>[] {
+  return draw
+    .getSnapshot()
+    .filter((f: GeoJSONStoreFeatures) => f.properties?.selected === true)
+    .map(({ id, geometry, properties }) => ({
+      type: "Feature" as const,
+      ...(id != null ? { id } : {}),
+      geometry,
+      properties: { ...properties },
+    })) as Feature<Geometry, GeoJsonProperties>[];
 }
 
 // ---------------------------------------------------------------------------
@@ -115,6 +178,7 @@ export function useTerraDraw({
   singleFeature = false,
   onChange,
   onSelect,
+  onSelectionShapeChange,
 }: UseTerraDrawOptions): UseTerraDrawResult {
   const drawRef = useRef<TerraDraw | null>(null);
   const [activeMode, setActiveModeState] = useState<string>("static");
@@ -123,6 +187,9 @@ export function useTerraDraw({
     Feature<Geometry, GeoJsonProperties>[]
   >([]);
   const [isReady, setIsReady] = useState(false);
+  const [canFinish, setCanFinish] = useState(false);
+  // The line and polygon modes, so finishDrawing can reach them.
+  const finishableModesRef = useRef(new Map<string, AnyTerraDrawMode>());
   const initialDataLoaded = useRef(false);
 
   // Keep onChange ref stable to avoid re-creating terra-draw on every render
@@ -132,6 +199,9 @@ export function useTerraDraw({
   // Keep onSelect ref stable
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+
+  const onSelectionShapeChangeRef = useRef(onSelectionShapeChange);
+  onSelectionShapeChangeRef.current = onSelectionShapeChange;
 
   // Keep singleFeature in ref for use inside callbacks
   const singleFeatureRef = useRef(singleFeature);
@@ -237,10 +307,11 @@ export function useTerraDraw({
       if (editable) {
         drawModes.push(
           new TerraDrawSelectMode({
+            pointerDistance: SELECT_POINTER_DISTANCE,
             styles: {
               selectedPointColor: DRAW_COLOR,
               selectedPointWidth: 6,
-              selectedPointOutlineColor: DRAW_SELECTED_OUTLINE_COLOR,
+              selectedPointOutlineColor: DRAW_CONTRAST_COLOR,
               selectedPointOutlineWidth: 3,
               selectedLineStringColor: DRAW_COLOR,
               selectedLineStringWidth: 4,
@@ -249,7 +320,8 @@ export function useTerraDraw({
               selectedPolygonOutlineColor: DRAW_COLOR,
               selectedPolygonOutlineWidth: 4,
               selectionPointColor: DRAW_SELECTION_POINT_COLOR,
-              selectionPointOutlineColor: DRAW_SELECTED_OUTLINE_COLOR,
+              selectionPointWidth: 6,
+              selectionPointOutlineColor: DRAW_CONTRAST_COLOR,
               selectionPointOutlineWidth: 2,
               midPointColor: DRAW_MIDPOINT_COLOR,
               midPointOutlineColor: DRAW_CONTRAST_COLOR,
@@ -301,6 +373,12 @@ export function useTerraDraw({
         }),
       );
 
+      finishableModesRef.current = new Map(
+        drawModes
+          .filter((m) => m.mode in MIN_POINTS_TO_FINISH)
+          .map((m) => [m.mode, m]),
+      );
+
       const draw = new TerraDraw({
         adapter: new TerraDrawMapLibreGLAdapter({ map }),
         modes: drawModes,
@@ -317,7 +395,13 @@ export function useTerraDraw({
       // is emitted from the "finish" handler instead.
       draw.on("change", () => {
         const currentMode = draw.getMode();
+        if (currentMode === "select" && onSelectionShapeChangeRef.current) {
+          onSelectionShapeChangeRef.current(getSelectedFeatures(draw));
+        }
         if (currentMode === "linestring" || currentMode === "polygon") {
+          setCanFinish(
+            getCommittedPointCount(draw) >= MIN_POINTS_TO_FINISH[currentMode],
+          );
           return;
         }
         emitSnapshot();
@@ -333,6 +417,7 @@ export function useTerraDraw({
       // snapping points) during drawing that would be incorrectly
       // counted as user features in the `change` handler.
       draw.on("finish", (finishedId) => {
+        setCanFinish(false);
         if (singleFeatureRef.current && modes.length > 0) {
           // Defer to let terra-draw complete its internal cleanup first.
           Promise.resolve().then(() => {
@@ -379,24 +464,17 @@ export function useTerraDraw({
 
       draw.on("select", () => {
         setHasSelection(true);
-        // Get selected features and emit
-        const snapshot = draw.getSnapshot();
-        const selected = snapshot
-          .filter((f: GeoJSONStoreFeatures) => f.properties?.selected === true)
-          .map(({ id, geometry, properties }) => ({
-            type: "Feature" as const,
-            ...(id != null ? { id } : {}),
-            geometry,
-            properties: { ...properties },
-          })) as Feature<Geometry, GeoJsonProperties>[];
+        const selected = getSelectedFeatures(draw);
         setSelectedFeatures(selected);
         onSelectRef.current?.(selected.length > 0 ? selected : null);
+        onSelectionShapeChangeRef.current?.(selected);
       });
 
       draw.on("deselect", () => {
         setHasSelection(false);
         setSelectedFeatures([]);
         onSelectRef.current?.(null);
+        onSelectionShapeChangeRef.current?.([]);
       });
 
       drawRef.current = draw;
@@ -535,9 +613,23 @@ export function useTerraDraw({
     try {
       draw.setMode(mode);
       setActiveModeState(mode);
+      setCanFinish(false);
     } catch (err) {
       console.error("[GeoJsonEditor] Error setting mode:", err);
     }
+  }, []);
+
+  // ---- Finish the line or polygon being drawn ----
+  // terra-draw has no public finish call; its modes finish on their `finish`
+  // key, which is Enter unless `keyEvents` says otherwise (we don't set it).
+  const finishDrawing = useCallback(() => {
+    const draw = drawRef.current;
+    if (!draw) return;
+    finishableModesRef.current.get(draw.getMode())?.onKeyUp({
+      key: "Enter",
+      heldKeys: [],
+      preventDefault: () => {},
+    });
   }, []);
 
   // ---- Delete selected features ----
@@ -556,6 +648,7 @@ export function useTerraDraw({
       setHasSelection(false);
       setSelectedFeatures([]);
       onSelectRef.current?.(null);
+      onSelectionShapeChangeRef.current?.([]);
       emitSnapshot();
     }
   }, [deletable, emitSnapshot]);
@@ -587,6 +680,8 @@ export function useTerraDraw({
     selectedFeatures,
     getSnapshot,
     isReady,
+    canFinish,
+    finishDrawing,
     /** @internal — exposed for the component to call after mount */
     loadInitialData,
     /** @internal — replaces all features without remounting the map */

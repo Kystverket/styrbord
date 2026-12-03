@@ -30,6 +30,7 @@ import {
 import type { DrawMode, GeoJsonEditorProps } from "./GeoJsonEditor.types";
 import { useTerraDraw } from "./useTerraDraw";
 import { useDirectionalPoints } from "./useDirectionalPoints";
+import { useSelectionFocus } from "./useSelectionFocus";
 import type { DirectionalPointFeature } from "./useDirectionalPoints";
 import { GeoJsonEditorToolbar } from "./GeoJsonEditorToolbar";
 import { LayerToggle } from "../LayerToggle/LayerToggle";
@@ -38,6 +39,7 @@ import { GeoJsonViewerHoverPopup } from "../GeoJsonViewer/GeoJsonViewerHoverPopu
 import type { InteractiveFeature } from "~/hooks/useFeatureInteraction";
 import { MapCenterAction } from "../shared/MapCenterAction";
 import { SkipMapLink } from "../shared/SkipMapLink";
+import { useTranslation } from "~/translations";
 
 // ---------------------------------------------------------------------------
 // Defaults
@@ -220,6 +222,12 @@ export function GeoJsonEditor({
     [terraDrawModesKey],
   );
 
+  const setSelectionFocus = useSelectionFocus({
+    mapRef,
+    mapReady,
+    mapVersion,
+  });
+
   const terraDrawResult = useTerraDraw({
     mapRef,
     mapVersion,
@@ -232,6 +240,7 @@ export function GeoJsonEditor({
       emitCombinedRef.current(data);
     },
     onSelect: handleTerraDrawSelect,
+    onSelectionShapeChange: setSelectionFocus,
   });
 
   const {
@@ -240,6 +249,8 @@ export function GeoJsonEditor({
     deleteSelected: terraDeleteSelected,
     hasSelection: terraHasSelection,
     isReady: terraDrawReady,
+    canFinish,
+    finishDrawing,
   } = terraDrawResult;
 
   // Keep activeModeRef in sync so the click handler can check it.
@@ -319,6 +330,7 @@ export function GeoJsonEditor({
 
   // Combined selection state
   const hasSelection = terraHasSelection || directionalPoints.hasSelection;
+  const { t } = useTranslation();
 
   // Combined delete
   const deleteSelected = useCallback(() => {
@@ -865,6 +877,17 @@ export function GeoJsonEditor({
         {!disabled && (
           <MapCenterAction
             mapRef={mapRef}
+            action={
+              combinedMode === "linestring" || combinedMode === "polygon"
+                ? "addPoint"
+                : "setPoint"
+            }
+            secondaryAction={
+              canFinish
+                ? { label: t("toolbar.finish"), onClick: finishDrawing }
+                : undefined
+            }
+            onCancel={() => setActiveMode("static")}
             visible={
               showCenterAction &&
               (combinedMode === "point" ||
@@ -873,6 +896,20 @@ export function GeoJsonEditor({
                 combinedMode === "directional-point")
             }
           />
+        )}
+        {!disabled && !singleFeature && (
+          // Always mounted, so screen readers announce the hint when it appears.
+          <div role="status" className={editorStyles.modeHint} data-map-overlay>
+            {combinedMode === "select" && (
+              <span className={editorStyles.modeHintText}>
+                {t(
+                  deletable
+                    ? "toolbar.selectHint"
+                    : "toolbar.selectHintNoDelete",
+                )}
+              </span>
+            )}
+          </div>
         )}
         {hoverable && (
           <GeoJsonViewerHoverPopup

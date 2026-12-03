@@ -1,7 +1,10 @@
 import { useEffect, useState, type RefObject } from "react";
 import type * as maplibregl from "maplibre-gl";
+import { Tooltip } from "@kystverket/styrbord";
 import styles from "./MapCenterAction.module.css";
 import { useTranslation } from "~/translations";
+import { hideTooltip } from "~/utility/hideTooltip";
+import { MapIcon } from "./MapIcon";
 
 export interface MapCenterActionProps {
   /** Ref to the MapLibre map instance. */
@@ -13,11 +16,38 @@ export interface MapCenterActionProps {
    * - `undefined` — auto-detect (visible on touch devices)
    */
   visible?: boolean;
+  /**
+   * What pressing the button does, which sets its text.
+   * - `"select"` (default) — picks the location: "Velg"
+   * - `"setPoint"` — places a point: "Sett punkt"
+   * - `"addPoint"` — adds a point to a line or polygon: "Legg til punkt"
+   */
+  action?: "select" | "setPoint" | "addPoint";
+  /**
+   * A second button in the same box, after the main one — e.g. the editor's
+   * "Ferdig" while a line or polygon is drawn. Left out, only the main
+   * button shows.
+   */
+  secondaryAction?: {
+    label: string;
+    onClick: () => void;
+  };
+  /**
+   * Shows a cross at the end of the box, after a divider, that calls this —
+   * e.g. the editor's way out of a drawing mode. Left out, there is no cross.
+   */
+  onCancel?: () => void;
 }
 
 // ---------------------------------------------------------------------------
-// Crosshair SVG — thin + with a small center dot
+// Crosshair SVG — + with a small ring in the centre
 // ---------------------------------------------------------------------------
+
+/*
+ * Stroke 2.5. The circle (r 3.5) keeps the 2.25 px hole the thinner 1.5 px
+ * version had; the arms stop 8 px from the centre, 3 px clear of the circle.
+ */
+const CROSSHAIR_STROKE = 2.5;
 
 function CrosshairIcon() {
   return (
@@ -33,43 +63,43 @@ function CrosshairIcon() {
       <line
         x1="0"
         y1="20"
-        x2="16"
+        x2="12"
         y2="20"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth={CROSSHAIR_STROKE}
       />
       <line
-        x1="24"
+        x1="28"
         y1="20"
         x2="40"
         y2="20"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth={CROSSHAIR_STROKE}
       />
       {/* Vertical line */}
       <line
         x1="20"
         y1="0"
         x2="20"
-        y2="16"
+        y2="12"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth={CROSSHAIR_STROKE}
       />
       <line
         x1="20"
-        y1="24"
+        y1="28"
         x2="20"
         y2="40"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth={CROSSHAIR_STROKE}
       />
       {/* Center circle */}
       <circle
         cx="20"
         cy="20"
-        r="3"
+        r="3.5"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth={CROSSHAIR_STROKE}
         fill="none"
       />
     </svg>
@@ -77,9 +107,14 @@ function CrosshairIcon() {
 }
 
 // ---------------------------------------------------------------------------
-// Target / click icon for the button
+// Button icon — the crosshair in small, so the button reads as "pick here"
 // ---------------------------------------------------------------------------
 
+/*
+ * Same shape as CrosshairIcon at 18 px: a ring with a hole, a gap, then arms
+ * out to the edge. Drawn on a 24 grid with a 2-unit stroke (1.5 px), since the
+ * crosshair's own proportions scaled down would be too thin to read.
+ */
 function TargetIcon() {
   return (
     <svg
@@ -89,16 +124,55 @@ function TargetIcon() {
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="10" />
-      <circle cx="12" cy="12" r="6" />
-      <circle cx="12" cy="12" r="2" />
+      <line x1="0" y1="12" x2="6" y2="12" />
+      <line x1="18" y1="12" x2="24" y2="12" />
+      <line x1="12" y1="0" x2="12" y2="6" />
+      <line x1="12" y1="18" x2="12" y2="24" />
+      <circle cx="12" cy="12" r="3" />
     </svg>
   );
 }
+
+/** Material Symbols `check`, for the secondary action. */
+function CheckIcon() {
+  return (
+    <MapIcon
+      size={18}
+      d="M389-280.85 209.62-459.23 246.38-497 389-354.38 713.62-678l36.76 36.77L389-280.85Z"
+    />
+  );
+}
+
+/** Material Symbols `close`, for the cancel button. */
+function CloseIcon() {
+  return (
+    <MapIcon
+      size={18}
+      d="M291-253.85 253.85-291l189-189-189-189L291-706.15l189 189 189-189L706.15-669l-189 189 189 189L669-253.85l-189-189-189 189Z"
+    />
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Texts per action
+// ---------------------------------------------------------------------------
+
+const ACTION_KEYS = {
+  select: {
+    buttonText: "mapCenterAction.buttonText",
+    ariaLabel: "mapCenterAction.ariaLabel",
+  },
+  setPoint: {
+    buttonText: "mapCenterAction.setPoint",
+    ariaLabel: "mapCenterAction.setPointAriaLabel",
+  },
+  addPoint: {
+    buttonText: "mapCenterAction.addPoint",
+    ariaLabel: "mapCenterAction.addPointAriaLabel",
+  },
+} as const;
 
 // ---------------------------------------------------------------------------
 // Component
@@ -111,7 +185,13 @@ function TargetIcon() {
  * Shown by default on touch-primary devices (pointer: coarse).
  * Can be overridden with the `visible` prop.
  */
-export function MapCenterAction({ mapRef, visible }: MapCenterActionProps) {
+export function MapCenterAction({
+  mapRef,
+  visible,
+  action = "select",
+  secondaryAction,
+  onCancel,
+}: MapCenterActionProps) {
   const [isTouchDevice, setIsTouchDevice] = useState(false);
   const { t } = useTranslation();
 
@@ -178,15 +258,49 @@ export function MapCenterAction({ mapRef, visible }: MapCenterActionProps) {
       <div className={styles.crosshair}>
         <CrosshairIcon />
       </div>
-      <button
-        type="button"
-        className={styles.actionButton}
-        onClick={handleClick}
-        aria-label={t("mapCenterAction.ariaLabel")}
-      >
-        <TargetIcon />
-        <span>{t("mapCenterAction.buttonText")}</span>
-      </button>
+      <div className={styles.actionBar} data-map-overlay>
+        <button
+          type="button"
+          className={styles.actionButton}
+          onClick={handleClick}
+          aria-label={t(ACTION_KEYS[action].ariaLabel)}
+        >
+          <TargetIcon />
+          <span>{t(ACTION_KEYS[action].buttonText)}</span>
+        </button>
+        {secondaryAction && (
+          <>
+            <div className={styles.actionDivider} />
+            <button
+              type="button"
+              className={styles.actionButton}
+              onClick={secondaryAction.onClick}
+            >
+              <CheckIcon />
+              <span>{secondaryAction.label}</span>
+            </button>
+          </>
+        )}
+        {onCancel && (
+          <>
+            <div className={styles.actionDivider} />
+            <Tooltip content={t("mapCenterAction.cancel")} placement="top">
+              <button
+                type="button"
+                data-size="sm"
+                className={[styles.actionButton, styles.iconButton].join(" ")}
+                onClick={() => {
+                  hideTooltip();
+                  onCancel();
+                }}
+                aria-label={t("mapCenterAction.cancel")}
+              >
+                <CloseIcon />
+              </button>
+            </Tooltip>
+          </>
+        )}
+      </div>
     </>
   );
 }

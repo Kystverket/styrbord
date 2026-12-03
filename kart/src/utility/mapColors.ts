@@ -67,6 +67,13 @@ export const DRAW_SELECTION_POINT_COLOR = hex(token.accent.borderDefault);
 /** Midpoint handles, which insert a new vertex when dragged. */
 export const DRAW_MIDPOINT_COLOR = hex(token.accent.baseHover);
 
+/**
+ * Focus ring around a selected feature in the editor — the same two-tone ring
+ * Designsystemet draws on focused controls: white inside, dark blue outside.
+ */
+export const FOCUS_INNER_COLOR = hex(token.focus.inner);
+export const FOCUS_OUTER_COLOR = hex(token.focus.outer);
+
 // ---------------------------------------------------------------------------
 // Viewing — read-only geometry (GeoJsonViewer, createSimpleLayer)
 // ---------------------------------------------------------------------------
@@ -120,9 +127,6 @@ export const SELECTED_COLOR: HexColor = "#0062ba";
 export const HOVER_COLOR = withAlpha(SELECTED_COLOR, 0.4);
 /** Glow behind a selected point, and the marker `box-shadow` for directional points. */
 export const SELECTED_GLOW_COLOR = withAlpha(SELECTED_COLOR, 0.5);
-
-/** Outline on a terra-draw selected vertex — a hard red that reads as "grab me". */
-export const DRAW_SELECTED_OUTLINE_COLOR: HexColor = "#ff0000";
 
 /** The south (muted) half of the compass needle. */
 export const COMPASS_MUTED_COLOR: HexColor = "#b0b0b0";
