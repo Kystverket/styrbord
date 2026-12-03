@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.21.1](https://github.com/Kystverket/styrbord/compare/styrbord-v2.21.0...styrbord-v2.21.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **base:** Oppdater storybook dokumentasjon til å være mer riktig til hvordan komponentene brukes samt Storybook update ([#444](https://github.com/Kystverket/styrbord/issues/444)) ([b117cf7](https://github.com/Kystverket/styrbord/commit/b117cf7ce57cd823a853c72d19ebb9804122ba7a))
+
 ## [2.21.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.20.0...styrbord-v2.21.0) (2026-12-02)
 
 
