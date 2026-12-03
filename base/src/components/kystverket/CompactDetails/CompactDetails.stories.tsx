@@ -32,11 +32,7 @@ export const Default: Story = {
     label: 'Label',
     children: 'The quick brown fox jumps over the lazy dog',
   },
-  render: (args) => (
-    <Surface width="full">
-      <CompactDetails {...args} />
-    </Surface>
-  ),
+  render: (args) => <CompactDetails {...args} />,
 };
 
 export const Open: Story = {
@@ -45,11 +41,7 @@ export const Open: Story = {
     defaultOpen: true,
     children: 'The quick brown fox jumps over the lazy dog',
   },
-  render: (args) => (
-    <Surface width="full">
-      <CompactDetails {...args} />
-    </Surface>
-  ),
+  render: (args) => <CompactDetails {...args} />,
 };
 
 export const Controlled: Story = {
@@ -59,11 +51,7 @@ export const Controlled: Story = {
   },
   render: (args) => {
     const [open, setOpen] = useState(false);
-    return (
-      <Surface width="full">
-        <CompactDetails {...args} open={open} onOpenChange={setOpen} />
-      </Surface>
-    );
+    return <CompactDetails {...args} open={open} onOpenChange={setOpen} />;
   },
 };
 

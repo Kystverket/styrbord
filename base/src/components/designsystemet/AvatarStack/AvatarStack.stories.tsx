@@ -1,5 +1,5 @@
 import type { Meta, StoryFn } from '@storybook/react-vite';
-import { Avatar, AvatarStack, Tooltip } from '~/main';
+import { Avatar, AvatarStack, Surface, Tooltip } from '~/main';
 import cat1 from '@assets/img/cats/Cat 1.jpg';
 import cat2 from '@assets/img/cats/Cat 2.jpg';
 import cat3 from '@assets/img/cats/Cat 3.jpg';
@@ -97,20 +97,20 @@ export default meta;
 export const Preview: Story = (args) => <AvatarStack {...args}>{textAvatars}</AvatarStack>;
 
 export const Expandable: Story = (args) => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--ds-size-6)' }}>
-    <div>
+  <Surface gap={6}>
+    <Surface>
       <p>expandable (hover or focus to expand)</p>
       <AvatarStack {...args} expandable>
         {imageAvatars}
       </AvatarStack>
-    </div>
-    <div>
+    </Surface>
+    <Surface>
       <p>expandable="fixed" (width stays constant)</p>
       <AvatarStack {...args} expandable="fixed">
         {imageAvatars}
       </AvatarStack>
-    </div>
-  </div>
+    </Surface>
+  </Surface>
 );
 
 export const WithSuffix: Story = (args) => (
@@ -121,7 +121,7 @@ export const WithSuffix: Story = (args) => (
 );
 
 export const ExpandableWithTooltips: Story = (args) => (
-  <div>
+  <Surface>
     <p>expandable — tooltip on hover</p>
     <AvatarStack {...args} expandable aria-label="Deltakere i møtet">
       <li>
@@ -153,5 +153,5 @@ export const ExpandableWithTooltips: Story = (args) => (
         </Tooltip>
       </li>
     </AvatarStack>
-  </div>
+  </Surface>
 );

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
-import { Card, Details, DetailsProps, Surface } from '~/main';
+import { Card, Details, Surface } from '~/main';
 
 const meta = {
   title: 'Components/Data display/Details',
@@ -22,17 +22,16 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const defaultArgs: DetailsProps = {
-  children: (
-    <>
-      <Details.Summary>Details header</Details.Summary>
-      <Details.Content>Details content</Details.Content>
-    </>
-  ),
-};
-
 export const Default: Story = {
-  args: defaultArgs,
+  args: {},
+  render: () => {
+    return (
+      <Details>
+        <Details.Summary>Details header</Details.Summary>
+        <Details.Content>Details content</Details.Content>
+      </Details>
+    );
+  },
 };
 
 export const InCard: Story = {

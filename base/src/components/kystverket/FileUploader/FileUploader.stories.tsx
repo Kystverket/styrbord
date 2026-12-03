@@ -411,6 +411,11 @@ export const withFileScanFailed: Story = {
   },
 };
 
+/**
+ * Bildene og forhåndsvisningene hentes fra `FileRetrieverContext`, ikke fra `files`. Komponenten slår opp hver fil
+ * med `storageId`. I denne storyen gir contexten tilbake to kattebilder og en PDF, så det er `storageId` som
+ * bestemmer hva som vises, ikke filnavnet.
+ */
 export const WithFilePreview: Story = {
   args: {
     ...defaultProps,

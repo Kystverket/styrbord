@@ -26,7 +26,7 @@ SideSheet består av to uavhengige context-systemer - ingen av dem krever at du 
   },
   decorators: [
     (Story) => (
-      <div style={{ height: '150vh' }}>
+      <div style={{ height: '40rem' }}>
         <Story />
       </div>
     ),
