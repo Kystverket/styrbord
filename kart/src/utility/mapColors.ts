@@ -77,10 +77,13 @@ export const VIEW_LINE_COLOR = hex(token.primary.baseDefault);
 export const VIEW_FILL_COLOR = VIEW_LINE_COLOR;
 /** Default polygon fill opacity for read-only geometry. */
 export const VIEW_FILL_OPACITY = DRAW_FILL_OPACITY;
-/** Point circle colour. */
-export const VIEW_POINT_COLOR = hex(token.accent.borderDefault);
-/** Point circle stroke, matching the line colour. */
-export const VIEW_POINT_STROKE_COLOR = hex(token.primary.baseDefault);
+/** Point circle colour, the same as lines and polygons. */
+export const VIEW_POINT_COLOR = VIEW_LINE_COLOR;
+/**
+ * White ring around a point, as the editor draws its points
+ * (DRAW_CONTRAST_COLOR), so it stays visible over dark tiles.
+ */
+export const VIEW_POINT_STROKE_COLOR = hex(token.neutral.backgroundDefault);
 
 // ---------------------------------------------------------------------------
 // Feature labels

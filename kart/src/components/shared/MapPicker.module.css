@@ -1,16 +1,62 @@
+/*
+ * Two layers of styling:
+ *
+ * - `.mapContainer` — size and placement, for the components' own maps
+ *   (GeoJsonEditor, GeoJsonViewer). Includes `container-type`, which the
+ *   overlays need but which would collapse a map sized by its content, so it
+ *   is never put on an app's map.
+ * - `[data-styrbord-map]` — the look: background, font, controls, fading.
+ *   useMaplibreMap sets it on every map, including ones an app builds with
+ *   the hook directly, so they look the same. It sets no size or position.
+ *   An attribute rather than a class, because React rewrites `className` on
+ *   re-render and would drop a class added from outside.
+ */
+
 .mapContainer {
   position: relative;
   width: 100%;
   height: 400px;
-  border: 1px solid var(--ds-color-neutral-border-default);
-  border-radius: var(--ds-border-radius-lg);
   overflow: hidden;
+  /* Lets the overlays react to the map's width rather than the window's. */
+  container-type: inline-size;
 }
 
-.mapContainer:fullscreen,
-.mapContainer:global(.maplibregl-pseudo-fullscreen) {
-  border: none;
-  border-radius: 0;
+[data-styrbord-map] {
+  /* Shows where the tiles end: the map style has no background layer. */
+  background: var(--ds-color-neutral-background-tinted);
+  /* For everything that floats on the map (toolbars, action bar, hint, layer
+     panel). The shadow alone is enough in light mode. */
+  --map-surface-shadow: var(--ds-shadow-md);
+  /* Dividers between buttons in those boxes. */
+  --map-divider-color: var(--ds-color-neutral-surface-hover);
+}
+
+/* In dark mode the shadow vanishes against the dark background, and
+   surface-default is barely lighter than background-tinted, so the floating
+   boxes get a thin ring as well. `light-dark()` follows the `color-scheme`
+   Designsystemet sets for its schemes (auto included), so there is no
+   dark-mode selector to keep in step. A ring rather than a border, so the
+   boxes keep their size. Without `light-dark()`, the shadow alone. */
+@supports (color: light-dark(red, red)) {
+  [data-styrbord-map] {
+    --map-surface-shadow:
+      0 0 0 1px light-dark(transparent, var(--ds-color-neutral-border-subtle)),
+      var(--ds-shadow-md);
+    /* The dividers match the ring in dark mode, where surface-hover is too
+       close to the box to read. border-subtle is too strong for a divider
+       in light mode, so it keeps surface-hover there. */
+    --map-divider-color: light-dark(
+      var(--ds-color-neutral-surface-hover),
+      var(--ds-color-neutral-border-subtle)
+    );
+  }
+}
+
+/* MapLibre sets Helvetica on the map element, and everything we put on the
+   map inherits it. Only the family is reset; MapLibre's size stays for its own
+   attribution text. */
+[data-styrbord-map]:global(.maplibregl-map) {
+  font-family: var(--ds-font-family);
 }
 
 .mapContainer.disabled {
@@ -19,46 +65,61 @@
 }
 
 /* Map controls: MapLibre's zoom and fullscreen, plus any of ours in the same stack. */
-.mapContainer :global(.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group) {
+[data-styrbord-map]
+  :global(.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group) {
   margin: 0 10px 8px 0;
 }
 
-.mapContainer :global(.maplibregl-ctrl.maplibregl-ctrl-group) {
+[data-styrbord-map] :global(.maplibregl-ctrl.maplibregl-ctrl-group) {
   padding: 4px;
-  border-radius: var(--ds-border-radius-default);
+  /* 6 px, off the token scale on purpose: the default (4 px) looked too
+     square around the 4 px-rounded buttons inside. */
+  border-radius: 6px;
   background: var(--ds-color-neutral-surface-default);
-  box-shadow: var(--ds-shadow-md);
+  box-shadow: var(--map-surface-shadow);
+  /* The buttons carry data-size="sm" for their tooltips (see
+     controlTooltips.ts), which would shrink any size token read inside them.
+     Resolved here, on the group, they keep the map's size. */
+  --map-ctrl-button: var(--ds-size-9);
+  --map-ctrl-gap: var(--ds-size-1);
+  --map-ctrl-divider: var(--ds-size-7);
 }
 
 /* `:focus` as well, because MapLibre squares off the corners of a focused button. */
-.mapContainer :global(.maplibregl-ctrl.maplibregl-ctrl-group button),
-.mapContainer :global(.maplibregl-ctrl.maplibregl-ctrl-group button:focus) {
-  width: var(--ds-size-9);
-  height: var(--ds-size-9);
+[data-styrbord-map] :global(.maplibregl-ctrl.maplibregl-ctrl-group button),
+[data-styrbord-map]
+  :global(.maplibregl-ctrl.maplibregl-ctrl-group button:focus) {
+  width: var(--map-ctrl-button);
+  height: var(--map-ctrl-button);
   border-radius: var(--ds-border-radius-default);
   color: var(--ds-color-neutral-text-default);
 }
 
-.mapContainer :global(.maplibregl-ctrl.maplibregl-ctrl-group button + button) {
+[data-styrbord-map]
+  :global(.maplibregl-ctrl.maplibregl-ctrl-group button + button) {
   position: relative;
-  margin-top: calc(2 * var(--ds-size-1));
+  margin-top: calc(2 * var(--map-ctrl-gap));
   border-top: none;
 }
 
-.mapContainer
+[data-styrbord-map]
   :global(.maplibregl-ctrl.maplibregl-ctrl-group button + button)::before {
   content: "";
   position: absolute;
-  top: calc(-1 * var(--ds-size-1));
+  top: calc(-1 * var(--map-ctrl-gap));
   left: 50%;
-  width: var(--ds-size-7);
+  width: var(--map-ctrl-divider);
   height: 1px;
   transform: translateX(-50%);
-  background: var(--ds-color-neutral-surface-hover);
+  background: var(--map-divider-color);
+}
+
+[data-styrbord-map] :global(.maplibregl-ctrl.maplibregl-ctrl-group button) {
+  transition: background-color 150ms ease;
 }
 
 @media (hover: hover) {
-  .mapContainer
+  [data-styrbord-map]
     :global(
       .maplibregl-ctrl.maplibregl-ctrl-group button:not(:disabled):hover
     ) {
@@ -66,13 +127,14 @@
   }
 }
 
-.mapContainer
+[data-styrbord-map]
   :global(.maplibregl-ctrl.maplibregl-ctrl-group button:not(:disabled):active) {
   background-color: var(--ds-color-neutral-surface-active);
 }
 
-/* Material Symbols, weight 300, 20 px — drawn as masks so they take the text colour. */
-.mapContainer
+/* Material Symbols, weight 300, 20 px — drawn as masks so they take the text colour.
+   The stroke (19.2 in the 960 viewBox = 0.4 px at 20 px) is MapIcon's; change both together. */
+[data-styrbord-map]
   :global(
     .maplibregl-ctrl
       button:is(
@@ -89,36 +151,36 @@
   mask-repeat: no-repeat;
 }
 
-.mapContainer
+[data-styrbord-map]
   :global(
     .maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon
   ) {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M454-454H260v-52h194v-194h52v194h194v52H506v194h-52v-194Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath stroke='%23000' stroke-width='19.2' d='M454-454H260v-52h194v-194h52v194h194v52H506v194h-52v-194Z'/%3E%3C/svg%3E");
 }
 
-.mapContainer
+[data-styrbord-map]
   :global(
     .maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon
   ) {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M252-454v-52h456v52H252Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath stroke='%23000' stroke-width='19.2' d='M252-454v-52h456v52H252Z'/%3E%3C/svg%3E");
 }
 
-.mapContainer
+[data-styrbord-map]
   :global(
     .maplibregl-ctrl button.maplibregl-ctrl-fullscreen .maplibregl-ctrl-icon
   ) {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M260-260v-220h52v168h168v52H260Zm388-220v-168H480v-52h220v220h-52Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath stroke='%23000' stroke-width='19.2' d='M260-260v-220h52v168h168v52H260Zm388-220v-168H480v-52h220v220h-52Z'/%3E%3C/svg%3E");
 }
 
-.mapContainer
+[data-styrbord-map]
   :global(
     .maplibregl-ctrl button.maplibregl-ctrl-shrink .maplibregl-ctrl-icon
   ) {
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M432-432v220h-52v-168H212v-52h220Zm148-316v168h168v52H528v-220h52Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath stroke='%23000' stroke-width='19.2' d='M432-432v220h-52v-168H212v-52h220Zm148-316v168h168v52H528v-220h52Z'/%3E%3C/svg%3E");
 }
 
 @media (forced-colors: active) {
-  .mapContainer
+  [data-styrbord-map]
     :global(
       .maplibregl-ctrl
         button:is(
@@ -132,6 +194,19 @@
     forced-color-adjust: none;
     background: ButtonText;
   }
+}
+
+/* Controls fade while the map is panned (`data-panning`, set by useMaplibreMap),
+   so they hide less of it. Overlays opt in with `data-map-overlay`; the
+   MapCenterAction crosshair does not, since it is what the user aims with. */
+[data-styrbord-map] :global(.maplibregl-control-container),
+[data-styrbord-map] [data-map-overlay] {
+  transition: opacity 150ms ease;
+}
+
+[data-styrbord-map][data-panning] :global(.maplibregl-control-container),
+[data-styrbord-map][data-panning] [data-map-overlay] {
+  opacity: 0.5;
 }
 
 .mapHint {

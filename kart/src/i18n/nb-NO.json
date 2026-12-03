@@ -1,4 +1,7 @@
 {
+  "controls": {
+    "label": "Kartkontroller"
+  },
   "drawMode": {
     "directionalPoint": "Tegn retningspunkt",
     "linestring": "Tegn linje",
@@ -14,8 +17,8 @@
     "longitudePlaceholder": "f.eks. 10.3951"
   },
   "fitBoundsControl": {
-    "showAll": "Vis alle markeringer",
-    "showOne": "Vis markering"
+    "showAll": "Zoom til markeringer",
+    "showOne": "Zoom til markering"
   },
   "fullscreen": {
     "enter": "Vis i fullskjerm",
@@ -32,13 +35,23 @@
     "show": "Vis kartlag",
     "toggleButtonLabel": "Kartlag"
   },
+  "map": {
+    "label": "Kart",
+    "marker": "Kartmarkør",
+    "toggleAttribution": "Vis eller skjul kilder"
+  },
   "mapCenterAction": {
     "ariaLabel": "Velg i sentrum av kartet",
     "buttonText": "Velg her"
   },
+  "skipMap": "Hopp over kartet",
   "toolbar": {
     "delete": "Slett valgt",
     "import": "Importer GeoJSON",
     "select": "Velg/rediger"
+  },
+  "zoom": {
+    "in": "Zoom inn",
+    "out": "Zoom ut"
   }
 }

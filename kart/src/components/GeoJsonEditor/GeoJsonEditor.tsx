@@ -37,6 +37,7 @@ import { ensureCollectionConsistency } from "~/utility/collection";
 import { GeoJsonViewerHoverPopup } from "../GeoJsonViewer/GeoJsonViewerHoverPopup";
 import type { InteractiveFeature } from "~/hooks/useFeatureInteraction";
 import { MapCenterAction } from "../shared/MapCenterAction";
+import { SkipMapLink } from "../shared/SkipMapLink";
 
 // ---------------------------------------------------------------------------
 // Defaults
@@ -846,6 +847,7 @@ export function GeoJsonEditor({
         .join(" ")}
     >
       <div ref={mapContainerRef} className={mapStyles.mapContainer}>
+        {!disabled && <SkipMapLink />}
         {!disabled && !singleFeature && (
           <GeoJsonEditorToolbar
             modes={modes}
