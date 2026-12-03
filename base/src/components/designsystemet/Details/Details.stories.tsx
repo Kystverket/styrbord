@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
-import { Card, Details, DetailsProps, Surface } from '~/main';
+import { Card, Details, Surface } from '~/main';
 
 const meta = {
   title: 'Components/Data display/Details',
