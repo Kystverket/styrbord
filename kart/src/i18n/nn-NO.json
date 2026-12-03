@@ -25,7 +25,11 @@
     "exit": "Avslutt fullskjerm"
   },
   "layers": {
+    "active": "aktive",
+    "activeLayers": "Aktive kartlag",
+    "activeOne": "aktiv",
     "backgroundMaps": "Bakgrunnskart",
+    "clearFilter": "Fjern søkjetekst",
     "defaultCategory": "Lag",
     "filterAriaLabel": "Filtrer kartlag",
     "hide": "Skjul kartlag",

@@ -53,14 +53,16 @@
 
 .panel {
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   width: 352px;
   max-width: 100%;
   max-height: 700px;
-  /* Let the panel shrink below its content inside .root, then scroll. */
+  /* Let the panel shrink below its content inside .root; the list scrolls. */
   min-height: 0;
   flex-shrink: 1;
-  overflow-y: auto;
-  padding: var(--ds-size-2);
+  /* Clips the list's scrollbar to the rounded corners. */
+  overflow: hidden;
   background: var(--ds-color-neutral-surface-default);
   border-radius: var(--ds-border-radius-lg);
   box-shadow: var(--map-surface-shadow);
@@ -69,15 +71,70 @@
   line-height: 1.5;
 }
 
+/* The search stays at the top and only the list below it scrolls, so it is
+   always one step away. Its divider runs the full width of the panel. */
 .filterWrapper {
-  padding: var(--ds-size-3);
+  flex-shrink: 0;
+  padding: calc(var(--ds-size-2) + var(--ds-size-3));
+  border-bottom: 1px solid var(--map-divider-color);
 }
 
-/* Each section is separated from the one above it by a divider. */
+.panelBody {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--ds-size-2) var(--ds-size-2);
+}
+
+/* The search's divider stands in for the first section's. */
+.panelBody > .section:first-child {
+  margin-top: 0;
+}
+
+.panelBody > .section:first-child::before {
+  content: none;
+}
+
+/* The search text one step below the input's default, at the light weight
+   (Museo Sans has 300, 500 and 700; 400 would resolve to 500). Only with a
+   fine pointer: iOS zooms the page into a focused input under 16 px. */
+@media (hover: hover) and (pointer: fine) {
+  .filterWrapper :global(.ds-input) {
+    font-size: var(--ds-font-size-4);
+  }
+}
+
+.filterWrapper :global(.ds-input) {
+  font-weight: 300;
+}
+
+/* Each section is separated from the one above it by a divider, inset to
+   line up with the rows' content (their padding) rather than run to the
+   panel's edge. */
 .section {
-  border-top: 1px solid var(--ds-color-neutral-border-subtle);
+  position: relative;
   margin-top: var(--ds-size-2);
   padding-top: var(--ds-size-2);
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: var(--ds-size-3);
+  /* The toolbar dividers' colour (MapPicker.module.css). */
+  border-top: 1px solid var(--map-divider-color);
+}
+
+/* The collapsible groups follow one another as a plain list, without a
+   divider between them. The divider stays above the first of them, where the
+   application's own layers and the background maps end. */
+.section:has(> .groupToggle) + .section:has(> .groupToggle) {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.section:has(> .groupToggle) + .section:has(> .groupToggle)::before {
+  content: none;
 }
 
 .sectionHeading {
@@ -86,7 +143,44 @@
   gap: var(--ds-size-2);
   padding: var(--ds-size-3);
   color: var(--ds-color-neutral-text-subtle);
-  font-weight: var(--ds-font-weight-regular);
+  /* Medium, like the layer names: the theme's regular is 300, which made
+     the headings the faintest text in the panel. */
+  font-weight: var(--ds-font-weight-medium);
+}
+
+/* An open group's layers get a faint background, so the block and its end
+   are visible. The group's name stays plain above it, a row like the others. */
+.groupBody {
+  border-radius: var(--ds-border-radius-md);
+  background: var(--ds-color-neutral-background-tinted);
+}
+
+/* The layer names inside a group in the light weight, so the group names
+   (500) stand out above them. Weight 400 would render as 500 in Museo Sans. */
+.groupBody .rowLabel {
+  font-weight: 300;
+}
+
+/* In dark mode background-tinted is barely darker than the panel; the
+   slightly lighter surface-tinted shows about as faintly as the light one
+   does. `light-dark()` follows Designsystemet's `color-scheme`, as the map
+   surfaces do (MapPicker.module.css). */
+@supports (color: light-dark(red, red)) {
+  .groupBody {
+    background: light-dark(
+      var(--ds-color-neutral-background-tinted),
+      var(--ds-color-neutral-surface-tinted)
+    );
+  }
+}
+
+/* A plain heading belongs to the rows below it, so it sits closer to them
+   than to the divider above. The collapsible ones are buttons and keep their
+   full padding. */
+.sectionHeading:not(.groupToggle) {
+  padding-bottom: var(--ds-size-1);
+  /* One step below the rows: a label for the rows, not a row itself. */
+  font-size: var(--ds-font-size-3);
 }
 
 .groupToggle {
@@ -120,17 +214,49 @@
   min-width: 0;
 }
 
-.groupCount {
+/* How many of a group's layers are on; shown only when some are. */
+.activeBadge {
   flex-shrink: 0;
+  min-width: 1.5em;
+  padding: 0 var(--ds-size-1);
+  box-sizing: border-box;
+  border-radius: var(--ds-border-radius-full);
+  /* Active, not tinted: in dark mode tinted is barely lighter than the
+     panel, and the badge read as a bare number. */
+  background: var(--ds-color-neutral-surface-active);
+  color: var(--ds-color-neutral-text-default);
+  font-size: var(--ds-font-size-3);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Active is barely darker than the row's hover background; the panel's own
+   surface stands out from it instead. */
+.groupToggle:hover .activeBadge {
+  background: var(--ds-color-neutral-surface-default);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* --- Layer rows ---------------------------------------------------------- */
 
+/* Checkbox and swatch line up with the name, the first line, as Designsystemet
+   does for a control with a description; the description hangs below. */
 .layerItem {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--ds-size-2);
-  padding: var(--ds-size-3);
+  /* Less above and below than to the sides: with the 9 px of each row the
+     gap between two rows was wider than the one around the whole section. */
+  padding: var(--ds-size-2) var(--ds-size-3);
   border-radius: var(--ds-border-radius-default);
   min-width: 0;
   /* Containing block for the label overlay below. */
@@ -160,30 +286,72 @@
 
 /*
  * Designsystemet nudges a toggle down to the first line of the label inside
- * its own field. The switch's label sits outside that field, beside it, and
- * the row already centres the switch — the nudge only puts it off centre.
+ * its own field. The checkbox's label sits outside that field, beside it, so
+ * the nudge is worked out from the wrong line height; the field below centres
+ * the checkbox on the name's line instead.
  */
-.layerItem input[role="switch"] {
+.layerItem input[type="checkbox"] {
+  translate: none;
+}
+
+/* Its field holds only the checkbox: one line tall, checkbox centred in it. */
+.layerItem :global(.ds-field):has(input[type="checkbox"]) {
+  height: 1lh;
+}
+
+/*
+ * The background maps' radios do sit in a field with their label, but the
+ * nudge is worked out from the input's own line height (16 px text), not the
+ * label's (the panel's 14 px), so it lands 1.5 px low. Centred in the field
+ * instead, like the checkboxes in their rows.
+ */
+.layerItem :global(.ds-field) {
+  align-items: center;
+}
+
+.layerItem input[type="radio"] {
   translate: none;
 }
 
 .rowLabel {
   display: flex;
   flex: 1;
-  align-items: center;
-  gap: var(--ds-size-3);
+  align-items: flex-start;
+  gap: var(--ds-size-2);
   min-width: 0;
   cursor: pointer;
+}
+
+/*
+ * The legend colour sits on a small light plate: the colours are chosen for
+ * the map, which is light in either scheme, and on the dark panel a dark
+ * colour would vanish. The plate is in the light scheme (`data-color-scheme`
+ * on it), so it shows the colour as it looks on the map. The plate is the
+ * checkbox's size, but white and with a small colour inside it does not read
+ * as a second control. Centred on the name's line rather than the row.
+ */
+.swatchPlate {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: var(--ds-size-6);
+  height: var(--ds-size-6);
+  margin-block-start: calc((1lh - var(--ds-size-6)) / 2);
+  /* A little further from the checkbox than from the name it marks. */
+  margin-inline-start: var(--ds-size-1);
+  border-radius: var(--ds-border-radius-sm);
+  background: var(--ds-color-neutral-background-default);
+  box-shadow: 0 0 0 1px var(--ds-color-neutral-border-subtle);
 }
 
 .swatch {
   position: relative;
   box-sizing: border-box;
-  flex-shrink: 0;
-  width: var(--ds-size-6);
-  height: var(--ds-size-6);
+  width: calc(var(--ds-size-5) - 4px);
+  height: calc(var(--ds-size-5) - 4px);
   border: 2px solid;
-  border-radius: var(--ds-border-radius-default);
+  border-radius: 2px;
   overflow: hidden;
 }
 
@@ -212,11 +380,14 @@
 .description {
   color: var(--ds-color-neutral-text-subtle);
   font-size: var(--ds-font-size-3);
+  font-weight: 300;
 }
 
 .emptyMessage {
   padding: var(--ds-size-3);
-  font-size: var(--ds-font-size-3);
+  /* The search field's text size and weight (see .filterWrapper). */
+  font-size: var(--ds-font-size-4);
+  font-weight: 300;
   color: var(--ds-color-neutral-text-subtle);
   text-align: center;
 }
