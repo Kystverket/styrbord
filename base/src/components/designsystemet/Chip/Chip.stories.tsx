@@ -33,6 +33,21 @@ export const Preview: Story = {
   },
 };
 
+export const Types: Story = {
+  render: () => (
+    <Surface gap={4} align="start">
+      <Chip.Radio name="types" value="radio" defaultChecked>
+        Radio
+      </Chip.Radio>
+      <Chip.Checkbox name="types-checkbox" value="checkbox" defaultChecked>
+        Checkbox
+      </Chip.Checkbox>
+      <Chip.Removable aria-label="Slett Removable">Removable</Chip.Removable>
+      <Chip.Button>Button</Chip.Button>
+    </Surface>
+  ),
+};
+
 export const Sizes: Story = {
   render: () => (
     <Surface gap={2}>

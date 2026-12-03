@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useEffect, useState } from 'react';
 import { styrbordPaletteColors, styrbordSemanticColors } from '@kystverket/styrbord-tokens/colors';
-import { DataColor, Heading } from '~/main';
+import { DataColor, Heading, Paragraph } from '~/main';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
 import Surface from './Surface';
 import { SurfaceProps, surfaceBorderStyles, surfaceColorVariants, surfaceSizes } from './Surface.types';
@@ -30,24 +31,20 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const Item = ({ children, ...props }: SurfaceProps) => (
-  <Surface data-color="primary" p={4} {...props}>
-    {children}
-  </Surface>
-);
-
 const items = (
   <>
-    <Item>Første</Item>
-    <Item data-color="lyng" data-color-variant="subtle">
+    <Surface data-color="primary" p={4}>
+      Første
+    </Surface>
+    <Surface p={4} data-color="lyng" data-color-variant="subtle">
       Andre
-    </Item>
-    <Item data-color="lyng" data-color-variant="tinted">
+    </Surface>
+    <Surface p={4} data-color="lyng" data-color-variant="tinted">
       Tredje
-    </Item>
-    <Item data-color="lyng" data-color-variant="base">
+    </Surface>
+    <Surface p={4} data-color="lyng" data-color-variant="base">
       Fjerde
-    </Item>
+    </Surface>
   </>
 );
 
@@ -117,8 +114,12 @@ export const DataSize: Story = {
     gap: 4,
     children: (['sm', 'md', 'lg'] as const).map((dataSize) => (
       <Surface key={dataSize} data-size={dataSize} data-color="primary" p={6} gap={4} radius="lg" horizontal>
-        <Item data-color="info">data-size=&quot;{dataSize}&quot;</Item>
-        <Item data-color="info">p=&#123;6&#125; gap=&#123;4&#125;</Item>
+        <Surface p={4} data-color="info">
+          data-size=&quot;{dataSize}&quot;
+        </Surface>
+        <Surface p={4} data-color="info">
+          p=&#123;6&#125; gap=&#123;4&#125;
+        </Surface>
       </Surface>
     )),
   },
@@ -171,9 +172,9 @@ export const Radius: Story = {
     horizontal: true,
     wrap: true,
     children: (['none', 'default', 'sm', 'md', 'lg', 'xl', 'full'] as const).map((radius) => (
-      <Item key={radius} radius={radius} p={6} border-style="solid">
+      <Surface key={radius} data-color="primary" radius={radius} p={6} border-style="solid">
         {radius}
-      </Item>
+      </Surface>
     )),
   },
 };
@@ -187,61 +188,100 @@ export const WrapAndBasis: Story = {
           Grow
         </Heading>
         <Surface gap={4} horizontal>
-          <Item grow={3}>3</Item>
-          <Item data-color="info" grow={2}>
+          <Surface data-color="primary" p={4} grow={3}>
+            3
+          </Surface>
+          <Surface p={4} data-color="info" grow={2}>
             2
-          </Item>
-          <Item data-color="success" grow={1}>
+          </Surface>
+          <Surface p={4} data-color="success" grow={1}>
             1
-          </Item>
+          </Surface>
         </Surface>
         <Heading level={3} data-size="xs">
           Wrap
         </Heading>
         <Surface gap={4} horizontal wrap>
-          <Item grow basis={30}>
+          <Surface data-color="primary" p={4} grow basis={30}>
             1
-          </Item>
-          <Item data-color="info" grow basis={30}>
+          </Surface>
+          <Surface p={4} data-color="info" grow basis={30}>
             2
-          </Item>
-          <Item data-color="success" grow basis={30}>
+          </Surface>
+          <Surface p={4} data-color="success" grow basis={30}>
             3
-          </Item>
+          </Surface>
         </Surface>
         <Heading level={3} data-size="xs">
           Reverse wrap
         </Heading>
         <Surface gap={4} horizontal wrap="reverse">
-          <Item grow basis={30}>
+          <Surface data-color="primary" p={4} grow basis={30}>
             1
-          </Item>
-          <Item data-color="info" grow basis={30}>
+          </Surface>
+          <Surface p={4} data-color="info" grow basis={30}>
             2
-          </Item>
-          <Item data-color="success" grow basis={30}>
+          </Surface>
+          <Surface p={4} data-color="success" grow basis={30}>
             3
-          </Item>
+          </Surface>
         </Surface>
       </>
     ),
   },
 };
 
+/** Shows the viewport width live, so it is clear which breakpoints have kicked in. */
+const ViewportWidth = () => {
+  const [width, setWidth] = useState(() => window.innerWidth);
+  useEffect(() => {
+    const update = () => setWidth(window.innerWidth);
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+  return <Paragraph>Vinduet er nå {width}px bredt.</Paragraph>;
+};
+
+const breakpoints = [
+  ['screen-xxs', 384],
+  ['screen-xs', 512],
+  ['screen-sm', 640],
+  ['screen-md', 768],
+  ['screen-lg', 1024],
+] as const;
+
+/**
+ * `horizontal` kan få et brytepunkt i stedet for `true`. Da ligger barna under hverandre på smale skjermer og legger
+ * seg på rad fra brytepunktet og opp. Endre bredden med viewport-knappen i verktøylinja (Canvas), eller endre
+ * størrelsen på nettleservinduet. Brytepunktene følger bredden på vinduet (her: forhåndsvisningen), ikke på containeren.
+ */
 export const HorizontalBreakpoints: Story = {
+  parameters: {
+    // In its own iframe on the docs page too: the breakpoints are media queries, and inline they would measure the
+    // whole browser window instead of the preview.
+    docs: { story: { inline: false, height: '58rem' } },
+  },
   args: {
     gap: 8,
-    children: (['screen-xxs', 'screen-xs', 'screen-sm', 'screen-md', 'screen-lg'] as const).map((screen) => (
-      <Surface key={screen} gap={4} horizontal={screen}>
-        <Item grow>horizontal</Item>
-        <Item data-color="info" grow>
-          &gt;=
-        </Item>
-        <Item data-color="success" grow>
-          {screen}
-        </Item>
-      </Surface>
-    )),
+    children: (
+      <>
+        <ViewportWidth />
+        {breakpoints.map(([screen, width]) => (
+          <Surface key={screen} gap={2}>
+            <Heading level={3} data-size="2xs">
+              horizontal=&quot;{screen}&quot;, på rad fra {width}px
+            </Heading>
+            <Surface gap={4} horizontal={screen}>
+              {[1, 2, 3].map((n) => (
+                <Surface key={n} data-color="primary" border-style="solid" p={4} grow>
+                  {n}
+                </Surface>
+              ))}
+            </Surface>
+          </Surface>
+        ))}
+      </>
+    ),
   },
 };
 
@@ -250,10 +290,12 @@ export const ShowAndHide: Story = {
     gap: 4,
     children: (
       <>
-        <Item show="screen-md">show=&quot;screen-md&quot; — synlig fra md og opp</Item>
-        <Item data-color="info" hide="screen-md">
+        <Surface data-color="primary" p={4} show="screen-md">
+          show=&quot;screen-md&quot; — synlig fra md og opp
+        </Surface>
+        <Surface p={4} data-color="info" hide="screen-md">
           hide=&quot;screen-md&quot; — skjult fra md og opp
-        </Item>
+        </Surface>
       </>
     ),
   },

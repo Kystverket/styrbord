@@ -22,17 +22,16 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const defaultArgs: DetailsProps = {
-  children: (
-    <>
-      <Details.Summary>Details header</Details.Summary>
-      <Details.Content>Details content</Details.Content>
-    </>
-  ),
-};
-
 export const Default: Story = {
-  args: defaultArgs,
+  args: {},
+  render: () => {
+    return (
+      <Details>
+        <Details.Summary>Details header</Details.Summary>
+        <Details.Content>Details content</Details.Content>
+      </Details>
+    );
+  },
 };
 
 export const InCard: Story = {

@@ -1,12 +1,20 @@
 import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import {
+  styrbordPaletteColors,
+  styrbordSemanticColors,
+  type StyrbordPaletteColor,
+  type StyrbordSemanticColor,
+} from '@kystverket/styrbord-tokens/colors';
 
-type DataColor = 'primary' | 'neutral' | 'danger';
+/** `focus` only has `inner`/`outer`, none of the tokens below, so it is not a collection to preview. */
+type DataColor = Exclude<StyrbordSemanticColor, 'focus'> | StyrbordPaletteColor;
 type DataColorSchemes = 'light' | 'dark';
 
 type StoryArgs = {
   dataColor: DataColor;
-  dataColorScheme: DataColorSchemes;
+  /** Leave unset to follow the page (the toolbar in Canvas, the light/dark switch on the docs page). */
+  dataColorScheme?: DataColorSchemes;
 };
 
 const TOKENS = [
@@ -28,21 +36,24 @@ const TOKENS = [
   '--ds-color-base-contrast-default',
 ] as const;
 
-const dataColorOptions: DataColor[] = ['primary', 'neutral', 'danger'];
+const dataColorOptions: DataColor[] = [
+  ...styrbordSemanticColors.filter((color): color is Exclude<StyrbordSemanticColor, 'focus'> => color !== 'focus'),
+  ...styrbordPaletteColors,
+];
 const dataColorSchemeOptions: DataColorSchemes[] = ['dark', 'light'];
 
 const baseCard: CSSProperties = {
   width: '100%',
   minHeight: '5.5rem',
-  borderRadius: '0.5rem',
+  borderRadius: 'var(--ds-border-radius-md)',
   border: '1px solid var(--ds-color-border-subtle)',
-  padding: '0.75rem',
+  padding: 'var(--ds-size-3)',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
   textAlign: 'center',
   fontFamily: 'monospace',
-  fontSize: '0.85rem',
+  fontSize: 'var(--ds-font-size-2)',
   lineHeight: 1.35,
   boxSizing: 'border-box',
 };
@@ -103,8 +114,8 @@ const ColorTokenCollections = ({ dataColor, dataColorScheme }: StoryArgs) => {
       style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-        gap: '0.75rem',
-        padding: '0.75rem',
+        gap: 'var(--ds-size-3)',
+        padding: 'var(--ds-size-3)',
         background: 'var(--ds-color-background-default)',
       }}
     >
@@ -123,7 +134,6 @@ const meta = {
   component: ColorTokenCollections,
   args: {
     dataColor: 'primary',
-    dataColorScheme: 'light',
   },
   argTypes: {
     dataColor: {
@@ -134,14 +144,14 @@ const meta = {
     dataColorScheme: {
       options: dataColorSchemeOptions,
       control: { type: 'inline-radio' },
-      description: 'Applies data-color-scheme to the preview container.',
+      description: 'Applies data-color-scheme to the preview container. Unset follows the page.',
     },
   },
   parameters: {
     docs: {
       description: {
         component:
-          'Preview of collection color tokens. Change data-color to inspect how aliases map for primary, neutral and danger.',
+          'Preview of collection color tokens. The `--ds-color-*` aliases resolve to the collection set by `data-color` on an ancestor; each story below shows one collection.',
       },
     },
   },
@@ -152,4 +162,22 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const AllCollectionTokens: Story = {};
+export const Primary: Story = { args: { dataColor: 'primary' } };
+export const Accent: Story = { args: { dataColor: 'accent' } };
+export const Neutral: Story = { args: { dataColor: 'neutral' } };
+export const Extra1: Story = { args: { dataColor: 'extra1' } };
+export const Extra2: Story = { args: { dataColor: 'extra2' } };
+export const Success: Story = { args: { dataColor: 'success' } };
+export const Danger: Story = { args: { dataColor: 'danger' } };
+export const Info: Story = { args: { dataColor: 'info' } };
+export const Warning: Story = { args: { dataColor: 'warning' } };
+export const Lyng: Story = { args: { dataColor: 'lyng' } };
+export const Hav: Story = { args: { dataColor: 'hav' } };
+export const Stein: Story = { args: { dataColor: 'stein' } };
+export const Gress: Story = { args: { dataColor: 'gress' } };
+export const Sol: Story = { args: { dataColor: 'sol' } };
+export const Himmel: Story = { args: { dataColor: 'himmel' } };
+export const Sand: Story = { args: { dataColor: 'sand' } };
+export const Fyr: Story = { args: { dataColor: 'fyr' } };
+export const Dyphav: Story = { args: { dataColor: 'dyphav' } };
+export const Skog: Story = { args: { dataColor: 'skog' } };

@@ -45,7 +45,13 @@ type Story = StoryObj<typeof meta>;
 const systemScheme = (): ColorScheme => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
 /** Stand-in for a page: `data-color-scheme` on a wrapper, since Storybook's own wrapper overrides `<html>`. */
-const Page = ({ colorScheme, children }: { colorScheme: ColorScheme; children: ReactNode }) => (
+const Page = ({
+  'data-color-scheme': colorScheme,
+  children,
+}: {
+  'data-color-scheme': ColorScheme;
+  children: ReactNode;
+}) => (
   <div
     data-color-scheme={colorScheme}
     style={{
@@ -66,7 +72,7 @@ export const Preview: Story = {
   render: (args) => {
     const [colorScheme, setColorScheme] = useState<ColorScheme>(systemScheme); // NOSONAR - Storybook render fungerer som en React-komponent, hooks er gyldige her
     return (
-      <Page colorScheme={colorScheme}>
+      <Page data-color-scheme={colorScheme}>
         <ColorSchemeToggle {...args} colorScheme={colorScheme} onColorSchemeChange={setColorScheme} />
         <Paragraph>Fargemodus: {colorScheme}</Paragraph>
       </Page>
@@ -78,7 +84,7 @@ export const Variants: Story = {
   render: () => {
     const [colorScheme, setColorScheme] = useState<ColorScheme>(systemScheme); // NOSONAR - Storybook render fungerer som en React-komponent, hooks er gyldige her
     return (
-      <Page colorScheme={colorScheme}>
+      <Page data-color-scheme={colorScheme}>
         <ColorSchemeToggle colorScheme={colorScheme} onColorSchemeChange={setColorScheme} variant="mono" />
         <ColorSchemeToggle colorScheme={colorScheme} onColorSchemeChange={setColorScheme} variant="color" />
         <ColorSchemeToggle colorScheme={colorScheme} onColorSchemeChange={setColorScheme} variant="icon" />
@@ -94,7 +100,7 @@ export const Sizes: Story = {
     return (
       <div style={{ display: 'grid', gap: 'var(--ds-size-4)' }}>
         {(['mono', 'color', 'icon'] as const).map((variant) => (
-          <Page key={variant} colorScheme={colorScheme}>
+          <Page key={variant} data-color-scheme={colorScheme}>
             {sizes.map((size) => (
               <ColorSchemeToggle
                 key={size}
@@ -117,7 +123,7 @@ export const AllStates: Story = {
     return (
       <div style={{ display: 'grid', gap: 'var(--ds-size-4)' }}>
         {(['light', 'dark'] as const).map((scheme) => (
-          <Page key={scheme} colorScheme={scheme}>
+          <Page key={scheme} data-color-scheme={scheme}>
             <ColorSchemeToggle colorScheme={scheme} onColorSchemeChange={noop} variant="mono" />
             <ColorSchemeToggle colorScheme={scheme} onColorSchemeChange={noop} variant="color" />
             <ColorSchemeToggle colorScheme={scheme} onColorSchemeChange={noop} variant="icon" />
@@ -137,7 +143,7 @@ export const WithHook: Story = {
   render: (args) => {
     const [colorScheme, setColorScheme, followsSystem] = useColorScheme(); // NOSONAR - Storybook render fungerer som en React-komponent, hooks er gyldige her
     return (
-      <Page colorScheme={colorScheme}>
+      <Page data-color-scheme={colorScheme}>
         <ColorSchemeToggle {...args} colorScheme={colorScheme} onColorSchemeChange={setColorScheme} />
         <Paragraph>
           {followsSystem

@@ -1,12 +1,44 @@
+// Kystverket's checkmark. A data: SVG cannot read CSS variables or currentcolor, so each colour is its own image.
+// A `#` in the colour must be written `%23`, or the browser reads the rest of the URL as a fragment.
+@function checkmark($fill) {
+  @return url("data:image/svg+xml,%3csvg width='14' height='11' viewBox='0 0 14 11' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M13.1543 1.48804L12.4854 2.2312L5.79492 9.6687L5.05078 10.4949L4.30762 9.6687L0.765625 5.7312L0.0966797 4.98804L1.58301 3.65015L2.25195 4.39331L5.05078 7.50366L10.998 0.893311L11.667 0.150146L13.1543 1.48804Z' fill='#{$fill}'/%3e%3c/svg%3e");
+}
+
+// White on the dark `base-default` box in light mode. In dark mode `base-default` is light, so the check is
+// #001955 there. Set on each data-color-scheme element like the logo: inherited, so the nearest one wins, also
+// when a light area sits inside a dark one. Without data-color-scheme the check is white.
+[data-color-scheme='light'] {
+  --kyv-checkbox-checkmark: #{checkmark('white')};
+}
+[data-color-scheme='dark'] {
+  --kyv-checkbox-checkmark: #{checkmark('%23001955')};
+}
+@media (prefers-color-scheme: light) {
+  [data-color-scheme='auto'] {
+    --kyv-checkbox-checkmark: #{checkmark('white')};
+  }
+}
+@media (prefers-color-scheme: dark) {
+  [data-color-scheme='auto'] {
+    --kyv-checkbox-checkmark: #{checkmark('%23001955')};
+  }
+}
+
 .ds-input[type='checkbox']:checked:not([role='switch']) {
   border-radius: var(--ds-border-radius-default);
-  background-image: url("data:image/svg+xml,%3csvg width='14' height='11' viewBox='0 0 14 11' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M13.1543 1.48804L12.4854 2.2312L5.79492 9.6687L5.05078 10.4949L4.30762 9.6687L0.765625 5.7312L0.0966797 4.98804L1.58301 3.65015L2.25195 4.39331L5.05078 7.50366L10.998 0.893311L11.667 0.150146L13.1543 1.48804Z' fill='white'/%3e%3c/svg%3e");
+}
+
+// A chip turns the colours around (white box, checkmark in `base-default`), and our white check left a checked
+// Chip.Checkbox looking unchecked in light mode. Chips keep Designsystemet's checkmark, which is drawn in
+// `currentcolor` and follows the chip.
+.ds-input[type='checkbox']:checked:not([role='switch']):not(.ds-chip > input) {
+  background-image: var(--kyv-checkbox-checkmark, #{checkmark('white')});
   background-size: 95%;
   background-position: 100% 50%;
 }
 
-.ds-input[type='checkbox']:checked[readonly]:not([role='switch']) {
-  background-image: url("data:image/svg+xml,%3csvg width='14' height='11' viewBox='0 0 14 11' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M13.1543 1.48804L12.4854 2.2312L5.79492 9.6687L5.05078 10.4949L4.30762 9.6687L0.765625 5.7312L0.0966797 4.98804L1.58301 3.65015L2.25195 4.39331L5.05078 7.50366L10.998 0.893311L11.667 0.150146L13.1543 1.48804Z' fill='black'/%3e%3c/svg%3e");
+.ds-input[type='checkbox']:checked[readonly]:not([role='switch']):not(.ds-chip > input) {
+  background-image: checkmark('%23001955');
 }
 
 .ds-field[data-variant='outline']:has(input[type='checkbox']) {

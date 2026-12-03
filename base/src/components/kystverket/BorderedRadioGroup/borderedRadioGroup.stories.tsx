@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
 import BorderedRadioGroup, { BorderedRadioGroupProps, RadioGroupValueType } from './borderedRadioGroup';
-import { Surface } from '~/main';
 import { useState } from 'react';
 
 const meta = {
@@ -41,11 +40,7 @@ export const Default: Story = {
   },
   render: (args) => {
     const [value, setValue] = useState<RadioGroupValueType | undefined>(undefined);
-    return (
-      <Surface width="full">
-        <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />
-      </Surface>
-    );
+    return <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />;
   },
 };
 
@@ -69,11 +64,7 @@ export const WithLongOptionText: Story = {
   },
   render: (args) => {
     const [value, setValue] = useState<RadioGroupValueType | undefined>(undefined);
-    return (
-      <Surface width="full">
-        <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />
-      </Surface>
-    );
+    return <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />;
   },
 };
 
@@ -88,11 +79,7 @@ export const WithReactElementDescription: Story = {
   },
   render: (args) => {
     const [value, setValue] = useState<RadioGroupValueType | undefined>(undefined);
-    return (
-      <Surface width="full">
-        <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />
-      </Surface>
-    );
+    return <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />;
   },
 };
 
@@ -103,11 +90,7 @@ export const WithError: Story = {
   },
   render: (args) => {
     const [value, setValue] = useState<RadioGroupValueType | undefined>(undefined);
-    return (
-      <Surface width="full">
-        <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />
-      </Surface>
-    );
+    return <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />;
   },
 };
 
@@ -115,11 +98,7 @@ export const Optional: Story = {
   args: { ...defaultProps, optional: true },
   render: (args) => {
     const [value, setValue] = useState<RadioGroupValueType | undefined>(undefined);
-    return (
-      <Surface width="full">
-        <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />
-      </Surface>
-    );
+    return <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />;
   },
 };
 
@@ -127,11 +106,7 @@ export const OptionalText: Story = {
   args: { ...defaultProps, optional: 'Spesialtilpasset Verdi' },
   render: (args) => {
     const [value, setValue] = useState<RadioGroupValueType | undefined>(undefined);
-    return (
-      <Surface width="full">
-        <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />
-      </Surface>
-    );
+    return <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />;
   },
 };
 
@@ -139,11 +114,7 @@ export const Required: Story = {
   args: { ...defaultProps, required: true },
   render: (args) => {
     const [value, setValue] = useState<RadioGroupValueType | undefined>(undefined);
-    return (
-      <Surface width="full">
-        <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />
-      </Surface>
-    );
+    return <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />;
   },
 };
 
@@ -151,11 +122,7 @@ export const ReadOnly: Story = {
   args: { ...defaultProps, readonly: true },
   render: (args) => {
     const [value, setValue] = useState<RadioGroupValueType | undefined>(undefined);
-    return (
-      <Surface width="full">
-        <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />
-      </Surface>
-    );
+    return <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />;
   },
 };
 
@@ -163,10 +130,6 @@ export const Disabled: Story = {
   args: { ...defaultProps, disabled: true },
   render: (args) => {
     const [value, setValue] = useState<RadioGroupValueType | undefined>(undefined);
-    return (
-      <Surface width="full">
-        <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />
-      </Surface>
-    );
+    return <BorderedRadioGroup {...args} value={value} onChange={(v) => setValue(v)} />;
   },
 };
