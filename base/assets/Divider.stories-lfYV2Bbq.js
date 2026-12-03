@@ -1,0 +1,5 @@
+import{ax as i,j as e,P as s}from"./iframe-Dt-YlbRH.js";import"./preload-helper-Dp1pzeXC.js";const m={title:"Components/Layout/Divider",component:i,tags:["autodocs","ds"],parameters:{docs:{description:{component:"[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/divider/overview)"}}}},r=t=>e.jsxs(e.Fragment,{children:[e.jsx(s,{children:"Divider er brukt for å dele opp innhold i mindre deler."}),e.jsx(i,{...t}),e.jsx(s,{children:"Den kan også brukes for å skille innhold som er relatert til hverandre."})]});r.__docgenInfo={description:"",methods:[],displayName:"Preview"};const l=["Preview"];var o,a,n;r.parameters={...r.parameters,docs:{...(o=r.parameters)==null?void 0:o.docs,source:{originalSource:`args => <>
+    <Paragraph>Divider er brukt for å dele opp innhold i mindre deler.</Paragraph>
+    <Divider {...args} />
+    <Paragraph>Den kan også brukes for å skille innhold som er relatert til hverandre.</Paragraph>
+  </>`,...(n=(a=r.parameters)==null?void 0:a.docs)==null?void 0:n.source}}};export{r as Preview,l as __namedExportsOrder,m as default};
