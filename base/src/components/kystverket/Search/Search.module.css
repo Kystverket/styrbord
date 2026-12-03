@@ -23,6 +23,11 @@
     padding-inline-start: calc(var(--search-icon-spacing) + var(--search-icon-size) + var(--search-clear-gap));
   }
 
+  /* Placeholder text is a hint, not content, so it must not end up in a text selection */
+  .search > input::placeholder {
+    user-select: none;
+  }
+
   .search > input[type='search']::-webkit-search-cancel-button {
     display: none;
   }

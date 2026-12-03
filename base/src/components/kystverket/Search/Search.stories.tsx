@@ -1,4 +1,4 @@
-import { Search, Divider, Paragraph, Button, Field } from '~/main';
+import { Search, Divider, Paragraph, Button, Field, Surface } from '~/main';
 import type { Meta, StoryFn } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Label } from '@digdir/designsystemet-react';
@@ -23,6 +23,19 @@ export const Preview: StoryFn<typeof Search> = (args) => (
     <Search.Clear />
     <Search.Button />
   </Search>
+);
+
+export const WithPlaceholder: StoryFn<typeof Search> = () => (
+  <Surface horizontal wrap align="center" justify="between" gap="4" width="full">
+    <Surface width="fit">
+      <form onSubmit={(e) => e.preventDefault()}>
+        <Search>
+          <Search.Input aria-label="Søk etter saksbehandler" placeholder="Søk..." />
+          <Search.Clear />
+        </Search>
+      </form>
+    </Surface>
+  </Surface>
 );
 
 export const Controlled: StoryFn<typeof Search> = () => {
