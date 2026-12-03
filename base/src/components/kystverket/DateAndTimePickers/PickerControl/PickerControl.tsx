@@ -38,7 +38,6 @@ export const PickerControl = ({ kind, ...props }: PickerControlProps) => (
       ref={props.textRef}
       className={styles.input}
       type="text"
-      inputMode="numeric"
       autoComplete="off"
       maxLength={kind.maxLength}
       placeholder={props.placeholder}
