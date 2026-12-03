@@ -1,1 +1,0 @@
-import{S as t,bG as e}from"./iframe-DhyR-z0A.js";import"./preload-helper-Dp1pzeXC.js";const s={title:"Deprecated/Details",component:e,decorators:[t],tags:["autodocs","deprecated"],argTypes:{}},a={summary:"Details header",children:"Details content"},c={args:a},d=["Default"];export{c as Default,d as __namedExportsOrder,s as default};

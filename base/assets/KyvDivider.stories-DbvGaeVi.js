@@ -1,1 +1,0 @@
-import{S as t,bq as o}from"./iframe-DhyR-z0A.js";import"./preload-helper-Dp1pzeXC.js";const e={title:"Components/Layout/KyvDivider",component:o,decorators:[t],tags:["autodocs","kyv"],argTypes:{}},s={args:{}},d=["Default"];export{s as Default,d as __namedExportsOrder,e as default};
