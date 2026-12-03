@@ -51,6 +51,12 @@ export interface GeoJsonEditorProps extends MapBaseProps {
   showLayerToggle?: boolean;
 
   /**
+   * Whether to show the background map picker in the bottom-left corner when
+   * there is more than one base layer. Defaults to `showLayerToggle`.
+   */
+  showBaseLayerPicker?: boolean;
+
+  /**
    * Whether features can be hovered to show tooltips. Defaults to `true`.
    */
   hoverable?: boolean;

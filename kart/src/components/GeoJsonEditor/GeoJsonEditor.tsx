@@ -34,6 +34,7 @@ import { useSelectionFocus } from "./useSelectionFocus";
 import type { DirectionalPointFeature } from "./useDirectionalPoints";
 import { GeoJsonEditorToolbar } from "./GeoJsonEditorToolbar";
 import { LayerToggle } from "../LayerToggle/LayerToggle";
+import { BaseLayerPicker } from "../BaseLayerPicker/BaseLayerPicker";
 import { ensureCollectionConsistency } from "~/utility/collection";
 import { GeoJsonViewerHoverPopup } from "../GeoJsonViewer/GeoJsonViewerHoverPopup";
 import type { InteractiveFeature } from "~/hooks/useFeatureInteraction";
@@ -98,6 +99,7 @@ export function GeoJsonEditor({
   fitBounds = false,
   fitBoundsPadding = 40,
   showLayerToggle = true,
+  showBaseLayerPicker = showLayerToggle,
   height,
   className,
   disabled = false,
@@ -873,7 +875,8 @@ export function GeoJsonEditor({
             onImportError={onImportError}
           />
         )}
-        {showLayerToggle && <LayerToggle />}
+        {showLayerToggle && <LayerToggle showBaseLayers={false} />}
+        {showBaseLayerPicker && <BaseLayerPicker />}
         {!disabled && (
           <MapCenterAction
             mapRef={mapRef}

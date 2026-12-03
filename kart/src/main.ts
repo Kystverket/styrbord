@@ -38,6 +38,9 @@ export type {
   LayerToggleExtraLayer,
 } from "./components/LayerToggle/LayerToggle.types";
 
+export { BaseLayerPicker } from "./components/BaseLayerPicker/BaseLayerPicker";
+export type { BaseLayerPickerProps } from "./components/BaseLayerPicker/BaseLayerPicker.types";
+
 export { MapCenterAction } from "./components/shared/MapCenterAction";
 export type { MapCenterActionProps } from "./components/shared/MapCenterAction";
 

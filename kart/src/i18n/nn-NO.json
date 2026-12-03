@@ -29,6 +29,7 @@
     "activeLayers": "Aktive kartlag",
     "activeOne": "aktiv",
     "backgroundMaps": "Bakgrunnskart",
+    "baseLayerButton": "Bakgrunn",
     "clearFilter": "Fjern søkjetekst",
     "defaultCategory": "Lag",
     "filterAriaLabel": "Filtrer kartlag",

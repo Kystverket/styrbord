@@ -124,6 +124,11 @@ export interface GeoJsonViewerProps extends MapBaseProps {
   className?: string;
   /** Whether to show the layer toggle control on the map. Defaults to `false`. */
   showLayerToggle?: boolean;
+  /**
+   * Whether to show the background map picker in the bottom-left corner when
+   * there is more than one base layer. Defaults to `showLayerToggle`.
+   */
+  showBaseLayerPicker?: boolean;
   /** Whether to show a button that fits the map to all features. Defaults to `true`. */
   showFitBoundsControl?: boolean;
   /**

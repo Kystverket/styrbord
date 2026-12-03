@@ -50,6 +50,7 @@ import {
   addStyledLayers,
 } from "./GeoJsonViewer.utils";
 import { LayerToggle } from "../LayerToggle/LayerToggle";
+import { BaseLayerPicker } from "../BaseLayerPicker/BaseLayerPicker";
 import type { LayerToggleExtraLayer } from "../LayerToggle/LayerToggle.types";
 import { GeoJsonViewerHoverPopup } from "./GeoJsonViewerHoverPopup";
 import { GeoJsonViewerFitBoundsControl } from "./GeoJsonViewerFitBoundsControl";
@@ -149,6 +150,7 @@ export function GeoJsonViewer({
   geoJsonStyle: styleProp,
   dataLayer,
   showLayerToggle = true,
+  showBaseLayerPicker = showLayerToggle,
   showFitBoundsControl = true,
   height,
   className,
@@ -590,7 +592,10 @@ export function GeoJsonViewer({
       className={[styles.mapContainer, className].filter(Boolean).join(" ")}
     >
       {!disabled && <SkipMapLink />}
-      {showLayerToggle && <LayerToggle extraLayers={extraLayers} />}
+      {showLayerToggle && (
+        <LayerToggle extraLayers={extraLayers} showBaseLayers={false} />
+      )}
+      {showBaseLayerPicker && <BaseLayerPicker />}
       {showFitBoundsControl && !disabled && (
         <GeoJsonViewerFitBoundsControl
           mapRef={mapRef}

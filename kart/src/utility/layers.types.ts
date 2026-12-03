@@ -22,6 +22,12 @@ export interface BaseLayerDefinition {
   layers: LayerSpecification[];
   /** Attribution string (shown in the map attribution control). */
   attribution?: string;
+  /**
+   * URL of a small image of this base layer, shown in `BaseLayerPicker`.
+   * Square, at least 128 × 128 px. When omitted, the picker uses one tile of
+   * the first raster source; a base layer with only vector sources needs one.
+   */
+  thumbnail?: string;
   /** Extensible metadata bag for application-specific data. */
   metadata?: Record<string, unknown>;
 }
