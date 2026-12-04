@@ -1,29 +1,31 @@
 @layer styrbord-modules {
+  /*
+   * Sizes follow Figma (Styrbord – Core UI Kit, ClickableCard): the default size has an 18px heading and
+   * 16px description, small 16px and 14px. The heading and description use the md tokens and let the
+   * card's own data-size scale them (sm × 0.875, lg × 1.125), as the rest of Designsystemet does.
+   */
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--ds-size-2);
-    padding: var(--ds-size-5);
-    border-radius: var(--ds-border-radius-xl);
+    padding: var(--ds-size-6);
+    border-radius: var(--ds-border-radius-lg);
     border: var(--ds-border-width-default) solid transparent;
     cursor: pointer;
-    text-align: left;
-    width: 100%;
-    text-decoration: none;
     background-color: transparent;
-    font-family: inherit;
-    font-size: inherit;
-    --_border-color: var(--ds-color-border-subtle);
     color: var(--ds-color-text-default);
-    --_icon-color: var(--ds-color-border-strong);
   }
 
-  .card:focus-visible {
+  .card[data-size='sm'] {
+    padding: var(--ds-size-4);
+  }
+
+  .card:has(.action:focus-visible) {
     outline: 3px solid var(--ds-color-focus-outer);
     outline-offset: var(--ds-size-1);
   }
 
-  /* neutral + tinted */
   .card[data-color-variant='tinted'] {
     background-color: var(--ds-color-background-tinted);
   }
@@ -37,24 +39,58 @@
   }
 
   .bordered {
-    border-color: var(--_border-color);
+    border-color: var(--ds-color-border-subtle);
   }
 
-  .gap2 {
-    gap: var(--ds-size-2);
-  }
-
-  .gap3 {
+  .header {
     gap: var(--ds-size-3);
   }
 
-  .iconLeft {
-    flex-shrink: 0;
-    color: var(--_icon-color);
+  .heading {
+    flex: 1;
+    min-width: 0;
   }
 
-  .chevron {
+  /* The control's ::after covers the whole card, so a click anywhere on it activates the control. */
+  .action {
+    all: unset;
+    cursor: pointer;
+  }
+
+  .action::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .action:focus-visible {
+    outline: none;
+  }
+
+  /*
+   * Icon sizes are fixed rem values; font-size-7 is the same 24px at md but follows the card's data-size.
+   * Doubled class to win over Icon's own size class in the same layer.
+   */
+  .icon.icon {
+    --icon-size: var(--ds-font-size-7);
+    --icon-font-size: var(--ds-font-size-7);
     flex-shrink: 0;
-    color: var(--_icon-color);
+    color: var(--ds-color-text-subtle);
+  }
+
+  .description {
+    margin: 0;
+    color: var(--ds-color-text-subtle);
+    font-size: var(--ds-body-md-font-size);
+    font-weight: var(--ds-body-md-font-weight);
+    line-height: var(--ds-body-md-line-height);
+    letter-spacing: var(--ds-body-md-letter-spacing);
+  }
+
+  /* Interactive content in the slot is lifted above the stretched control, so it can be used on its own. */
+  .slot :is(a, button, input, select, textarea, summary, [tabindex]) {
+    position: relative;
+    z-index: 1;
   }
 }
