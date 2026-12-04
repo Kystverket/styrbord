@@ -6,7 +6,8 @@ Et skjema med gruppering, feil som vises når brukeren forlater et felt eller se
 
 Når brukeren skal fylle ut og sende inn noe som blir behandlet videre: søknader, meldinger, registreringer.
 Er skjemaet langt nok til at brukeren mister oversikten, del det i steg med `Stepper`. Reglene er de samme,
-men knappene blir «Neste steg» og «Forrige steg» (se `knapper.md` i veiledningen).
+men knappene blir «Neste steg» og «Forrige steg» (se `knapper.md` i veiledningen). Mønsteret Stegskjema viser
+hvordan.
 
 Mønsteret sier hvordan skjemaet skal oppføre seg og hvordan Styrbord-komponentene settes sammen. _Hvordan_ du
 validerer (egne funksjoner, react-hook-form, zod, på serveren) bestemmer applikasjonen.
@@ -24,8 +25,8 @@ Bygger på Designsystemets retningslinjer for [feilmeldinger](https://designsyst
   skjemaet over flere sider som lastes på nytt, flytt den til toppen.
 - **Fokus flyttes til oppsummeringen** når innsendingen stopper.
 - **Send-knappen er aldri deaktivert**, og den er skjemaets eneste hovedhandling, til venstre.
-- **Er alle feltene påkrevd, står det én gang øverst**, og feltene merkes ikke. Er noen valgfrie, merk hvert
-  felt (se `skjema.md`).
+- **Er alle feltene påkrevd, står det én gang øverst**, og feltene merkes ikke. Er noen valgfrie, merk bare
+  dem, og skriv øverst at resten må fylles ut (se `skjema.md`).
 - **Feilmeldingen sier hva brukeren skal gjøre**, med nøkkelordet fra ledeteksten tidlig: «Beskrivelsen må ha
   minst 20 tegn», ikke «Feltet er ikke fylt ut korrekt».
 - **`autoComplete` og `type`** der det finnes en passende verdi.

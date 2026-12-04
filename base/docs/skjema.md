@@ -1,7 +1,9 @@
 # Skjemaer
 
 Mønsteret [Søknadsskjema](patterns/Forms/Soknadsskjema/README.md) viser det meste av dette i ett komplett
-skjema. Start med det når du lager et nytt skjema.
+skjema. Start med det når du lager et nytt skjema. [Stegskjema](patterns/Forms/Stegskjema/README.md) viser
+det samme delt i steg med oppsummering til slutt, og [Innlogging](patterns/Forms/Innlogging/README.md) et kort
+skjema med feil fra serveren.
 
 Retningslinjene bygger på Designsystemets mønstre for
 [feilmeldinger](https://designsystemet.no/no/patterns/errors),
@@ -39,12 +41,14 @@ Styrbords felt er kontrollerte: `value` og `onChange(value)`, der `onChange` få
 
 - **Alle feltene er påkrevd:** skriv det én gang øverst («Alle feltene må fylles ut»), og ikke merk feltene.
   Har skjemaet bare ett felt, kan det stå i spørsmålet eller beskrivelsen.
-- **Noen er påkrevd, noen valgfrie:** merk **hvert** felt, med «Må fylles ut» eller «Valgfritt» etter
-  ledeteksten. Da trengs ingen forklaring øverst.
-- Bruk ikke stjerne, «Obligatorisk» eller «Påkrevd».
+- **Noen er påkrevd, noen valgfrie:** merk bare de valgfrie feltene, med «Valgfritt» etter ledeteksten. Skriv
+  én gang under skjemaets tittel, eller øverst på hvert steg, at resten må fylles ut: «Alle felt må fylles ut,
+  utenom felt merket "Valgfritt"». De fleste feltene er påkrevd, så det gir mindre å lese. Dette er Kystverkets
+  retningslinje og avviker fra Designsystemets mønster, som merker hvert felt.
+- Merk ikke påkrevde felt: ingen stjerne, «Obligatorisk», «Påkrevd» eller «Må fylles ut».
 
-I Styrbord gir `optional` merket «Valgfritt». For «Må fylles ut», send teksten inn: `required="Må fylles ut"`.
-`required={true}` gir en stjerne, som Designsystemet fraråder.
+I Styrbord gir `optional` merket «Valgfritt». Bruk ikke `required` til å merke felt: `required={true}` gir en
+stjerne, og en tekst gir et merke på hvert påkrevde felt.
 
 ## Feilmeldinger
 

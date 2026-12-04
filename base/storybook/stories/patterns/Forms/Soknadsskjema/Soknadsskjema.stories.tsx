@@ -32,5 +32,7 @@ export const TomInnsending: Story = {
     const summaryRoot = summary.closest('[tabindex]');
     await expect(summaryRoot).toHaveFocus();
     await expect(canvas.getByRole('link', { name: 'Skriv inn navnet ditt' })).toHaveAttribute('href', '#soknad-navn');
+    await userEvent.click(canvas.getByRole('link', { name: 'Skriv inn navnet ditt' }));
+    await expect(canvas.getByLabelText('Fullt navn')).toHaveFocus();
   },
 };

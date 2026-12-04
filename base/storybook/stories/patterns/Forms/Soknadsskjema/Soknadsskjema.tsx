@@ -158,7 +158,7 @@ export const Soknadsskjema = () => {
                 Søknad om tiltak i sjø
               </Heading>
               {/* Alle feltene er påkrevd, så det står én gang her, og feltene merkes ikke hver for seg.
-              Hadde noen vært valgfrie, skulle hvert felt vært merket med «Må fylles ut» eller «Valgfritt». */}
+              Hadde noen vært valgfrie, skulle bare de vært merket, med «Valgfritt» (se Stegskjema). */}
               <Paragraph>Alle feltene må fylles ut.</Paragraph>
             </Surface>
 
