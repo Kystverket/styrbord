@@ -6,7 +6,7 @@
 ### Bug Fixes
 
 * **base:** keep component names in the production Storybook build ([#446](https://github.com/Kystverket/styrbord/issues/446)) ([3ed9e83](https://github.com/Kystverket/styrbord/commit/3ed9e833ceb1653cc7619a8bd064b247f255babf))
-* Checkbox uses variblaes for picker instead of function ([#453](https://github.com/Kystverket/styrbord/issues/453)) ([635bedd](https://github.com/Kystverket/styrbord/commit/635bedde3dd0f413515b5320d14e0ab788f1172d))
+* Checkbox uses variables for picker instead of function ([#453](https://github.com/Kystverket/styrbord/issues/453)) ([635bedd](https://github.com/Kystverket/styrbord/commit/635bedde3dd0f413515b5320d14e0ab788f1172d))
 
 ## [2.21.2](https://github.com/Kystverket/styrbord/compare/styrbord-v2.21.1...styrbord-v2.21.2) (2026-12-03)
 
