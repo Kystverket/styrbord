@@ -24,6 +24,15 @@ interface UsePickerTextOptions {
 const normalize = (kind: PickerKind, raw: string, final: boolean): string => kind.normalize(raw.trim(), final);
 
 /**
+ * iOS and iPadOS have `showPicker()`, but for date and time inputs it does nothing, and doesn't throw
+ * (https://bugs.webkit.org/show_bug.cgi?id=261703). Their picker opens when the input gets focus. No feature
+ * check can tell, so this goes by platform; iPadOS calls itself a Mac, so a Mac with touch counts too.
+ */
+const pickerOpensOnFocus = () =>
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+/**
  * State and handlers for one masked picker text field: what's typed, the built-in error, and
  * the hidden native input behind the button. Render the result with `<PickerControl {...control} />`
  * inside a `Field`, and show `error` (unless the app passes its own) in that Field.
@@ -44,6 +53,8 @@ export const usePickerText = ({
   /** What had focus when the picker was opened, and whether it was opened with the mouse. */
   const openerRef = useRef<HTMLElement | null>(null);
   const openedWithPointerRef = useRef(false);
+  /** Opened by focusing the native input (iOS), where the picker stays open for as long as it has focus. */
+  const openedByFocusRef = useRef(false);
 
   // After a pick made with the mouse, the browser keeps the button's :hover from where the click
   // was until the mouse really moves, so it looked held down after the popup closed. `picked`
@@ -198,6 +209,9 @@ export const usePickerText = ({
     setText(kind.format(parsed));
     setError(undefined);
     report(parsed);
+    // On iOS the picker is open while the native input has focus, and a change fires on every turn of a
+    // wheel (a time is two wheels), so taking focus here would close it mid-pick. iOS closes it itself.
+    if (openedByFocusRef.current) return;
     // Never move focus to the text field. Opened from the keyboard, focus stays on the button.
     // Opened with the mouse, the button only has focus because it was clicked, and keeping it
     // there leaves it looking pressed after the popup closes, so let go of it.
@@ -221,6 +235,11 @@ export const usePickerText = ({
     openedWithPointerRef.current = e.detail > 0;
     setPicked(false);
     openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    openedByFocusRef.current = pickerOpensOnFocus();
+    if (openedByFocusRef.current) {
+      native.focus();
+      return;
+    }
     try {
       native.showPicker();
     } catch {
