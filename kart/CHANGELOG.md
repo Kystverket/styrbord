@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.7.0](https://github.com/Kystverket/styrbord/compare/styrbord-kart-v1.6.0...styrbord-kart-v1.7.0) (2026-12-04)
+
+
+### Features
+
+* **kart:** BaseLayerPicker, egen velger for bakgrunnskart ([#452](https://github.com/Kystverket/styrbord/issues/452)) ([7151abc](https://github.com/Kystverket/styrbord/commit/7151abcfc1c7a05612e8377c193960d21054ce3b))
+* **kart:** felles kartstil og tastaturnavigasjon for kartkontrollene ([#449](https://github.com/Kystverket/styrbord/issues/449)) ([d6e9620](https://github.com/Kystverket/styrbord/commit/d6e96201b6bd5b21ae4f4738d697a512733e4ea4))
+* **kart:** ny utforming av kartlagspanelet ([#451](https://github.com/Kystverket/styrbord/issues/451)) ([f0c8111](https://github.com/Kystverket/styrbord/commit/f0c8111576d290257457ebdf9415737a4e643f10))
+* **kart:** ny verktøylinje og fokusmarkering i GeoJsonEditor ([#450](https://github.com/Kystverket/styrbord/issues/450)) ([73263e2](https://github.com/Kystverket/styrbord/commit/73263e2e59b39adbd24061b27dd6fe64ea80abc4))
+
 ## [1.6.0](https://github.com/Kystverket/styrbord/compare/styrbord-kart-v1.5.0...styrbord-kart-v1.6.0) (2026-11-23)
 
 

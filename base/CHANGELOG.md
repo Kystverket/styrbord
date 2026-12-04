@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.22.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.21.3...styrbord-v2.22.0) (2026-12-04)
+
+
+### Features
+
+* **base:** høytidsutgaver av KyvSpinner, valgt automatisk etter dato ([#457](https://github.com/Kystverket/styrbord/issues/457)) ([8510c7f](https://github.com/Kystverket/styrbord/commit/8510c7f4fefe8d85c81b299da5db34dde6385da8))
+* **base:** innholdsfortegnelse og bedre beskrivelser på docs-sidene ([#458](https://github.com/Kystverket/styrbord/issues/458)) ([9a6f0fa](https://github.com/Kystverket/styrbord/commit/9a6f0faa832d3de80e258e94c2b675112b2f8b0b))
+
+
+### Bug Fixes
+
+* **base:** ClickableCard følger Figma-størrelsene og er tilgjengelig for skjermlesere ([#460](https://github.com/Kystverket/styrbord/issues/460)) ([8bd4a88](https://github.com/Kystverket/styrbord/commit/8bd4a8829128a68ebeedf4874db6bafa34608382))
+
 ## [2.21.3](https://github.com/Kystverket/styrbord/compare/styrbord-v2.21.2...styrbord-v2.21.3) (2026-12-04)
 
 
