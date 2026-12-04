@@ -1,9 +1,11 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArgTypes, Description, DocsContext, Source, Story, Unstyled, useOf } from '@storybook/addon-docs/blocks';
 import { Button, ChipRadio, Heading, Icon, IconButton, Skeleton, Surface, Tag } from '~/main';
 import type { DataColor } from '~/main';
 import type { CSFFile, PreparedStory } from 'storybook/internal/types';
 import { storyCode, type StoryCode } from '../sourceTransform';
+import { DocsMarkdown, DocsProse } from './DocsMarkdown';
+import { TableOfContents, type TocEntry } from './TableOfContents';
 import classes from './DocsPage.module.css';
 
 /** The sidebar badges, spelled out. Same tags as `tagBadges` in `.storybook/manager.ts`. */
@@ -19,7 +21,7 @@ type ColorScheme = 'light' | 'dark';
 
 /**
  * The docs page for every component, in place of Storybook's autodocs page: category, name and intro, the stories
- * as pills that switch one preview with its code underneath, then the props.
+ * as pills that switch one preview with its code underneath, then the props. A table of contents runs alongside.
  */
 const DocsPage = () => {
   const { preparedMeta, csfFile } = useOf('meta', ['meta']);
@@ -53,138 +55,179 @@ const DocsPage = () => {
   const tags = (preparedMeta.tags ?? []).filter((tag) => tag in tagLabels);
   const subcomponents = Object.entries(preparedMeta.subcomponents ?? {});
 
+  // The intro as markdown, resolved the way Storybook's `<Description />` does, so it can be laid out with
+  // Styrbord components. Anything else (a description service, say) falls back to the block itself.
+  const { parameters, component } = preparedMeta;
+  const description: unknown =
+    parameters.docs?.description?.component ||
+    parameters.docs?.extractComponentDescription?.(component, { component, parameters });
+  const storyDescription: unknown = story?.parameters.docs?.description?.story;
+
+  // The intro's own headings go in the table of contents under "Beskrivelse". Read from the page once it has
+  // rendered, which also covers the fallback.
+  const introRef = useRef<HTMLDivElement>(null);
+  const [introHeadings, setIntroHeadings] = useState<TocEntry[]>([]);
+  useLayoutEffect(() => {
+    const headings = introRef.current?.querySelectorAll<HTMLElement>('h2[id]') ?? [];
+    setIntroHeadings([...headings].map((heading) => ({ id: heading.id, label: heading.textContent ?? '' })));
+  }, [description]);
+
+  const toc: TocEntry[] = [
+    { id: 'docs-beskrivelse', label: 'Beskrivelse', children: introHeadings },
+    ...(story ? [{ id: 'docs-eksempler', label: stories.length > 1 ? 'Eksempler' : 'Eksempel' }] : []),
+    ...(preparedMeta.component ? [{ id: 'docs-props', label: 'Props' }] : []),
+  ];
+
   return (
     <Unstyled>
-      <div className={classes.page}>
-        <header className={classes.header}>
-          {category && <span className={classes.category}>{category}</span>}
-          <div className={classes.titleRow}>
-            <Heading level={1} data-size="lg">
-              {name}
-            </Heading>
-            {tags.map((tag) => (
-              <Tag key={tag} data-color={tagLabels[tag].color} data-size="sm">
-                {tagLabels[tag].label}
-              </Tag>
-            ))}
-          </div>
-          <div className={classes.intro}>
-            <Description />
-          </div>
-        </header>
-
-        {story && (
-          <section className={classes.section}>
-            {/* <Heading level={2} data-size="md">
-              Eksempler
-            </Heading> */}
-
-            {stories.length > 1 && (
-              <Surface
-                horizontal
-                wrap
-                gap={2}
-                p={2}
-                data-color="neutral"
-                data-color-variant="default"
-                radius="lg"
-                className={classes.pills}
-                role="radiogroup"
-                aria-label="Eksempler"
-              >
-                {stories.map(({ id, name: storyName }) => (
-                  <ChipRadio
-                    key={id}
-                    name="docs-example"
-                    value={id}
-                    checked={id === story.id}
-                    onChange={() => select(id)}
-                    data-color={id === story.id ? 'primary' : 'neutral'}
-                    data-size="md"
-                  >
-                    {storyName}
-                  </ChipRadio>
-                ))}
-              </Surface>
-            )}
-
-            <Description of={story.moduleExport} />
-
-            <div className={classes.example}>
-              <div
-                ref={previewRef}
-                className={classes.preview}
-                data-color-scheme={colorScheme}
-                data-resizable={width !== undefined || undefined}
-                style={held ? { minHeight: held.preview } : undefined}
-              >
-                <div className={classes.frame} style={width !== undefined ? { width } : undefined}>
-                  <Story key={story.id} of={story.moduleExport} />
-                </div>
-                {width !== undefined && <ResizeHandle width={width} onResize={setWidth} />}
-              </div>
-              <div className={classes.toolbar}>
-                {width !== undefined && <span className={classes.width}>{Math.round(width)} px</span>}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  aria-pressed={width !== undefined}
-                  onClick={() => setWidth(width === undefined ? PHONE_WIDTH : undefined)}
-                >
-                  <PhoneIcon />
-                  Mobilbredde
-                </Button>
-                <Button variant="ghost" size="sm" onClick={() => setScheme(colorScheme === 'dark' ? 'light' : 'dark')}>
-                  <Icon material={colorScheme === 'dark' ? 'light_mode' : 'dark_mode'} size="xs" />
-                  {colorScheme === 'dark' ? 'Lyst tema' : 'Mørkt tema'}
-                </Button>
-                {/* The docs page renders in Storybook's preview iframe: `_top` navigates the manager, not the frame. */}
-                <IconButton
-                  variant="ghost"
-                  size="sm"
-                  href={`./?path=/story/${story.id}`}
-                  target="_top"
-                  aria-label="Åpne i canvas"
-                  tooltip="Åpne i canvas"
-                >
-                  <Icon material="open_in_new" size="xs" />
-                </IconButton>
-              </div>
-            </div>
-
-            <div ref={codeRef}>
-              <StorySource
-                key={story.id}
-                story={story}
-                csfFile={csfFile}
-                heldHeight={held?.code}
-                onReady={() => requestAnimationFrame(() => setHeld(undefined))}
-              />
-            </div>
-          </section>
-        )}
-
-        {preparedMeta.component && (
-          <section className={classes.section}>
-            <Heading level={2} data-size="md">
-              Props
-            </Heading>
-            {subcomponents.length > 0 && (
-              <Heading level={3} data-size="xs">
+      <div className={classes.layout}>
+        <div className={classes.page}>
+          <header id="docs-beskrivelse" className={classes.header}>
+            {category && <span className={classes.category}>{category}</span>}
+            <div className={classes.titleRow}>
+              <Heading level={1} data-size="lg">
                 {name}
               </Heading>
-            )}
-            <ArgTypes />
-            {subcomponents.map(([subName, subcomponent]) => (
-              <div key={subName}>
-                <Heading level={3} data-size="xs">
-                  {subName}
-                </Heading>
-                <ArgTypes of={subcomponent} />
+              {tags.map((tag) => (
+                <Tag key={tag} data-color={tagLabels[tag].color} data-size="sm">
+                  {tagLabels[tag].label}
+                </Tag>
+              ))}
+            </div>
+            <div ref={introRef}>
+              {typeof description === 'string' ? (
+                <DocsMarkdown>{description}</DocsMarkdown>
+              ) : (
+                <DocsProse>
+                  <Description />
+                </DocsProse>
+              )}
+            </div>
+          </header>
+
+          {story && (
+            <section id="docs-eksempler" className={classes.section}>
+              <Heading level={2} data-size="md">
+                {stories.length > 1 ? 'Eksempler' : 'Eksempel'}
+              </Heading>
+
+              {stories.length > 1 && (
+                <Surface
+                  horizontal
+                  wrap
+                  gap={2}
+                  data-color="neutral"
+                  data-color-variant="default"
+                  radius="lg"
+                  className={classes.pills}
+                  role="radiogroup"
+                  aria-label="Eksempler"
+                >
+                  {stories.map(({ id, name: storyName }) => (
+                    <ChipRadio
+                      key={id}
+                      name="docs-example"
+                      value={id}
+                      checked={id === story.id}
+                      onChange={() => select(id)}
+                      data-color={id === story.id ? 'primary' : 'neutral'}
+                      data-size="md"
+                    >
+                      {storyName}
+                    </ChipRadio>
+                  ))}
+                </Surface>
+              )}
+
+              {typeof storyDescription === 'string' ? (
+                <DocsMarkdown>{storyDescription}</DocsMarkdown>
+              ) : (
+                <DocsProse>
+                  <Description of={story.moduleExport} />
+                </DocsProse>
+              )}
+
+              <div className={classes.example}>
+                <div
+                  ref={previewRef}
+                  className={classes.preview}
+                  data-color-scheme={colorScheme}
+                  data-resizable={width !== undefined || undefined}
+                  style={held ? { minHeight: held.preview } : undefined}
+                >
+                  <div className={classes.frame} style={width !== undefined ? { width } : undefined}>
+                    <Story key={story.id} of={story.moduleExport} />
+                  </div>
+                  {width !== undefined && <ResizeHandle width={width} onResize={setWidth} />}
+                </div>
+                <div className={classes.toolbar}>
+                  {width !== undefined && <span className={classes.width}>{Math.round(width)} px</span>}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-pressed={width !== undefined}
+                    onClick={() => setWidth(width === undefined ? PHONE_WIDTH : undefined)}
+                  >
+                    <PhoneIcon />
+                    Mobilbredde
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setScheme(colorScheme === 'dark' ? 'light' : 'dark')}
+                  >
+                    <Icon material={colorScheme === 'dark' ? 'light_mode' : 'dark_mode'} size="xs" />
+                    {colorScheme === 'dark' ? 'Lyst tema' : 'Mørkt tema'}
+                  </Button>
+                  {/* The docs page renders in Storybook's preview iframe: `_top` navigates the manager, not the frame. */}
+                  <IconButton
+                    variant="ghost"
+                    size="sm"
+                    href={`./?path=/story/${story.id}`}
+                    target="_top"
+                    aria-label="Åpne i canvas"
+                    tooltip="Åpne i canvas"
+                  >
+                    <Icon material="open_in_new" size="xs" />
+                  </IconButton>
+                </div>
               </div>
-            ))}
-          </section>
-        )}
+
+              <div ref={codeRef}>
+                <StorySource
+                  key={story.id}
+                  story={story}
+                  csfFile={csfFile}
+                  heldHeight={held?.code}
+                  onReady={() => requestAnimationFrame(() => setHeld(undefined))}
+                />
+              </div>
+            </section>
+          )}
+
+          {preparedMeta.component && (
+            <section id="docs-props" className={classes.section}>
+              <Heading level={2} data-size="md">
+                Props
+              </Heading>
+              {subcomponents.length > 0 && (
+                <Heading level={3} data-size="xs">
+                  {name}
+                </Heading>
+              )}
+              <ArgTypes />
+              {subcomponents.map(([subName, subcomponent]) => (
+                <div key={subName}>
+                  <Heading level={3} data-size="xs">
+                    {subName}
+                  </Heading>
+                  <ArgTypes of={subcomponent} />
+                </div>
+              ))}
+            </section>
+          )}
+        </div>
+        <TableOfContents entries={toc} page={preparedMeta.title} />
       </div>
     </Unstyled>
   );

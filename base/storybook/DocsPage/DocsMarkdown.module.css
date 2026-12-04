@@ -1,0 +1,61 @@
+/* Margins rather than a flex gap: the `<Description />` fallback wraps its blocks in one more `div`, and margins
+   reach them there too. Unlayered, so they win over Designsystemet's `margin: 0`. */
+.prose :is(p, ul, ol, table) {
+  margin: 0 0 var(--ds-size-4);
+}
+
+/* As wide as its columns, not the page. */
+.prose table {
+  width: auto;
+}
+
+/* The first paragraph is the summary, a step up from the body text. */
+.prose > p:first-child {
+  font-size: var(--ds-body-lg-font-size);
+  line-height: var(--ds-body-lg-line-height);
+}
+
+.prose li + li {
+  margin-top: var(--ds-size-2);
+}
+
+.prose li > :is(ul, ol) {
+  margin: var(--ds-size-2) 0 0;
+}
+
+.prose h2 {
+  margin: var(--ds-size-10) 0 var(--ds-size-3);
+}
+
+.prose h3 {
+  margin: var(--ds-size-6) 0 var(--ds-size-2);
+}
+
+.prose h4 {
+  margin: var(--ds-size-4) 0 var(--ds-size-2);
+}
+
+/* Storybook's Source block brings margins of its own. */
+.prose :global(.docblock-source) {
+  margin: 0 0 var(--ds-size-4) !important;
+}
+
+.prose > :first-child,
+.prose > div > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child,
+.prose > div > :last-child {
+  margin-bottom: 0 !important;
+}
+
+.inlineCode {
+  padding: 0.1em 0.3em;
+  border-radius: var(--ds-border-radius-sm);
+  background: var(--ds-color-neutral-surface-tinted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

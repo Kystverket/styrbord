@@ -1,4 +1,36 @@
+/* The page sets its own width below, so Storybook's 1000px cap is lifted. */
+:global(.sbdocs-content):has(.layout) {
+  max-width: none;
+}
+
+/* One width for text and examples alike, so the page has one right edge, with the table of contents right beside
+   it and the two centred together. 50rem keeps the text at a readable line length and gives the examples room. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 50rem) 13rem;
+  justify-content: center;
+  gap: var(--ds-size-12);
+  align-items: start;
+}
+
+/* Too narrow for a second column: the page alone, as before. */
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 50rem);
+  }
+
+  .layout > nav {
+    display: none;
+  }
+}
+
+/* What the table of contents scrolls to stops short of the window's edge. */
+.layout [id] {
+  scroll-margin-top: var(--ds-size-6);
+}
+
 .page {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--ds-size-12);
@@ -24,10 +56,6 @@
   gap: var(--ds-size-3);
 }
 
-.intro {
-  max-width: 70ch;
-}
-
 .section {
   display: flex;
   flex-direction: column;
@@ -35,6 +63,11 @@
 }
 
 /* Unpicked pills are white, like the surface they sit on, so only the picked one stands out. */
+/* On top of the section's gap: more room under the "Eksempler" heading, half that above the story's own text. */
+.pills {
+  padding-block: var(--ds-size-4) var(--ds-size-2);
+}
+
 .pills :global(.ds-chip) {
   --dsc-chip-background: var(--ds-color-neutral-background-default);
 }
