@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.21.2](https://github.com/Kystverket/styrbord/compare/styrbord-v2.21.1...styrbord-v2.21.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **base:** open date and time pickers on iOS ([#447](https://github.com/Kystverket/styrbord/issues/447)) ([d326bb7](https://github.com/Kystverket/styrbord/commit/d326bb78e1b881bbcd11c8fe9aef412b08bc726f))
+
 ## [2.21.1](https://github.com/Kystverket/styrbord/compare/styrbord-v2.21.0...styrbord-v2.21.1) (2026-12-03)
 
 

@@ -50,20 +50,22 @@
     }
   }
 
-  /* Sits invisibly over the button so the browser anchors its picker popup there.
+  /* Sits invisibly over the whole control, so the browser opens its picker popup under the field,
+     lined up with its start edge, rather than under the button.
      Must stay rendered — showPicker() throws on display:none — so this overrides the
      `hidden` attribute, which is only there to keep ds-field from picking it as the input. */
   .nativeInput {
     display: block;
     position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    width: var(--ds-size-12);
+    inset: 0;
     margin: 0;
     padding: 0;
     border: 0;
     opacity: 0;
     pointer-events: none;
+    /* iOS opens its picker by focusing this input, and zooms the page in on a focused input whose
+       text is smaller than 16px */
+    font-size: 16px;
   }
 
   /* Focusing the input rings the whole group, not just the input. Disabled inputs can't
