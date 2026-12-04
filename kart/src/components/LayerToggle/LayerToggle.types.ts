@@ -16,7 +16,7 @@ export type LayerMenuItem = Pick<
 export interface LayerToggleExtraLayer extends LayerMenuItem {
   /** Whether the layer is currently shown. */
   visible: boolean;
-  /** Called when the user flips the layer's switch. */
+  /** Called when the user ticks or unticks the layer's checkbox. */
   onToggle: () => void;
 }
 

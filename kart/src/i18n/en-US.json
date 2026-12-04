@@ -25,7 +25,11 @@
     "exit": "Exit fullscreen"
   },
   "layers": {
+    "active": "active",
+    "activeLayers": "Active layers",
+    "activeOne": "active",
     "backgroundMaps": "Background maps",
+    "clearFilter": "Clear search",
     "defaultCategory": "Layers",
     "filterAriaLabel": "Filter map layers",
     "hide": "Hide map layers",
