@@ -13,6 +13,8 @@
     );
     --kyv-spinner-light: light-dark(var(--ds-color-sol-surface-active), var(--ds-color-sol-text-default));
     --kyv-spinner-ink: light-dark(var(--ds-color-dyphav-base-default), var(--ds-color-neutral-background-default));
+    /* Hvitt i begge moduser — snø, lys og flagg skal ikke bli mørke om natta. */
+    --kyv-spinner-white: light-dark(var(--ds-color-neutral-background-default), var(--ds-color-neutral-text-default));
 
     display: inline-flex;
   }
@@ -212,6 +214,288 @@
     stroke-width: 1.2;
   }
 
+  /* ── Høytider ──
+     Hver høytid maler om tårnet (`paint`, klippet til tårnet) og bytter ut lykta eller taket.
+     Fargelagt scene: `deco` har strek som fyret, `decoLight` er lys og flammer, `decoSolid` er
+     små fylte former (snø, øyne, flaggermus). Outline-varianten overstyrer de tre nedenfor. */
+  .deco {
+    stroke: var(--kyv-spinner-ink);
+    stroke-width: 0.4;
+    stroke-linejoin: round;
+  }
+
+  .decoLight,
+  .decoSolid,
+  .paint {
+    stroke: none;
+  }
+
+  .decoSolid {
+    fill: var(--kyv-spinner-ink);
+  }
+
+  .towerEdge {
+    fill: none;
+  }
+
+  .towerWhite {
+    fill: var(--kyv-spinner-white);
+  }
+
+  /* Santa Lucia */
+  .sash,
+  .berry {
+    fill: var(--ds-color-fyr-base-default);
+  }
+
+  .candle {
+    fill: var(--kyv-spinner-white);
+  }
+
+  .flame {
+    fill: var(--ds-color-warning-base-default);
+  }
+
+  .wreath {
+    fill: light-dark(var(--ds-color-gress-base-default), var(--ds-color-skog-base-hover));
+  }
+
+  /* Jul */
+  .candyStripe,
+  .hatRed {
+    fill: var(--ds-color-fyr-base-default);
+  }
+
+  .hatWhite {
+    fill: var(--kyv-spinner-white);
+  }
+
+  .snowfall .decoSolid {
+    fill: var(--kyv-spinner-white);
+  }
+
+  .snow {
+    animation: snowfall 9s linear infinite;
+  }
+
+  .snowFar {
+    opacity: 0.7;
+    animation-duration: 14s;
+  }
+
+  /* Lucia og jul: julestjerne i stedet for månen (og i outline også i stedet for sola). */
+  .starSky .moon,
+  .outline.starSky .sun {
+    display: none;
+  }
+
+  .skyStar {
+    fill: light-dark(transparent, var(--ds-color-sol-text-default));
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: glimmer 3s ease-in-out infinite;
+  }
+
+  .outline .skyStar {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+
+  .snowy .grass {
+    fill: light-dark(var(--ds-color-neutral-background-default), var(--ds-color-neutral-text-subtle));
+  }
+
+  /* Påske */
+  .towerEgg,
+  .chick {
+    fill: light-dark(var(--ds-color-sol-surface-active), var(--ds-color-sol-text-subtle));
+  }
+
+  .eggBandGreen {
+    fill: light-dark(var(--ds-color-gress-base-default), var(--ds-color-gress-text-subtle));
+  }
+
+  .eggBandPink {
+    fill: var(--ds-color-lyng-base-default);
+  }
+
+  .eggDot,
+  .eggBlue {
+    fill: light-dark(var(--ds-color-himmel-base-default), var(--ds-color-himmel-text-subtle));
+  }
+
+  .eggshell {
+    fill: var(--kyv-spinner-white);
+  }
+
+  .eggRed {
+    fill: var(--ds-color-fyr-base-default);
+  }
+
+  .beak {
+    fill: var(--ds-color-warning-base-default);
+  }
+
+  .hop {
+    animation: hop 2s ease-in-out infinite;
+  }
+
+  /* 17. mai */
+  .towerRed,
+  .flagRed {
+    fill: var(--ds-color-fyr-base-default);
+  }
+
+  .flagWhite {
+    fill: var(--kyv-spinner-white);
+  }
+
+  .flagBlue {
+    fill: light-dark(var(--ds-color-dyphav-base-default), var(--ds-color-hav-border-default));
+  }
+
+  .pole {
+    stroke-width: 0.6;
+    stroke-linecap: round;
+  }
+
+  .buntingLine,
+  .pennant {
+    stroke-width: 0.3;
+  }
+
+  .flutter {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: flutter 1.4s ease-in-out infinite alternate;
+  }
+
+  /* Sankthans */
+  .towerWood {
+    fill: var(--ds-color-warning-border-default);
+  }
+
+  .plank {
+    fill: light-dark(var(--ds-color-warning-text-subtle), var(--ds-color-warning-border-subtle));
+  }
+
+  .fireOuter {
+    fill: var(--ds-color-fyr-base-default);
+  }
+
+  .fireMid {
+    fill: var(--ds-color-warning-base-default);
+  }
+
+  .fireInner {
+    fill: var(--kyv-spinner-light);
+  }
+
+  .spark {
+    fill: var(--ds-color-warning-base-default);
+    animation: rise 1.8s ease-out infinite;
+  }
+
+  /* Felles for flammer: blafrer fra foten. */
+  .flicker {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: flicker 0.9s ease-in-out infinite alternate;
+  }
+
+  /* Halloween */
+  .towerPumpkin {
+    fill: var(--ds-color-warning-base-default);
+  }
+
+  .paint .rib {
+    fill: none;
+    stroke: light-dark(var(--ds-color-warning-border-default), var(--ds-color-warning-border-subtle));
+    stroke-width: 0.5;
+  }
+
+  .face {
+    fill: light-dark(var(--ds-color-sol-surface-tinted), var(--ds-color-sol-text-default));
+  }
+
+  .candleGlow {
+    animation: twinkle 1.6s ease-in-out infinite;
+  }
+
+  .witchHat {
+    fill: light-dark(var(--ds-color-dyphav-base-default), var(--ds-color-lyng-border-subtle));
+  }
+
+  .hatBand {
+    fill: var(--ds-color-lyng-base-default);
+  }
+
+  /* I outline står månesigden også om dagen, i stedet for sola. */
+  .outline.halloween .sun {
+    display: none;
+  }
+
+  .outline.halloween .moon {
+    stroke: currentColor;
+  }
+
+  .bat {
+    fill: light-dark(var(--ds-color-dyphav-base-default), var(--ds-color-neutral-text-subtle));
+  }
+
+  .batFly {
+    animation: drift 9s linear infinite;
+  }
+
+  .batFlap {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: flap 0.35s ease-in-out infinite alternate;
+  }
+
+  /* Høytider i outline: strek i primærfarge, lys i accent-brand. */
+  .outline .deco {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.8;
+  }
+
+  .outline .lighthouse .deco {
+    stroke-width: 1;
+  }
+
+  .outline .paint .rib {
+    stroke: currentColor;
+    stroke-width: 0.8;
+  }
+
+  .outline .decoLight {
+    fill: var(--kyv-spinner-light);
+  }
+
+  .outline .decoSolid,
+  .outline .snowfall .decoSolid {
+    fill: currentColor;
+  }
+
+  .outline .snowfall {
+    opacity: 0.6;
+  }
+
+  .outline .fireOuter {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+
+  .outline .flagBlue,
+  .outline .fireMid {
+    display: none;
+  }
+
   /* ── Keyframes ── */
 
   /* Én runde: høyre (0 %) → mot betrakteren (25 %) → venstre (50 %) → bort (75 %) → høyre.
@@ -288,6 +572,80 @@
     }
   }
 
+  @keyframes snowfall {
+    0% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(2px, 60px);
+    }
+    100% {
+      transform: translate(0, 120px);
+    }
+  }
+
+  @keyframes flicker {
+    from {
+      transform: scale(0.94, 0.85);
+    }
+    to {
+      transform: scale(1.04, 1.08);
+    }
+  }
+
+  @keyframes flutter {
+    from {
+      transform: skewY(4deg);
+    }
+    to {
+      transform: skewY(-3deg) scaleX(0.93);
+    }
+  }
+
+  @keyframes hop {
+    0%,
+    70%,
+    100% {
+      transform: translateY(0);
+    }
+    80% {
+      transform: translateY(-1.5px);
+    }
+    90% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes glimmer {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(0.88);
+    }
+  }
+
+  @keyframes flap {
+    from {
+      transform: scaleY(1);
+    }
+    to {
+      transform: scaleY(0.35);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .beam,
     .beamFront,
@@ -295,7 +653,16 @@
     .glow,
     .wave,
     .cloud,
-    .star {
+    .star,
+    .snow,
+    .hop,
+    .flutter,
+    .flicker,
+    .spark,
+    .candleGlow,
+    .batFly,
+    .batFlap,
+    .skyStar {
       animation: none;
     }
 
