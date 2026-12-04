@@ -3,8 +3,11 @@ import { themes } from 'storybook/theming';
 import StyrbordDecorator from '../storybook/styrbordDecorator';
 import { transformSource } from '../storybook/sourceTransform';
 import DocsPage from '../storybook/DocsPage/DocsPage';
+import { handleHashLinks } from '../storybook/hashLinks';
 
 import '../storybook/storybook-style.scss';
+
+handleHashLinks();
 
 export const globalTypes = {
   locale: {
