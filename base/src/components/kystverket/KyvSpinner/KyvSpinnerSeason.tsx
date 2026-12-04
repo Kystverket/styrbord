@@ -391,7 +391,7 @@ export const seasonLook = (season?: KyvSpinnerSeason): SeasonLook => (season ? L
 
 /** Det som hører høytiden til rundt fyret — snø, egg, flaggborg og flaggermus. */
 const ART: Record<KyvSpinnerSeason, Partial<Record<SeasonSlot, () => ReactElement>>> = {
-  lucia: { sky: SkyStar },
+  lucia: { sky: SkyStar, front: Snowfall },
   christmas: { sky: SkyStar, front: Snowfall },
   easter: { ground: EasterEggsAndChick },
   'constitution-day': { ground: Bunting },
@@ -409,9 +409,8 @@ export const SeasonArt = ({ season, slot }: { season?: KyvSpinnerSeason; slot: S
 export const seasonClassName = (season?: KyvSpinnerSeason): string => {
   switch (season) {
     case 'lucia':
-      return classes.starSky;
     case 'christmas':
-      return `${classes.christmas} ${classes.starSky}`;
+      return `${classes.snowy} ${classes.starSky}`;
     case 'halloween':
       return classes.halloween;
     default:

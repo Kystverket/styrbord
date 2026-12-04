@@ -303,7 +303,7 @@
     stroke-linejoin: round;
   }
 
-  .christmas .grass {
+  .snowy .grass {
     fill: light-dark(var(--ds-color-neutral-background-default), var(--ds-color-neutral-text-subtle));
   }
 

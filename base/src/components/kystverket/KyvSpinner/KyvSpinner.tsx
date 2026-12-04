@@ -23,7 +23,7 @@ export interface KyvSpinnerProps {
    */
   variant?: KyvSpinnerVariant;
   /**
-   * Høytidsutgave av fyret: `lucia` (hvit kjole, rødt bånd og lyskrone), `christmas` (polkagrisstriper,
+   * Høytidsutgave av fyret: `lucia` (hvit kjole, rødt bånd, lyskrone og snø), `christmas` (polkagrisstriper,
    * nisselue og snø), `easter` (påskeeggmønster og eggeskall), `constitution-day` (flaggkors, flagg og
    * flaggborg), `midsummer` (tårnet er et sankthansbål) og `halloween` (gresskarlykt med heksehatt).
    *
