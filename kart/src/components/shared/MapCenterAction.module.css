@@ -6,12 +6,17 @@
   z-index: 1;
   pointer-events: none;
   user-select: none;
+  /* `data-color-scheme` gives the element the scheme's background. */
+  background: none;
 }
 
 .crosshairSvg {
   display: block;
   color: var(--ds-color-primary-brand);
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
+}
+
+.crosshairCasing {
+  color: var(--ds-color-neutral-background-default);
 }
 
 .actionBar {

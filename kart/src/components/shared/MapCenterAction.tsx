@@ -48,6 +48,37 @@ export interface MapCenterActionProps {
  * version had; the arms stop 8 px from the centre, 3 px clear of the circle.
  */
 const CROSSHAIR_STROKE = 2.5;
+/* A white casing, 1 px on each side, drawn under the strokes: the crosshair
+   reads on a light map and on the dark page around the tiles alike. */
+const CROSSHAIR_CASING = CROSSHAIR_STROKE + 2;
+
+/*
+ * Round ends. The visible arms still run from 1 to 12 px out of 40: the
+ * end points sit half a stroke inside that, and the casing's round ends
+ * reach 1 px further, still inside the 40 px box.
+ */
+const ARM_OUTER = 1 + CROSSHAIR_STROKE / 2;
+const ARM_INNER = 12 - CROSSHAIR_STROKE / 2;
+
+function CrosshairShapes({ strokeWidth }: { strokeWidth: number }) {
+  return (
+    <g
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      fill="none"
+    >
+      {/* Horizontal line */}
+      <line x1={ARM_OUTER} y1="20" x2={ARM_INNER} y2="20" />
+      <line x1={40 - ARM_INNER} y1="20" x2={40 - ARM_OUTER} y2="20" />
+      {/* Vertical line */}
+      <line x1="20" y1={ARM_OUTER} x2="20" y2={ARM_INNER} />
+      <line x1="20" y1={40 - ARM_INNER} x2="20" y2={40 - ARM_OUTER} />
+      {/* Center circle */}
+      <circle cx="20" cy="20" r="3.5" />
+    </g>
+  );
+}
 
 function CrosshairIcon() {
   return (
@@ -59,49 +90,10 @@ function CrosshairIcon() {
       aria-hidden="true"
       className={styles.crosshairSvg}
     >
-      {/* Horizontal line */}
-      <line
-        x1="0"
-        y1="20"
-        x2="12"
-        y2="20"
-        stroke="currentColor"
-        strokeWidth={CROSSHAIR_STROKE}
-      />
-      <line
-        x1="28"
-        y1="20"
-        x2="40"
-        y2="20"
-        stroke="currentColor"
-        strokeWidth={CROSSHAIR_STROKE}
-      />
-      {/* Vertical line */}
-      <line
-        x1="20"
-        y1="0"
-        x2="20"
-        y2="12"
-        stroke="currentColor"
-        strokeWidth={CROSSHAIR_STROKE}
-      />
-      <line
-        x1="20"
-        y1="28"
-        x2="20"
-        y2="40"
-        stroke="currentColor"
-        strokeWidth={CROSSHAIR_STROKE}
-      />
-      {/* Center circle */}
-      <circle
-        cx="20"
-        cy="20"
-        r="3.5"
-        stroke="currentColor"
-        strokeWidth={CROSSHAIR_STROKE}
-        fill="none"
-      />
+      <g className={styles.crosshairCasing}>
+        <CrosshairShapes strokeWidth={CROSSHAIR_CASING} />
+      </g>
+      <CrosshairShapes strokeWidth={CROSSHAIR_STROKE} />
     </svg>
   );
 }
@@ -124,12 +116,14 @@ function TargetIcon() {
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
+      strokeLinecap="round"
       aria-hidden="true"
     >
-      <line x1="0" y1="12" x2="6" y2="12" />
-      <line x1="18" y1="12" x2="24" y2="12" />
-      <line x1="12" y1="0" x2="12" y2="6" />
-      <line x1="12" y1="18" x2="12" y2="24" />
+      {/* End points half a stroke in, so the round ends stay inside. */}
+      <line x1="1" y1="12" x2="5" y2="12" />
+      <line x1="19" y1="12" x2="23" y2="12" />
+      <line x1="12" y1="1" x2="12" y2="5" />
+      <line x1="12" y1="19" x2="12" y2="23" />
       <circle cx="12" cy="12" r="3" />
     </svg>
   );
@@ -255,7 +249,8 @@ export function MapCenterAction({
 
   return (
     <>
-      <div className={styles.crosshair}>
+      {/* The light scheme, as the map is light in either scheme. */}
+      <div className={styles.crosshair} data-color-scheme="light">
         <CrosshairIcon />
       </div>
       <div className={styles.actionBar} data-map-overlay>
