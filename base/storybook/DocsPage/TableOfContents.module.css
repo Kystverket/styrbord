@@ -1,0 +1,69 @@
+.toc {
+  position: sticky;
+  top: var(--ds-size-6);
+  max-height: calc(100vh - var(--ds-size-12));
+  overflow-y: auto;
+  font-family: var(--ds-font-family);
+  font-size: var(--ds-body-sm-font-size);
+  line-height: var(--ds-body-sm-line-height);
+}
+
+.title {
+  margin: 0 0 var(--ds-size-3);
+  color: var(--ds-color-neutral-text-subtle);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The track: a thin line down the side, like the line under Styrbord's tabs, turned on end. */
+.toc > .list {
+  border-inline-start: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+}
+
+/* Each entry's own segment of the track sits on top of it, so hover and active only recolour that segment. */
+.link {
+  display: block;
+  margin-inline-start: calc(var(--ds-border-width-default) * -1);
+  padding: var(--ds-size-2) var(--ds-size-4);
+  border-inline-start: calc(var(--ds-border-width-default) * 3) solid transparent;
+  color: var(--ds-color-neutral-text-default);
+  text-decoration: none;
+}
+
+.child .link {
+  padding-inline-start: var(--ds-size-8);
+  color: var(--ds-color-neutral-text-subtle);
+}
+
+.link:hover {
+  border-inline-start-color: var(--ds-color-neutral-border-default);
+  color: var(--ds-color-neutral-text-default);
+}
+
+/* Active: as a selected tab, primary text and the brand accent on the track. */
+.link[aria-current] {
+  border-inline-start-color: var(--ds-color-accent-brand);
+  color: var(--ds-color-primary-text-default);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.divider {
+  margin: var(--ds-size-6) 0 var(--ds-size-4);
+}
+
+/* Full width: a block-level flex box with `width: auto` fills the column. */
+.report {
+  display: flex;
+  justify-content: center;
+  width: auto;
+}
+
+.link:focus-visible {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+  outline-offset: calc(var(--ds-border-width-focus) * -1);
+}
