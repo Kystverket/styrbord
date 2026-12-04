@@ -1,8 +1,6 @@
 import { DataColor, DataColorVariant } from '~/main';
 import type { IconId } from '../Icon/icon.types';
 
-export type ClickableCardHeadingSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
-
 type ClickableCardBaseProps = {
   heading: string;
   description?: string;
@@ -15,6 +13,12 @@ type ClickableCardBaseProps = {
   chevron?: boolean;
   'border-style'?: 'none' | 'solid';
   className?: string;
+  /**
+   * Replaces `heading` as the accessible name of the card's link or button. Usually not needed: the
+   * heading already is the name. If you set it, start it with the heading text (e.g. "Søknad 42, åpne
+   * detaljer" for the heading "Søknad 42"), or screen-reader and voice-control users get a name that
+   * does not match what they see (WCAG 2.5.3 Label in Name).
+   */
   'aria-label'?: string;
 };
 

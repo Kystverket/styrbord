@@ -49,6 +49,25 @@ det.
 - `Box` er utgått. Bytt den ut med `Surface` når du er innom koden: del spacing på 4 (`gap={16}` →
   `gap={4}`), og `color="x"` blir `data-color="x" data-color-variant="subtle"`.
 
+## ClickableCard
+
+Et kort der hele flaten er klikkbar, for eksempel for å åpne et `SideSheet` eller gå til en side. Med
+`href` blir det en lenke, ellers en knapp.
+
+```tsx
+<ClickableCard heading="Forespørsel om nautisk vurdering" icon="picture_as_pdf" headingLevel={3} onClick={open} />
+```
+
+- **Navnet er overskriften.** Skjermlesere leser bare `heading` som navnet på lenken eller knappen, og
+  `description` som beskrivelse. Hold overskriften kort og unik på siden. Sett `headingLevel` så den passer
+  inn i overskriftsstrukturen.
+- **Unngå `aria-label`.** Den erstatter overskriften som navn. Trenger du den, start med overskriftsteksten
+  (`aria-label="Søknad 42, åpne detaljer"` for overskriften «Søknad 42»). Ellers hører skjermleserbrukere
+  noe annet enn det som står på kortet, og talestyring med det synlige ordet virker ikke (WCAG 2.5.3).
+- **`data-size`** er `sm` eller `md` (standard). Bruk `sm` i tette lister og skjemaer.
+- **Innhold i `children`** kan ha egne lenker og knapper. De ligger over kortet og virker hver for seg.
+  Resten av kortet åpner kortets egen handling.
+
 ## Farger
 
 - Sett farge med `data-color` (`primary`, `neutral`, `success`, `warning`, `danger`, `info`, `accent` og

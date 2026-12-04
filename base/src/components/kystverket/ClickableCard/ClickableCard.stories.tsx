@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react-vite';
 
 import { Surface, DataColor, DataColorVariant, Paragraph } from '~/main';
@@ -60,9 +61,8 @@ export const Sizes: StoryFn = () => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
       {combos.map((c) => (
-        <>
+        <Fragment key={c['data-size']}>
           <ClickableCard
-            key={`first-${c['data-size']}`}
             heading={c.label}
             description="Most provide as with carried business are much better more the perfected designer. Writing slightly explain desk unable at supposedly about this."
             icon="anchor"
@@ -70,15 +70,8 @@ export const Sizes: StoryFn = () => {
             border-style="solid"
             data-size={c['data-size']}
           />
-          <ClickableCard
-            key={`second-${c['data-size']}`}
-            heading={c.label}
-            icon="article"
-            chevron
-            border-style="solid"
-            data-size={c['data-size']}
-          />
-        </>
+          <ClickableCard heading={c.label} icon="article" chevron border-style="solid" data-size={c['data-size']} />
+        </Fragment>
       ))}
     </div>
   );
@@ -162,9 +155,23 @@ export const Eksempel: StoryFn = () => {
             data-color-variant="base"
             data-color="neutral"
           >
-            <Surface gap={1} p={1}>
-              <Paragraph data-size="xs">SLOT</Paragraph>
-              <Paragraph data-size="xs">Erstatt med eget innhold</Paragraph>
+            <Surface
+              align="center"
+              justify="center"
+              gap={1}
+              px={3}
+              py={6}
+              radius="lg"
+              border-style="dashed"
+              data-color="neutral"
+              data-color-variant="subtle"
+            >
+              <Paragraph data-size="sm" data-weight="medium">
+                Slot
+              </Paragraph>
+              <Paragraph data-size="xs" data-color-variant="subtle">
+                Erstatt med eget innhold
+              </Paragraph>
             </Surface>
           </ClickableCard>
         </Surface>
