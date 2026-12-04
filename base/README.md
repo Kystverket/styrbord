@@ -17,6 +17,12 @@ Alle komponentene og typene i Designsystemet er tilgjengelig i Styrbord med føl
 
 ## Endringer som kan skape visuell endring
 
+### 2026-12-04
+
+`KyvSpinner` bytter automatisk til en høytidsutgave av fyret etter dagens dato: Lucia (13. desember), jul (1. desember–6. januar),
+påske (palmesøndag–2. påskedag), 17. mai, sankthansaften (23. juni) og halloween (31. oktober). Resten av året
+ser den ut som før. Slå av pynten med `season="none"`, eller velg én fast med f.eks. `season="christmas"`.
+
 ### 2026-10-16
 
 Default weight på label endret til medium fra semibold.

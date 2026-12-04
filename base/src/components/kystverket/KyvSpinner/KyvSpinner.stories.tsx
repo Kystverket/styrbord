@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import KyvSpinner from './KyvSpinner';
+import KyvSpinner, { type KyvSpinnerSeason } from './KyvSpinner';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
+
+const SEASONS: KyvSpinnerSeason[] = ['lucia', 'christmas', 'easter', 'constitution-day', 'midsummer', 'halloween'];
 
 const meta = {
   title: 'Components/Feedback/KyvSpinner',
@@ -24,6 +26,9 @@ Brukes når en operasjon tar ubestemt tid og brukeren trenger visuell tilbakemel
 - API-kall uten kjent varighet
 - Bakgrunnsoperasjoner
 
+**Høytider:**
+Med \`season\` får fyret en egen høytidsutgave: \`lucia\`, \`christmas\`, \`easter\`, \`constitution-day\` (17. mai), \`midsummer\` (sankthans) og \`halloween\`. Standard er \`season="auto"\`, som velger ut fra dagens dato og viser ingen pynt resten av året. \`season="none"\` slår pynten av.
+
 **Tilgjengelighet:**
 Komponenten har \`role="status"\` og \`aria-label\` (standard: "Laster"). Animasjonen stoppes automatisk ved \`prefers-reduced-motion: reduce\`; da står strålen stille.
         `,
@@ -38,6 +43,10 @@ Komponenten har \`role="status"\` og \`aria-label\` (standard: "Laster"). Animas
     variant: {
       control: 'radio',
       options: ['outline', 'scene'],
+    },
+    season: {
+      control: 'select',
+      options: ['auto', 'none', ...SEASONS],
     },
   },
 } satisfies Meta<typeof KyvSpinner>;
@@ -102,4 +111,46 @@ export const SceneDayAndNight: Story = {
       </div>
     </div>
   ),
+};
+
+export const WithoutSeason: Story = {
+  args: { size: 'md', variant: 'scene', season: 'none' },
+};
+
+export const Season: Story = {
+  args: { size: 'md', variant: 'scene', season: 'christmas' },
+};
+
+const SeasonGrid = ({ variant }: { variant: 'outline' | 'scene' }) => (
+  <div style={{ display: 'grid', gap: '1.5rem' }}>
+    {(['light', 'dark'] as const).map((scheme) => (
+      <div
+        key={scheme}
+        data-color-scheme={scheme}
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '1.5rem',
+          padding: '1rem',
+          background: 'var(--ds-color-neutral-background-default)',
+          color: 'var(--ds-color-neutral-text-default)',
+        }}
+      >
+        {SEASONS.map((season) => (
+          <figure key={season} style={{ margin: 0, textAlign: 'center' }}>
+            <KyvSpinner size="md" variant={variant} season={season} />
+            <figcaption>{season}</figcaption>
+          </figure>
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+export const AllSeasons: Story = {
+  render: () => <SeasonGrid variant="scene" />,
+};
+
+export const AllSeasonsOutline: Story = {
+  render: () => <SeasonGrid variant="outline" />,
 };

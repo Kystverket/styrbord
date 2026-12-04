@@ -1,6 +1,16 @@
-import { useId, type ReactElement } from 'react';
+import { useId, useSyncExternalStore, type ReactElement } from 'react';
 import { useTranslation } from '~/translations';
 import classes from './KyvSpinner.module.css';
+import {
+  SeasonArt,
+  seasonClassName,
+  seasonForDate,
+  seasonLook,
+  TOWER_POINTS,
+  type KyvSpinnerSeason,
+} from './KyvSpinnerSeason';
+
+export type { KyvSpinnerSeason } from './KyvSpinnerSeason';
 
 type KyvSpinnerSize = 'sm' | 'md' | 'lg';
 type KyvSpinnerVariant = 'scene' | 'outline';
@@ -12,6 +22,16 @@ export interface KyvSpinnerProps {
    * `scene` er en fargelagt scene med himmel, hav og øy, som skifter mellom dag og natt.
    */
   variant?: KyvSpinnerVariant;
+  /**
+   * Høytidsutgave av fyret: `lucia` (hvit kjole, rødt bånd og lyskrone), `christmas` (polkagrisstriper,
+   * nisselue og snø), `easter` (påskeeggmønster og eggeskall), `constitution-day` (flaggkors, flagg og
+   * flaggborg), `midsummer` (tårnet er et sankthansbål) og `halloween` (gresskarlykt med heksehatt).
+   *
+   * `auto` (standard) velger ut fra dagens dato: Lucia 13. desember, jul 1. desember–6. januar,
+   * påske palmesøndag–2. påskedag, 17. mai, sankthansaften 23. juni og halloween 31. oktober.
+   * Utenom disse dagene vises ingen pynt. `none` slår pynten av.
+   */
+  season?: KyvSpinnerSeason | 'auto' | 'none';
   'aria-label'?: string;
   className?: string;
 }
@@ -50,21 +70,56 @@ const Stars = (): ReactElement => (
   </>
 );
 
-/** Fyrtårnet. Fyll og strek styres av variantens CSS. Lykta står i (60, 34.5). */
-const Lighthouse = (): ReactElement => (
-  <g className={classes.lighthouse}>
-    <polygon className={classes.tower} points="55.5,40 64.5,40 67,72 53,72" />
-    <polygon className={classes.stripe} points="55.03,46 64.97,46 65.52,53 54.48,53" />
-    <polygon className={classes.stripe} points="54.02,59 65.98,59 66.53,66 53.47,66" />
-    <rect className={classes.detail} x="59" y="54.5" width="2" height="3" rx="1" />
-    <path className={classes.detail} d="M58.5 72 V68.5 a1.5 1.5 0 0 1 3 0 V72 Z" />
-    <rect className={classes.lantern} x="56" y="31" width="8" height="7.5" />
-    <line className={classes.mullion} x1="60" y1="31" x2="60" y2="38.5" />
-    <rect className={classes.detail} x="52.5" y="38" width="15" height="2.5" rx="0.5" />
-    <polygon className={classes.stripe} points="54.5,31.5 65.5,31.5 60,25" />
-    <circle className={classes.stripe} cx="60" cy="24.5" r="1.2" />
-  </g>
-);
+/**
+ * Fyrtårnet. Fyll og strek styres av variantens CSS. Lykta står i (60, 34.5). I en høytid kan
+ * tårnet males om, og lykta og taket byttes ut — se `SeasonLook`.
+ */
+const Lighthouse = ({ id, season }: { id: string; season?: KyvSpinnerSeason }): ReactElement => {
+  const look = seasonLook(season);
+  const clipId = `kyv-spinner-tower-${id}`;
+
+  return (
+    <g className={classes.lighthouse}>
+      <polygon className={[classes.tower, look.tower].filter(Boolean).join(' ')} points={TOWER_POINTS} />
+      {look.paint ? (
+        <>
+          <clipPath id={clipId}>
+            <polygon points={TOWER_POINTS} />
+          </clipPath>
+          <g className={classes.paint} clipPath={`url(#${clipId})`}>
+            <look.paint />
+          </g>
+          {/* Mønsteret dekker innsiden av tårnets strek, så kanten tegnes på nytt over. */}
+          <polygon className={classes.towerEdge} points={TOWER_POINTS} />
+        </>
+      ) : (
+        <>
+          <polygon className={classes.stripe} points="55.03,46 64.97,46 65.52,53 54.48,53" />
+          <polygon className={classes.stripe} points="54.02,59 65.98,59 66.53,66 53.47,66" />
+        </>
+      )}
+      {look.window !== false && <rect className={classes.detail} x="59" y="54.5" width="2" height="3" rx="1" />}
+      {look.door !== false && <path className={classes.detail} d="M58.5 72 V68.5 a1.5 1.5 0 0 1 3 0 V72 Z" />}
+      {look.lantern ? (
+        <look.lantern />
+      ) : (
+        <>
+          <rect className={classes.lantern} x="56" y="31" width="8" height="7.5" />
+          <line className={classes.mullion} x1="60" y1="31" x2="60" y2="38.5" />
+        </>
+      )}
+      <rect className={classes.detail} x="52.5" y="38" width="15" height="2.5" rx="0.5" />
+      {look.top ? (
+        <look.top />
+      ) : (
+        <>
+          <polygon className={classes.stripe} points="54.5,31.5 65.5,31.5 60,25" />
+          <circle className={classes.stripe} cx="60" cy="24.5" r="1.2" />
+        </>
+      )}
+    </g>
+  );
+};
 
 /**
  * Lysstrålen står alltid vannrett i lyktehøyde. Rotasjonen vises bare som lengde: scaleX følger
@@ -93,7 +148,7 @@ const BeamGradients = ({ beamId, glowId }: { beamId: string; glowId: string }): 
   </>
 );
 
-const SceneArt = ({ id }: { id: string }): ReactElement => {
+const SceneArt = ({ id, season }: { id: string; season?: KyvSpinnerSeason }): ReactElement => {
   const skyId = `kyv-spinner-sky-${id}`;
   const beamId = `kyv-spinner-beam-${id}`;
   const glowId = `kyv-spinner-glow-${id}`;
@@ -126,6 +181,8 @@ const SceneArt = ({ id }: { id: string }): ReactElement => {
         <path d="M70 50 a3 3 0 0 1 5 -3 a5 5 0 0 1 9 1 a3 3 0 0 1 2 5 h-14 a2 2 0 0 1 -2 -3 Z" />
       </g>
 
+      <SeasonArt season={season} slot="sky" />
+
       <Beam side="back" gradientId={beamId} length={100} />
 
       {/* Bakerste bølger, bak øya */}
@@ -138,7 +195,9 @@ const SceneArt = ({ id }: { id: string }): ReactElement => {
         d="M28 82 C38 74 48 71 60 70.5 C72 71 82 74 92 82 C80 78 70 76 60 76 C50 76 40 78 28 82 Z"
       />
 
-      <Lighthouse />
+      <SeasonArt season={season} slot="ground" />
+
+      <Lighthouse id={id} season={season} />
 
       <Beam side="front" gradientId={beamId} length={100} />
 
@@ -148,6 +207,8 @@ const SceneArt = ({ id }: { id: string }): ReactElement => {
       {/* Fremre bølger, foran foten av øya */}
       <path className={`${classes.wave} ${classes.waveMid}`} d={wave(90, 2)} />
       <path className={`${classes.wave} ${classes.waveFront}`} d={wave(101, 2.5)} />
+
+      <SeasonArt season={season} slot="front" />
     </>
   );
 };
@@ -156,7 +217,7 @@ const SceneArt = ({ id }: { id: string }): ReactElement => {
  * Strektegning. Uten fyll ville den bakre strålen synes gjennom tårnet, så den maskeres med
  * fyrets silhuett. Bølgelinjene tones ut mot kantene i stedet for å kuttes av.
  */
-const OutlineArt = ({ id }: { id: string }): ReactElement => {
+const OutlineArt = ({ id, season }: { id: string; season?: KyvSpinnerSeason }): ReactElement => {
   const beamId = `kyv-spinner-beam-${id}`;
   const glowId = `kyv-spinner-glow-${id}`;
   const occludeId = `kyv-spinner-occlude-${id}`;
@@ -191,6 +252,8 @@ const OutlineArt = ({ id }: { id: string }): ReactElement => {
       <Stars />
       <circle className={classes.sun} cx="92" cy="20" r="7" />
 
+      <SeasonArt season={season} slot="sky" />
+
       <g mask={`url(#${occludeId})`}>
         <Beam side="back" gradientId={beamId} length={58} />
       </g>
@@ -199,7 +262,9 @@ const OutlineArt = ({ id }: { id: string }): ReactElement => {
         <path d="M22 84 C34 74 46 70 60 69.5 C74 70 86 74 98 84" />
       </g>
 
-      <Lighthouse />
+      <SeasonArt season={season} slot="ground" />
+
+      <Lighthouse id={id} season={season} />
 
       <Beam side="front" gradientId={beamId} length={58} />
       <circle className={classes.glow} cx="60" cy="34.5" r="12" fill={`url(#${glowId})`} />
@@ -209,28 +274,48 @@ const OutlineArt = ({ id }: { id: string }): ReactElement => {
         <path className={`${classes.wave} ${classes.waveMid}`} d={wave(92, 1.5, false)} />
         <path className={`${classes.wave} ${classes.waveFront}`} d={wave(100, 1.5, false)} />
       </g>
+
+      <SeasonArt season={season} slot="front" />
     </>
   );
+};
+
+const noopSubscribe = () => () => {};
+
+/**
+ * Datoen leses i nettleseren, ikke på serveren: tidssonen kan være en annen der, og ved
+ * hydrering brukes server-verdien (ingen pynt) før klienten tar over.
+ */
+const useSeason = (season: KyvSpinnerProps['season']): KyvSpinnerSeason | undefined => {
+  const autoSeason = useSyncExternalStore(
+    noopSubscribe,
+    () => (season === 'auto' ? seasonForDate(new Date()) : undefined),
+    () => undefined,
+  );
+  if (season === 'auto') return autoSeason;
+  return season === 'none' ? undefined : season;
 };
 
 const KyvSpinner = ({
   size = 'md',
   variant = 'outline',
+  season: seasonProp = 'auto',
   'aria-label': ariaLabel,
   className = '',
 }: KyvSpinnerProps): ReactElement => {
   const { t } = useTranslation();
   // useId kan inneholde tegn (`:`, `«»`) som ikke er trygge i `url(#…)`.
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const season = useSeason(seasonProp);
 
   return (
     <div
       role="status"
       aria-label={ariaLabel ?? t('loading')}
-      className={[classes.container, classes[size], classes[variant], className].join(' ')}
+      className={[classes.container, classes[size], classes[variant], seasonClassName(season), className].join(' ')}
     >
       <svg className={classes.svg} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-        {variant === 'outline' ? <OutlineArt id={id} /> : <SceneArt id={id} />}
+        {variant === 'outline' ? <OutlineArt id={id} season={season} /> : <SceneArt id={id} season={season} />}
       </svg>
     </div>
   );
