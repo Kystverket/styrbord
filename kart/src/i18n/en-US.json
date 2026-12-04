@@ -29,6 +29,7 @@
     "activeLayers": "Active layers",
     "activeOne": "active",
     "backgroundMaps": "Background maps",
+    "baseLayerButton": "Base map",
     "clearFilter": "Clear search",
     "defaultCategory": "Layers",
     "filterAriaLabel": "Filter map layers",

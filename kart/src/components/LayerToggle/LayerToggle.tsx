@@ -124,7 +124,9 @@ interface LayerGroup {
  *    second line.
  * 2. The built-in and WMS layers that are on ("Aktive kartlag"), with their
  *    group as a second line, so they can be turned off in one place.
- * 3. Background maps, as radio buttons, when more than one is available.
+ * 3. Background maps, as radio buttons, when more than one is available
+ *    and `showBaseLayers` is on. `GeoJsonViewer` and `GeoJsonEditor` turn it
+ *    off and show a `BaseLayerPicker` instead.
  * 4. Built-in and WMS catalog layers, in collapsible groups; a group with
  *    layers on shows how many in a badge.
  *
@@ -139,6 +141,7 @@ export function LayerToggle({
   className,
   defaultOpen = false,
   extraLayers,
+  showBaseLayers = true,
 }: LayerToggleProps) {
   const { t } = useTranslation();
   const baseLayerName = useId();
@@ -153,7 +156,7 @@ export function LayerToggle({
     setActiveBaseLayer,
   } = useMapLayers();
 
-  const showBaseLayerGroup = availableBaseLayers.length > 1;
+  const showBaseLayerGroup = showBaseLayers && availableBaseLayers.length > 1;
 
   const toggleGroup = useCallback((group: string) => {
     setExpandedGroups((prev) => {

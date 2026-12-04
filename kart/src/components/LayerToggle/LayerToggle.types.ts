@@ -35,4 +35,10 @@ export interface LayerToggleProps {
    * custom layers, at the top of the menu.
    */
   extraLayers?: LayerToggleExtraLayer[];
+  /**
+   * Whether the panel lists the background maps, as radio buttons, when there
+   * is more than one. Defaults to `true`. Set it to `false` when the map has a
+   * `BaseLayerPicker`, as `GeoJsonViewer` and `GeoJsonEditor` do.
+   */
+  showBaseLayers?: boolean;
 }
