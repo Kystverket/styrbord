@@ -22,17 +22,25 @@
   border: none;
   border-radius: var(--ds-border-radius-md);
   background: var(--ds-color-neutral-background-default);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--map-surface-shadow);
   cursor: pointer;
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--ds-color-neutral-text-default);
   line-height: 1;
   user-select: none;
+  transition: background-color 150ms ease;
 }
 
 .toggleButton:hover {
   background: var(--ds-color-neutral-surface-hover);
+}
+
+/* The map controls' focus ring (see MapPicker.module.css). */
+.toggleButton:focus-visible {
+  outline: 3px solid var(--ds-color-focus-outer);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--ds-color-focus-inner);
 }
 
 .toggleButtonIcon {
@@ -55,7 +63,7 @@
   padding: var(--ds-size-2);
   background: var(--ds-color-neutral-surface-default);
   border-radius: var(--ds-border-radius-lg);
-  box-shadow: var(--ds-shadow-md);
+  box-shadow: var(--map-surface-shadow);
   color: var(--ds-color-neutral-text-default);
   font-size: var(--ds-font-size-4);
   line-height: 1.5;

@@ -4,27 +4,19 @@ import { useMapLayers } from "~/hooks/useMapLayers";
 import type { LayerLegend } from "~/utility/layers.types";
 import type { LayerMenuItem, LayerToggleProps } from "./LayerToggle.types";
 import styles from "./LayerToggle.module.css";
+import { MapIcon } from "~/components/shared/MapIcon";
 import { useTranslation } from "~/translations";
 
 // ---------------------------------------------------------------------------
-// Inline SVG icon — a simple "layers" stack icon (no external dependency)
+// Icon — Material Symbols `layers`
 // ---------------------------------------------------------------------------
 function LayersIcon({ className }: { className?: string }) {
   return (
-    <svg
+    <MapIcon
       className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <polygon points="12 2 2 7 12 12 22 7 12 2" />
-      <polyline points="2 17 12 22 22 17" />
-      <polyline points="2 12 12 17 22 12" />
-    </svg>
+      size={16}
+      d="M480-190.16 176.31-428.77l41.08-33.69L480-256.77l262.61-205.69 41.08 33.69L480-190.16Zm0-167.38L176.31-596.15 480-834.77l303.69 238.62L480-357.54Zm0-232.61Zm0 166 219-172-219-172-219 172 219 172Z"
+    />
   );
 }
 
@@ -228,7 +220,7 @@ export function LayerToggle({
   }
 
   return (
-    <div className={rootClassName}>
+    <div className={rootClassName} data-map-overlay>
       <button
         type="button"
         className={styles.toggleButton}

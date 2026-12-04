@@ -54,6 +54,7 @@ import type { LayerToggleExtraLayer } from "../LayerToggle/LayerToggle.types";
 import { GeoJsonViewerHoverPopup } from "./GeoJsonViewerHoverPopup";
 import { GeoJsonViewerFitBoundsControl } from "./GeoJsonViewerFitBoundsControl";
 import { MapCenterAction } from "../shared/MapCenterAction";
+import { SkipMapLink } from "../shared/SkipMapLink";
 
 // ---------------------------------------------------------------------------
 // Component
@@ -588,6 +589,7 @@ export function GeoJsonViewer({
       ref={mapContainerRef}
       className={[styles.mapContainer, className].filter(Boolean).join(" ")}
     >
+      {!disabled && <SkipMapLink />}
       {showLayerToggle && <LayerToggle extraLayers={extraLayers} />}
       {showFitBoundsControl && !disabled && (
         <GeoJsonViewerFitBoundsControl

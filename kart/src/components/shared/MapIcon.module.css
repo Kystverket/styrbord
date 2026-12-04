@@ -1,0 +1,18 @@
+/* The extra stroke that thickens the weight-300 glyph (width set in MapIcon). */
+.icon {
+  stroke: currentColor;
+}
+
+/*
+ * On a filled surface (an active button), a light icon on a dark fill reads
+ * heavier than the same icon dark on light, so it drops the extra stroke.
+ *
+ * Decided from the icon's own colour, not the colour scheme: the stroke fades
+ * out as the icon's lightness (OKLCH L) passes 0.6. White on navy in light
+ * mode goes thin; in dark mode the filled surfaces are light and the icons on
+ * them dark, so they keep the stroke. Browsers without relative colour syntax
+ * keep the line above and draw every icon at the normal weight.
+ */
+:global([data-icon-surface="filled"]) .icon {
+  stroke: oklch(from currentColor l c h / calc((0.6 - l) * 10));
+}

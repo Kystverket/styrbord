@@ -18,6 +18,11 @@ import type {
 } from "~/utility/layers.types";
 import { useTranslation } from "~/translations";
 import { trackLoad, whenLoaded } from "~/utility/whenLoaded";
+// For the `[data-styrbord-map]` rules, which every map gets.
+import "~/components/shared/MapPicker.module.css";
+import { enableControlTooltips } from "~/utility/controlTooltips";
+import { dismissTooltipsOnTouch } from "~/utility/hideTooltip";
+import { ControlStack } from "~/utility/controlStack";
 
 export interface UseMaplibreMapOptions {
   /** Initial coordinate to center the map on. Falls back to context `defaultCenter`. */
@@ -144,6 +149,11 @@ export function useMaplibreMap({
         locale: {
           "FullscreenControl.Enter": t("fullscreen.enter"),
           "FullscreenControl.Exit": t("fullscreen.exit"),
+          "NavigationControl.ZoomIn": t("zoom.in"),
+          "NavigationControl.ZoomOut": t("zoom.out"),
+          "Map.Title": t("map.label"),
+          "Marker.Title": t("map.marker"),
+          "AttributionControl.ToggleAttribution": t("map.toggleAttribution"),
         },
       };
 
@@ -158,18 +168,27 @@ export function useMaplibreMap({
         mapOptions.fitBoundsOptions = { padding: 20 };
       }
 
+      // Styrbord's look for the map (see MapPicker.module.css): every map
+      // gets it, also an app's own map built on this hook.
+      container.dataset.styrbordMap = "";
       const map = new maplibregl.Map(mapOptions);
       trackLoad(map);
-      // Bottom controls stack upwards, so fullscreen goes first to end up below zoom.
-      if (showFullscreenControl) {
-        map.addControl(new maplibregl.FullscreenControl(), "bottom-right");
-      }
+      // Zoom above fullscreen, as one keyboard toolbar (see ControlStack).
+      const controls: maplibregl.IControl[] = [];
       if (showZoomControls) {
+        controls.push(new maplibregl.NavigationControl({ showCompass: false }));
+      }
+      if (showFullscreenControl) {
+        controls.push(new maplibregl.FullscreenControl());
+      }
+      if (controls.length > 0) {
         map.addControl(
-          new maplibregl.NavigationControl({ showCompass: false }),
+          new ControlStack(controls, t("controls.label")),
           "bottom-right",
         );
       }
+      map.on("remove", enableControlTooltips(map.getContainer()));
+      map.on("remove", dismissTooltipsOnTouch(map.getContainer()));
 
       // Record that the initial base layer is already on the map, so the
       // base-layer sync effect won't try to re-add it.
@@ -178,6 +197,15 @@ export function useMaplibreMap({
       mapRef.current = map;
       mapVersionRef.current += 1;
       setMapVersion(mapVersionRef.current);
+
+      // Lets the map's CSS fade the controls while the user pans, so they hide
+      // less of the map. Set on the DOM directly: no re-render per drag.
+      map.on("dragstart", () => {
+        container.dataset.panning = "";
+      });
+      map.on("dragend", () => {
+        delete container.dataset.panning;
+      });
 
       map.on("click", (e: maplibregl.MapMouseEvent) => {
         if (disabledRef.current) return;

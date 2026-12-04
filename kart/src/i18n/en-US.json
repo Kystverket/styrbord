@@ -1,4 +1,7 @@
 {
+  "controls": {
+    "label": "Map controls"
+  },
   "drawMode": {
     "directionalPoint": "Draw directional point",
     "linestring": "Draw line",
@@ -14,8 +17,8 @@
     "longitudePlaceholder": "e.g. 10.3951"
   },
   "fitBoundsControl": {
-    "showAll": "Show all features",
-    "showOne": "Show feature"
+    "showAll": "Zoom to features",
+    "showOne": "Zoom to feature"
   },
   "fullscreen": {
     "enter": "Enter fullscreen",
@@ -32,13 +35,23 @@
     "show": "Show map layers",
     "toggleButtonLabel": "Map layers"
   },
+  "map": {
+    "label": "Map",
+    "marker": "Map marker",
+    "toggleAttribution": "Show or hide sources"
+  },
   "mapCenterAction": {
     "ariaLabel": "Select at the center of the map",
     "buttonText": "Select here"
   },
+  "skipMap": "Skip the map",
   "toolbar": {
     "delete": "Delete selected",
     "import": "Import GeoJSON",
     "select": "Select/edit"
+  },
+  "zoom": {
+    "in": "Zoom in",
+    "out": "Zoom out"
   }
 }
