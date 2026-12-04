@@ -9,13 +9,22 @@
   left: 8px;
   z-index: 1;
   display: flex;
-  gap: 4px;
-  background: var(--ds-color-neutral-background-default);
-  padding: 4px;
-  border-radius: 6px;
-  border: 1px solid var(--ds-color-neutral-border-default);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  flex-direction: column;
+  gap: var(--ds-size-2);
   width: fit-content;
+}
+
+.toolbarGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-size-1);
+  padding: 4px;
+  background: var(--ds-color-neutral-surface-default);
+  /* 6 px, off the token scale on purpose: the default (4 px) looked too
+     square around the 4 px-rounded buttons inside. */
+  border-radius: 6px;
+  box-shadow: var(--map-surface-shadow);
 }
 
 .toolbarButton {
@@ -24,26 +33,30 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--ds-color-neutral-border-default);
-  border-radius: 4px;
-  background: var(--ds-color-neutral-background-default);
+  border: none;
+  border-radius: var(--ds-border-radius-default);
+  background: transparent;
   color: var(--ds-color-neutral-text-default);
   cursor: pointer;
   padding: 0;
   transition:
     background 0.15s,
-    border-color 0.15s;
+    color 0.15s;
 }
 
 .toolbarButton:hover {
-  background: var(--ds-color-neutral-background-tinted);
-  border-color: var(--ds-color-neutral-border-strong);
+  background: var(--ds-color-neutral-surface-hover);
+}
+
+.toolbarButton:focus-visible {
+  outline: 3px solid var(--ds-color-focus-outer);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--ds-color-focus-inner);
 }
 
 .toolbarButton.active {
-  background: var(--ds-color-accent-surface-default);
-  border: 2px solid #000667;
-  color: var(--ds-color-accent-text-default);
+  background: var(--ds-color-primary-base-default);
+  color: var(--ds-color-primary-base-contrast-default);
 }
 
 .toolbarButton.danger {
@@ -51,12 +64,63 @@
 }
 
 .toolbarButton.danger:hover {
-  background: var(--ds-color-danger-surface-default);
-  border-color: var(--ds-color-danger-border-default);
+  background: var(--ds-color-danger-surface-tinted);
+}
+
+.toolbarButton.danger:active {
+  background: var(--ds-color-danger-surface-active);
 }
 
 .toolbarDivider {
-  width: 1px;
-  background: var(--ds-color-neutral-border-default);
-  margin: 2px 2px;
+  width: 24px;
+  height: 0;
+  border-top: 1px solid var(--map-divider-color);
+}
+
+/* Same place and size as MapCenterAction's action bar, which only shows in
+   the draw modes, so the two never meet. The side margins keep it clear of
+   the toolbar on the left and the zoom controls on the right. */
+.modeHint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  max-width: calc(100% - 2 * 64px);
+  pointer-events: none;
+}
+
+/* The action bar is 4 px padding around 32 px buttons: 40 px tall, 6 px
+   corners, and the buttons' text size. */
+.modeHintText {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 4px calc(4px + var(--ds-size-3));
+  border-radius: 6px;
+  background: var(--ds-color-neutral-surface-default);
+  box-shadow: var(--map-surface-shadow);
+  color: var(--ds-color-neutral-text-default);
+  font-size: 0.875rem;
+  /* Museo Sans ships 300, 500 and 700 only; 400 would resolve to 500, the
+     action bar's button weight. */
+  font-weight: 300;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* On a narrow map, to the top right of the toolbar, like the action bar (see
+   MapCenterAction). */
+@container (max-width: 520px) {
+  .modeHint {
+    top: 8px;
+    bottom: auto;
+    left: 64px;
+    right: 8px;
+    width: fit-content;
+    max-width: none;
+    margin-inline: auto;
+    transform: none;
+  }
 }

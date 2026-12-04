@@ -41,14 +41,23 @@
     "toggleAttribution": "Show or hide sources"
   },
   "mapCenterAction": {
+    "addPoint": "Add point",
+    "addPointAriaLabel": "Add point at the center of the map",
     "ariaLabel": "Select at the center of the map",
-    "buttonText": "Select here"
+    "buttonText": "Select",
+    "cancel": "Cancel",
+    "setPoint": "Place point",
+    "setPointAriaLabel": "Place point at the center of the map"
   },
   "skipMap": "Skip the map",
   "toolbar": {
     "delete": "Delete selected",
-    "import": "Import GeoJSON",
-    "select": "Select/edit"
+    "finish": "Done",
+    "import": "Upload GeoJSON",
+    "label": "Drawing tools",
+    "select": "Select/edit",
+    "selectHint": "Click an item to edit or delete it",
+    "selectHintNoDelete": "Click an item to edit it"
   },
   "zoom": {
     "in": "Zoom in",

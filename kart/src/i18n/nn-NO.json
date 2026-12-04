@@ -41,14 +41,23 @@
     "toggleAttribution": "Vis eller skjul kjelder"
   },
   "mapCenterAction": {
+    "addPoint": "Legg til punkt",
+    "addPointAriaLabel": "Legg til punkt midt i kartet",
     "ariaLabel": "Vel i sentrum av kartet",
-    "buttonText": "Vel her"
+    "buttonText": "Vel",
+    "cancel": "Avbryt",
+    "setPoint": "Set punkt",
+    "setPointAriaLabel": "Set punkt midt i kartet"
   },
   "skipMap": "Hopp over kartet",
   "toolbar": {
     "delete": "Slett valt",
-    "import": "Importer GeoJSON",
-    "select": "Vel/rediger"
+    "finish": "Ferdig",
+    "import": "Last opp GeoJSON",
+    "label": "Teikneverktøy",
+    "select": "Vel/rediger",
+    "selectHint": "Klikk på eit element for å redigere eller slette det",
+    "selectHintNoDelete": "Klikk på eit element for å redigere det"
   },
   "zoom": {
     "in": "Zoom inn",
