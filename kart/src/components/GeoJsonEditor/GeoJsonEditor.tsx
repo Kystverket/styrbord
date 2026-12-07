@@ -890,13 +890,19 @@ export function GeoJsonEditor({
                 ? { label: t("toolbar.finish"), onClick: finishDrawing }
                 : undefined
             }
-            onCancel={() => setActiveMode("static")}
+            // Single-feature fields have no toolbar to get back into drawing
+            // mode, so cancelling would leave them unable to set a point.
+            onCancel={singleFeature ? undefined : () => setActiveMode("static")}
+            // Only while drawing. `undefined` must pass through as is, since
+            // it means "auto-detect touch"; `showCenterAction && …` would let
+            // it through in every mode.
             visible={
-              showCenterAction &&
-              (combinedMode === "point" ||
-                combinedMode === "linestring" ||
-                combinedMode === "polygon" ||
-                combinedMode === "directional-point")
+              combinedMode === "point" ||
+              combinedMode === "linestring" ||
+              combinedMode === "polygon" ||
+              combinedMode === "directional-point"
+                ? showCenterAction
+                : false
             }
           />
         )}
