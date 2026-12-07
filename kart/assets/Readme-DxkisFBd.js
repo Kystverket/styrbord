@@ -1,4 +1,4 @@
-import{j as e}from"./index-Chul-WDa.js";import{u as o,a as i,b as s}from"./blocks-BmjAWrHF.js";import"./iframe-CC9gfnVw.js";import"./preload-helper-Dp1pzeXC.js";import"./index-CmAMW8oc.js";const l=`# Styrbord Kart
+import{j as e}from"./index-jtqPWl4-.js";import{u as o,a as i,b as s}from"./blocks-Cv-sbuxD.js";import"./iframe-DbA1Tlli.js";import"./preload-helper-Dp1pzeXC.js";import"./index-BPExqN8S.js";const l=`# Styrbord Kart
 
 Styrbord Kart er et kart- og GeoJSON-komponentbibliotek for Kystverkets interne og eksterne
 applikasjoner. Biblioteket er et tillegg til Styrbord, med fokus på visualisering, redigering og
