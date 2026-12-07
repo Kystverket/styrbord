@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/Kystverket/styrbord/compare/styrbord-kart-v1.7.0...styrbord-kart-v1.7.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **kart:** «Sett punkt» låser ikke koordinatfeltene og vises bare i tegnemodus ([#461](https://github.com/Kystverket/styrbord/issues/461)) ([84c96c9](https://github.com/Kystverket/styrbord/commit/84c96c9644bd589a38442907380c7a0878c23207))
+
 ## [1.7.0](https://github.com/Kystverket/styrbord/compare/styrbord-kart-v1.6.0...styrbord-kart-v1.7.0) (2026-12-04)
 
 
