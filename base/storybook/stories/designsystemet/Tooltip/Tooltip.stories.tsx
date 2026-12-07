@@ -7,7 +7,7 @@ type Story = StoryObj<typeof Tooltip>;
 const defaultChildren = <Button>My trigger</Button>;
 
 export default {
-  title: 'Components/Overlays/Tooltip',
+  title: 'Komponenter/Dialoger og popovere/Tooltip',
   component: Tooltip,
   tags: ['autodocs', 'ds'],
   parameters: {

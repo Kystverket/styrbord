@@ -5,7 +5,7 @@ import { Soknadsskjema } from './Soknadsskjema';
 import readme from './README.md?raw';
 
 const meta = {
-  title: 'Patterns/Forms/Søknadsskjema',
+  title: 'Mønstre/Skjema/Søknadsskjema',
   component: Soknadsskjema,
   tags: ['autodocs'],
   parameters: {

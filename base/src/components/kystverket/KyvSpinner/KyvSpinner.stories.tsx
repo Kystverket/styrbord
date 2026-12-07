@@ -5,7 +5,7 @@ import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
 const SEASONS: KyvSpinnerSeason[] = ['lucia', 'christmas', 'easter', 'constitution-day', 'midsummer', 'halloween'];
 
 const meta = {
-  title: 'Components/Feedback/KyvSpinner',
+  title: 'Komponenter/Tilbakemelding/KyvSpinner',
   component: KyvSpinner,
   decorators: [StyrbordDecorator],
   tags: ['autodocs', 'kyv'],

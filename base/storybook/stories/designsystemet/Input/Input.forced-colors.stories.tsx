@@ -2,13 +2,14 @@ import * as stories from './Input.stories';
 
 export default {
   ...stories.default,
-  title: 'Components/Form/Input (Forced Colors)',
+  title: 'Komponenter/Skjema/Input (Forced Colors)',
   parameters: {
     chromatic: {
       forcedColors: 'active',
     },
   },
-  tags: ['test', '!dev'],
+  // Only for visual tests. `!autodocs` as well, or the docs page that preview.ts adds would still list it in the sidebar.
+  tags: ['test', '!dev', '!autodocs'],
 };
 
 export const Preview = stories.Preview;

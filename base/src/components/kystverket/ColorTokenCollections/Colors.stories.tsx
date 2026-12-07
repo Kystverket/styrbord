@@ -114,7 +114,7 @@ const ColorTokens = ({ collection }: StoryArgs) => {
 };
 
 const meta = {
-  title: 'Foundations/Colors',
+  title: 'Grunnleggende/Farger',
   tags: ['autodocs'],
   component: ColorTokens,
   args: {
@@ -131,7 +131,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'All color tokens available in code via `import { colors } from "@kystverket/styrbord-tokens/colors"`. Each swatch shows the CSS variable to use in stylesheets and its resolved hex value; hover a swatch for its path in `colors`. Follows the page\'s light/dark setting.',
+          'Alle fargetokens som er tilgjengelige i kode via `import { colors } from "@kystverket/styrbord-tokens/colors"`. Hver fargeprøve viser CSS-variabelen du bruker i stilark og hex-verdien den gir; hold musepekeren over en fargeprøve for å se stien i `colors`. Følger sidens lyse eller mørke modus.',
       },
     },
   },

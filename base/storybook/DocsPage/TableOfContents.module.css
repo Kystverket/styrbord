@@ -8,10 +8,13 @@
   line-height: var(--ds-body-sm-line-height);
 }
 
+/* Like the sidebar's category headings (manager-head.html), a size up to match the larger entries. */
 .title {
-  margin: 0 0 var(--ds-size-3);
+  margin: 0 0 var(--ds-size-2);
+  padding-inline: var(--ds-size-3);
   color: var(--ds-color-neutral-text-subtle);
-  font-weight: var(--ds-font-weight-medium);
+  font-size: 14px;
+  font-weight: var(--ds-font-weight-semibold);
 }
 
 .list {
@@ -20,39 +23,36 @@
   list-style: none;
 }
 
-/* The track: a thin line down the side, like the line under Styrbord's tabs, turned on end. */
-.toc > .list {
-  border-inline-start: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
-}
-
-/* Each entry's own segment of the track sits on top of it, so hover and active only recolour that segment. */
+/* Entries are shaped like the items in Storybook's sidebar (manager-head.html): rounded rows that fill on hover
+   and when selected. Neutral rather than the sidebar's blue, so the page's own menu stays quieter than the main
+   navigation, and larger, as it sits beside body text. */
 .link {
   display: block;
-  margin-inline-start: calc(var(--ds-border-width-default) * -1);
-  padding: var(--ds-size-2) var(--ds-size-4);
-  border-inline-start: calc(var(--ds-border-width-default) * 3) solid transparent;
+  padding: var(--ds-size-2) var(--ds-size-3);
+  border-radius: var(--ds-border-radius-md);
   color: var(--ds-color-neutral-text-default);
+  font-size: 16px;
+  font-weight: var(--ds-font-weight-medium);
   text-decoration: none;
 }
 
 .child .link {
-  padding-inline-start: var(--ds-size-8);
-  color: var(--ds-color-neutral-text-subtle);
+  padding-inline-start: var(--ds-size-6);
 }
 
 .link:hover {
-  border-inline-start-color: var(--ds-color-neutral-border-default);
+  background: var(--ds-color-neutral-surface-active);
   color: var(--ds-color-neutral-text-default);
 }
 
-/* Active: as a selected tab, primary text and the brand accent on the track. */
 .link[aria-current] {
-  border-inline-start-color: var(--ds-color-accent-brand);
-  color: var(--ds-color-primary-text-default);
-  font-weight: var(--ds-font-weight-medium);
+  background: var(--ds-color-neutral-surface-tinted);
+  color: var(--ds-color-neutral-text-default);
 }
 
+/* Fainter than any border token: border-subtle at half strength, as on the origin tag beside the title. */
 .divider {
+  --dsc-divider-border-color: color-mix(in srgb, var(--ds-color-neutral-border-subtle) 50%, transparent);
   margin: var(--ds-size-6) 0 var(--ds-size-4);
 }
 

@@ -252,8 +252,8 @@ function ComponentsSideBySide() {
 }
 
 const meta: Meta = {
-  title: 'Foundations/Størrelsesskala (forslag)',
-  tags: ['!autodocs'],
+  title: 'Grunnleggende/Størrelsesskala',
+  tags: ['!autodocs', 'experimental'],
   // The toolbar sets data-size-scale on <html>, which would leak into the "Dagens" column.
   globals: { sizeScale: 'current' },
   parameters: {

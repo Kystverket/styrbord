@@ -40,6 +40,19 @@
 
 @include meta.load-css('../src/css/index.scss');
 
+// MDX pages (Readme, Endringslogg, introductions) are narrower than Storybook's 1000px, so text lines stay readable.
+// Component pages set their own width (DocsPage.module.css, 50rem plus the table of contents).
+.sbdocs.sbdocs-content {
+  max-width: 800px;
+}
+
+// Body text on the MDX pages (Readme, Changelog, introductions), up from Storybook's 14px. Storybook's own rule skips
+// .sb-unstyled, which holds the examples and the component pages (DocsPage sets its intro text itself); so does this.
+.sbdocs.sbdocs-content :where(p, li):not(.sb-anchor, .sb-unstyled, .sb-unstyled *) {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
 // ---------------------------------------------------------------------------
 // SAK-1157: prototype for a new size scale. Storybook only, not shipped.
 //

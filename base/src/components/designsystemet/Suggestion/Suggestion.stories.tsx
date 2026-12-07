@@ -18,7 +18,7 @@ type MultipleSuggestionProps = SuggestionMultipleProps & {
 };
 
 const meta = {
-  title: 'Components/Form/Suggestion',
+  title: 'Komponenter/Skjema/Suggestion',
   component: Suggestion,
   tags: ['autodocs', 'ds-override'],
   args: {
@@ -29,7 +29,7 @@ const meta = {
     docs: {
       description: {
         component:
-          '**USE AT YOUR OWN RISK**\n\n[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/suggestion/overview)',
+          '**Bruk på eget ansvar**\n\n[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/suggestion/overview)',
       },
     },
   },
