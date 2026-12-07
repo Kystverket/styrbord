@@ -890,7 +890,9 @@ export function GeoJsonEditor({
                 ? { label: t("toolbar.finish"), onClick: finishDrawing }
                 : undefined
             }
-            onCancel={() => setActiveMode("static")}
+            // Single-feature fields have no toolbar to get back into drawing
+            // mode, so cancelling would leave them unable to set a point.
+            onCancel={singleFeature ? undefined : () => setActiveMode("static")}
             visible={
               showCenterAction &&
               (combinedMode === "point" ||
