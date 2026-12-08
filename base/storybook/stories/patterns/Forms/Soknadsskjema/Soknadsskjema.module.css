@@ -1,0 +1,8 @@
+/* På liten skjerm fyller knappen hele bredden, som Designsystemet anbefaler. Button har ingen breddeprop, og
+   .ds-button har width: fit-content, så selektoren må være sterkere enn én klasse. Samme brytepunkt som
+   horizontal="screen-sm" på Surface, og som i Stegskjema. */
+@media (width < 640px) {
+  .knapper .knapp {
+    width: 100%;
+  }
+}

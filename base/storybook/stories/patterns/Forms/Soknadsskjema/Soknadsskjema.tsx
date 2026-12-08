@@ -13,6 +13,7 @@ import {
   TextArea,
   TextInput,
 } from '~/main';
+import classes from './Soknadsskjema.module.css';
 
 // Mønsteret følger Designsystemets retningslinjer for skjemaer:
 // https://designsystemet.no/no/patterns/errors
@@ -94,12 +95,20 @@ const withError = (errors: Errors, field: Field, message: string | undefined): E
   return next;
 };
 
-export const Soknadsskjema = () => {
+type SoknadsskjemaProps = {
+  /**
+   * Bare for demoen: vis skjemaet slik det ser ut etter en tom innsending, med feiloppsummering og
+   * feil på feltene, så feiltilstanden kan vises på dokumentasjonssiden uten at noen trykker på knappen.
+   */
+  visFeil?: boolean;
+};
+
+export const Soknadsskjema = ({ visFeil = false }: SoknadsskjemaProps) => {
   const [values, setValues] = useState<Values>(initialValues);
   // Feilene som vises. De legges til når brukeren forlater et felt eller sender inn, og fjernes
   // straks de er rettet. De legges aldri til mens brukeren skriver.
-  const [shown, setShown] = useState<Errors>({});
-  const [attempted, setAttempted] = useState(false);
+  const [shown, setShown] = useState<Errors>(() => (visFeil ? validate(initialValues) : {}));
+  const [attempted, setAttempted] = useState(visFeil);
   const [sent, setSent] = useState(false);
   const summaryRef = useRef<ComponentRef<typeof ErrorSummary>>(null);
 
@@ -161,6 +170,21 @@ export const Soknadsskjema = () => {
               Hadde noen vært valgfrie, skulle bare de vært merket, med «Valgfritt» (se Stegskjema). */}
               <Paragraph>Alle feltene må fylles ut.</Paragraph>
             </Surface>
+
+            {/* Oppsummeringen står øverst, under overskriften og «Alle feltene må fylles ut». Den tar fokus
+            når innsendingen stopper, så brukeren havner her uansett hvor i skjemaet hen var. */}
+            {summaryFields.length > 0 && (
+              <ErrorSummary ref={summaryRef}>
+                <ErrorSummary.Heading>For å sende søknaden må du rette opp dette:</ErrorSummary.Heading>
+                <ErrorSummary.List>
+                  {summaryFields.map((field) => (
+                    <ErrorSummary.Item key={field}>
+                      <ErrorSummary.Link href={`#${fieldId(field)}`}>{shown[field]}</ErrorSummary.Link>
+                    </ErrorSummary.Item>
+                  ))}
+                </ErrorSummary.List>
+              </ErrorSummary>
+            )}
 
             {/* Del lange skjemaer i grupper med en overskrift. Det gir oversikt og noe å navigere etter. */}
             <Surface gap={5}>
@@ -243,25 +267,10 @@ export const Soknadsskjema = () => {
               error={shown.bekreftet}
             />
 
-            {/* Oppsummeringen står rett over send-knappen, der brukeren er når innsendingen stopper.
-            Står skjemaet over flere sider som lastes på nytt, flytt den til toppen av siden. */}
-            {summaryFields.length > 0 && (
-              <ErrorSummary ref={summaryRef}>
-                <ErrorSummary.Heading>For å sende søknaden må du rette opp dette:</ErrorSummary.Heading>
-                <ErrorSummary.List>
-                  {summaryFields.map((field) => (
-                    <ErrorSummary.Item key={field}>
-                      <ErrorSummary.Link href={`#${fieldId(field)}`}>{shown[field]}</ErrorSummary.Link>
-                    </ErrorSummary.Item>
-                  ))}
-                </ErrorSummary.List>
-              </ErrorSummary>
-            )}
-
             {/* Én hovedhandling, til venstre. Knappen er aldri deaktivert: en deaktivert knapp sier ikke
-            hva som mangler, det gjør feiloppsummeringen. */}
-            <Surface horizontal>
-              <Button type="submit" variant="filled">
+            hva som mangler, det gjør feiloppsummeringen. På liten skjerm fyller den hele bredden. */}
+            <Surface horizontal="screen-sm" className={classes.knapper}>
+              <Button type="submit" variant="filled" className={classes.knapp}>
                 Send søknad
               </Button>
             </Surface>

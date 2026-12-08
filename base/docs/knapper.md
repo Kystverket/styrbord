@@ -18,6 +18,7 @@ Designsystemet omtaler knapper som primær, sekundær og tertiær. I Styrbord er
 - Bare de knappene situasjonen trenger. Én hovedhandling (`filled`) per visning.
 - **Til venstre**, ikke til høyre. Det er lettere å finne, særlig med forstørrelse eller redusert synsfelt.
 - Rekkefølge: primær, sekundær, tertiær. Fra venstre mot høyre på stor skjerm, ovenfra og ned på liten.
+  Unntaket er «Forrige steg» i skjemaer med steg (se under).
 - Tabulatorrekkefølgen følger den visuelle rekkefølgen. Ikke bytt om DOM-en eller `tabIndex` for å få en knapp
   først.
 - Det samme gjelder i `Dialog` og `Popover`. Krysset øverst til høyre i en dialog gjør det samme som Esc og
@@ -25,12 +26,13 @@ Designsystemet omtaler knapper som primær, sekundær og tertiær. I Styrbord er
 
 ## Skjemaer
 
-- **Én side:** «Send inn» er normalt den eneste hovedhandlingen.
+- **Én side:** «Send inn» er normalt den eneste hovedhandlingen. På liten skjerm fyller den hele bredden.
 - **Flere steg:**
   - Første steg har ingen «Forrige steg»-knapp, heller ikke en deaktivert.
-  - Senere steg: «Neste steg» (`filled`) og «Forrige steg» (`outline`) ved siden av hverandre. På liten skjerm
-    står «Forrige steg» under.
-  - Siste steg: «Send inn» (`filled`) og «Forrige steg» (`outline`).
+  - Senere steg: «Forrige steg» (`outline`) til venstre og «Neste steg» (`filled`) til høyre, i en gruppe som
+    står til venstre. På liten skjerm står knappene under hverandre og fyller hele bredden, med «Neste steg»
+    øverst. Rekkefølgen i koden skal være den samme som på skjermen (se mønsteret Stegskjema).
+  - Siste steg: «Forrige steg» (`outline`) til venstre og «Send inn» (`filled`) til høyre.
   - Skriv «Forrige steg», ikke «Tilbake».
 - Andre valg, som «Fortsett senere» eller «Slett skjemaet», står ikke i samme gruppe som Neste/Forrige.
 

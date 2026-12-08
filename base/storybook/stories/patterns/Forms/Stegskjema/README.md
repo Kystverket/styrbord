@@ -17,19 +17,22 @@ validerer og holder på verdiene mellom stegene, bestemmer applikasjonen.
 
 - **Ett steg, én ting.** Spørsmålene på samme steg hører sammen. `Stepper` viser hvor brukeren er, med korte
   navn på stegene, og over overskriften står «Steg 2 av 3».
+- **Bare steg brukeren har vært gjennom, kan klikkes i `Stepper`.** Steg foran er ikke validert ennå.
 - **Valider steget på «Neste steg».** Bare feltene på steget valideres, og brukeren kommer ikke videre før de er
   rettet. «Må fylles ut»-feil vises først når brukeren har trykket «Neste steg» på det steget.
-- **`ErrorSummary` rett over knappene**, som i Søknadsskjema, og den tar fokus. Lastes siden på nytt for hvert
-  steg, flytt den til toppen.
+- **`ErrorSummary` øverst på steget, under overskriften**, som i Søknadsskjema, og den tar fokus.
 - **Flytt fokus til overskriften på det nye steget** når brukeren går fram eller tilbake. Da leser skjermleseren
   hvor hen er, og siden ruller til toppen av steget.
-- **Knapper** (se `knapper.md` i veiledningen): «Neste steg» (`filled`) først og «Forrige steg»
-  (`outline`) etter. Første steg har ingen «Forrige steg». Siste steg har «Send inn» i stedet for «Neste steg».
-  På liten skjerm står knappene under hverandre.
+- **Knapper** (se `knapper.md` i veiledningen): gruppen står til venstre, med «Forrige steg» (`outline`) til
+  venstre og «Neste steg» (`filled`) til høyre. På liten skjerm står knappene under hverandre og fyller hele
+  bredden, med «Neste steg» øverst. Rekkefølgen i koden er den samme som på skjermen, så tabulatorrekkefølgen
+  følger det brukeren ser. Første steg har ingen «Forrige steg». Siste steg har «Send inn» i stedet for «Neste
+  steg».
 - **«Forrige steg» validerer ikke**, og ingenting brukeren har fylt ut, forsvinner.
-- **Bare steg brukeren har vært gjennom, kan klikkes i `Stepper`.** Steg foran er ikke validert ennå.
 - **Siste steg er «Se gjennom»**: `Summary` med én del per steg, med samme navn som i `Stepper`, og «Endre svar»
   som tar brukeren til steget. Valgfrie felt som står tomme, vises som «Ikke oppgitt».
+- **«Send inn» validerer ikke på nytt i skjemaet.** Brukeren kommer bare til siste steg gjennom stegene før, så
+  alt er validert der. Valider likevel på serveren.
 - **Oppfølgingsspørsmål** står rett etter valget som viser dem. Et skjult felt valideres ikke, vises ikke i
   oppsummeringen og sendes ikke inn.
 - **Valgfrie felt:** merk bare de valgfrie, med `optional`, og skriv én gang under skjemaets tittel at alle
@@ -46,9 +49,12 @@ det samme. `step` i `Stepper` teller fra 0.
 import { Button, Heading, Paragraph, Stepper, Surface } from '@kystverket/styrbord';
 
 <Surface width="form" gap={8}>
-  <Heading level={1} data-size="lg">
-    Søknad om farvannsskilt
-  </Heading>
+  <Surface gap={2}>
+    <Heading level={1} data-size="lg">
+      Søknad om farvannsskilt
+    </Heading>
+    <Paragraph>Alle felt må fylles ut, utenom felt merket «Valgfritt».</Paragraph>
+  </Surface>
   <Stepper step={steg} steps={stegListe} />
 
   <form onSubmit={nesteSteg} noValidate>
@@ -62,23 +68,48 @@ import { Button, Heading, Paragraph, Stepper, Surface } from '@kystverket/styrbo
         </Heading>
       </Surface>
 
+      {/* ErrorSummary her, under overskriften på steget */}
+
       {/* feltene på steget */}
 
-      {/* ErrorSummary her, rett over knappene */}
-
-      <Surface horizontal="screen-sm" gap={4} align="start">
-        <Button type="submit" variant="filled">
-          {sisteSteg ? 'Send inn' : 'Neste steg'}
-        </Button>
-        {steg > 0 && (
-          <Button type="button" variant="outline" onClick={() => gaaTil(steg - 1)}>
-            Forrige steg
-          </Button>
-        )}
-      </Surface>
+      {/* knappene, se «Knappene» under */}
     </Surface>
   </form>
 </Surface>;
+```
+
+### Knappene
+
+På stor skjerm står «Forrige steg» til venstre for «Neste steg», på liten skjerm under. For at rekkefølgen i koden
+skal være den samme som på skjermen, står «Forrige steg» to ganger. `show` og `hide` på `Surface` skjuler den ene
+med `display: none`, så den heller ikke finnes for skjermlesere eller tabulator. Bruker du ikke `Surface`, gjør det
+samme med en media query.
+
+På liten skjerm fyller knappene hele bredden. `Button` har ingen breddeprop, og `.ds-button` har
+`width: fit-content`, så det trengs litt CSS med samme brytepunkt som `horizontal="screen-sm"` (640px).
+
+```tsx
+const forrige = (
+  <Button type="button" variant="outline" onClick={() => gaaTil(steg - 1)} className={classes.knapp}>
+    Forrige steg
+  </Button>
+);
+
+<Surface horizontal="screen-sm" gap={4} className={classes.knapper}>
+  {steg > 0 && <Surface show="screen-sm">{forrige}</Surface>}
+  <Button type="submit" variant="filled" className={classes.knapp}>
+    {sisteSteg ? 'Send inn' : 'Neste steg'}
+  </Button>
+  {steg > 0 && <Surface hide="screen-sm">{forrige}</Surface>}
+</Surface>;
+```
+
+```css
+@media (width < 640px) {
+  .knapper .knapp {
+    width: 100%;
+  }
+}
 ```
 
 ### Bytte steg
