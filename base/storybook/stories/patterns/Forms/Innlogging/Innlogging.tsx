@@ -8,7 +8,7 @@ import classes from './Innlogging.module.css';
 
 const epostFeil = (epost: string) => {
   if (!epost.trim()) return 'Skriv inn e-postadressen din';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost.trim()))
+  if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(epost.trim()))
     return 'E-postadressen må ha med @ og et domene, for eksempel navn@firma.no';
   return undefined;
 };

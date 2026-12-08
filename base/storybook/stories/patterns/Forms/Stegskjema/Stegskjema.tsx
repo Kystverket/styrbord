@@ -86,7 +86,7 @@ export const validate = (values: Values): Errors => {
   const errors: Errors = {};
   if (!values.navn.trim()) errors.navn = 'Skriv inn navnet ditt';
   if (!values.epost.trim()) errors.epost = 'Skriv inn e-postadressen din';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.epost.trim()))
+  else if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(values.epost.trim()))
     errors.epost = 'E-postadressen må ha med @ og et domene, for eksempel navn@firma.no';
   // Godta mellomrom, bindestrek og landskode i stedet for å kreve ett format.
   const telefon = values.telefon.replace(/[\s-]/g, '').replace(/^(\+|00)47/, '');
