@@ -1,0 +1,16 @@
+// Gjelder alle felt med `.ds-field-affixes`, ikke bare TextInput: Designsystemets Textfield pakker alltid inn feltet,
+// også uten prefiks eller suffiks.
+//
+// Designsystemet fjerner hjørnene på den siden av feltet der det ikke er første eller siste element
+// (`:not(:first-child)` / `:not(:last-child)`), så feltet går i ett med prefikset eller suffikset. Passordbehandlere
+// (1Password, Bitwarden o.l.) setter inn sin egen knapp etter feltet, og da mistet feltet hjørnene til høyre.
+// Hjørnene fjernes nå bare når det faktisk står et prefiks eller suffiks ved siden av.
+.ds-field-affixes .ds-input:not(:has(~ .ds-field-affix)) {
+  border-start-end-radius: var(--dsc-input-border-radius);
+  border-end-end-radius: var(--dsc-input-border-radius);
+}
+
+.ds-field-affixes .ds-input:not(.ds-field-affix ~ .ds-input) {
+  border-start-start-radius: var(--dsc-input-border-radius);
+  border-end-start-radius: var(--dsc-input-border-radius);
+}
