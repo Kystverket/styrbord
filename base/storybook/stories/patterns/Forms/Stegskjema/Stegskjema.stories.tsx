@@ -5,7 +5,7 @@ import { Stegskjema } from './Stegskjema';
 import readme from './README.md?raw';
 
 const meta = {
-  title: 'Patterns/Forms/Stegskjema',
+  title: 'Mønstre/Skjema/Stegskjema',
   component: Stegskjema,
   tags: ['autodocs'],
   parameters: {

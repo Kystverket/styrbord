@@ -1,4 +1,4 @@
-import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { ArgTypes, Description, DocsContext, Source, Story, Unstyled, useOf } from '@storybook/addon-docs/blocks';
 import { Button, ChipRadio, Heading, Icon, IconButton, Skeleton, Surface, Tag } from '~/main';
 import type { DataColor } from '~/main';
@@ -8,12 +8,31 @@ import { DocsMarkdown, DocsProse } from './DocsMarkdown';
 import { TableOfContents, type TocEntry } from './TableOfContents';
 import classes from './DocsPage.module.css';
 
-/** The sidebar badges, spelled out. Same tags as `tagBadges` in `.storybook/manager.ts`. */
-const tagLabels: Record<string, { label: string; color: DataColor }> = {
-  kyv: { label: '⚓ Kystverket', color: 'primary' },
-  'ds-override': { label: '🌈+⚓ Designsystemet, tilpasset', color: 'info' },
-  ds: { label: '🌈 Designsystemet', color: 'info' },
-  beta: { label: '🔥 Beta', color: 'warning' },
+/**
+ * Tags shown next to the title. Beta matches its sidebar badge (`tagBadges` in `.storybook/manager.ts`); where the
+ * component comes from is only shown here. Kystverket's own components (`kyv`) get no tag.
+ */
+const tagLabels: Record<string, { label: ReactNode; color: DataColor; origin?: boolean }> = {
+  'ds-override': {
+    label: (
+      <>
+        <span className={classes.designsystemetSymbol}>❖</span> Designsystemet, tilpasset
+      </>
+    ),
+    color: 'neutral',
+    origin: true,
+  },
+  ds: {
+    label: (
+      <>
+        <span className={classes.designsystemetSymbol}>❖</span> Designsystemet
+      </>
+    ),
+    color: 'neutral',
+    origin: true,
+  },
+  beta: { label: 'Beta', color: 'sol' },
+  experimental: { label: 'Eksperimentell', color: 'lyng' },
   deprecated: { label: 'Utgått', color: 'danger' },
 };
 
@@ -51,7 +70,7 @@ const DocsPage = () => {
 
   const titleParts = preparedMeta.title.split('/');
   const name = titleParts.at(-1);
-  const category = titleParts.slice(0, -1).join(' · ');
+  const category = titleParts.slice(0, -1).join(' / ');
   const tags = (preparedMeta.tags ?? []).filter((tag) => tag in tagLabels);
   const subcomponents = Object.entries(preparedMeta.subcomponents ?? {});
 
@@ -85,11 +104,17 @@ const DocsPage = () => {
           <header id="docs-beskrivelse" className={classes.header}>
             {category && <span className={classes.category}>{category}</span>}
             <div className={classes.titleRow}>
-              <Heading level={1} data-size="lg">
+              <Heading level={1} data-size="xl" className={classes.title}>
                 {name}
               </Heading>
               {tags.map((tag) => (
-                <Tag key={tag} data-color={tagLabels[tag].color} data-size="sm">
+                <Tag
+                  key={tag}
+                  data-color={tagLabels[tag].color}
+                  data-size="sm"
+                  variant="outline"
+                  className={tagLabels[tag].origin ? classes.originTag : undefined}
+                >
                   {tagLabels[tag].label}
                 </Tag>
               ))}

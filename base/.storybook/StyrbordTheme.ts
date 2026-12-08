@@ -1,3 +1,4 @@
+import { colors } from '@kystverket/styrbord-tokens/colors';
 import { create } from 'storybook/theming';
 
 export default create({
@@ -6,9 +7,11 @@ export default create({
   brandUrl: '.',
   brandImage: 'https://www.kystverket.no/UI/Icons/logo.svg',
   brandTarget: '_self',
-  colorPrimary: '#000667',
+  colorPrimary: colors.light.primary.brand,
 
-  appBg: '#f9f6f3',
+  appBg: colors.light.primary.backgroundDefault,
+  fontBase: 'var(--ds-font-family), sans-serif',
+
   appBorderRadius: 2,
   inputBorderRadius: 2,
 });

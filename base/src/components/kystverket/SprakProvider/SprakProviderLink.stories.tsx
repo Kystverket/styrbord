@@ -45,7 +45,7 @@ const LinkTranslationsDecorator = (Story: PartialStoryFn) => (
 );
 
 const meta = {
-  title: 'Foundations/Språk/Link Translations',
+  title: 'Grunnleggende/Språk/Lenke til eget navnerom',
   component: Wrapper,
   decorators: [LinkTranslationsDecorator, StyrbordDecorator],
   tags: ['autodocs', 'kyv', 'beta'],

@@ -4,7 +4,7 @@ import BorderedRadioGroup, { BorderedRadioGroupProps, RadioGroupValueType } from
 import { useState } from 'react';
 
 const meta = {
-  title: 'Components/Form/BorderedRadioGroup',
+  title: 'Komponenter/Skjema/BorderedRadioGroup',
   component: BorderedRadioGroup,
   decorators: [StyrbordDecorator],
   tags: ['autodocs', 'kyv'],

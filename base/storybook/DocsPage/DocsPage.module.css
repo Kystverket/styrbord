@@ -1,5 +1,5 @@
-/* The page sets its own width below, so Storybook's 1000px cap is lifted. */
-:global(.sbdocs-content):has(.layout) {
+/* The page sets its own width below, so Storybook's cap (800px, storybook-style.scss) is lifted. */
+:global(.sbdocs.sbdocs-content):has(.layout) {
   max-width: none;
 }
 
@@ -47,6 +47,12 @@
 .category {
   color: var(--ds-color-neutral-text-subtle);
   font-size: var(--ds-body-sm-font-size);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+/* As heavy as the Readme heading, which Storybook draws at 700. */
+.title {
+  font-weight: var(--ds-font-weight-semibold);
 }
 
 .titleRow {
@@ -54,6 +60,21 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ds-size-3);
+}
+
+/* Where the component comes from is background information: beige, with a fainter border than any border token
+   (border-subtle at half strength). */
+.titleRow .originTag {
+  background: var(--ds-color-primary-background-default);
+  border-color: color-mix(in srgb, var(--ds-color-neutral-border-subtle) 50%, transparent);
+}
+
+/* ❖ comes from a fallback font (Museo Sans lacks it) and comes out small. */
+.designsystemetSymbol {
+  font-size: 1.3em;
+  line-height: 1;
+  /* The glyph sits high in its box; this centres it in the tag. */
+  vertical-align: -0.1em;
 }
 
 .section {

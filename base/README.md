@@ -11,9 +11,8 @@ som den du finner [her](https://kystverket.github.io/styrbord/base).
 
 Alle komponentene og typene i Designsystemet er tilgjengelig i Styrbord med følgende merknader:
 
-- Komponenter merket med ⚓ i menyen er utviklet av Kystverket og har ikke nødvendigvis noe til felles med Designsystemet. De kan riktignok bruke Designsystem-komponenter i implementasjonen.
-- Komponenter merket med 🌈 i menyen er uendret fra Designsystemet.
-- Komponenter merket med 🌈+⚓ i menyen er Designsystem-komponenter som er utvidet med Kystverkets behov. Bruk og egenskap skal i stor grad overlappe.
+- Komponenter merket med ❖ Designsystemet på dokumentasjonssiden bygger på Designsystemet. Merket sier også om komponenten er uendret, eller om Styrbord har utvidet den med Kystverkets behov. Bruk og egenskaper skal uansett i stor grad overlappe med Designsystemet.
+- Komponenter uten dette merket er utviklet av Kystverket og har ikke nødvendigvis noe til felles med Designsystemet. De kan riktignok bruke Designsystem-komponenter i implementasjonen.
 
 ## Endringer som kan skape visuell endring
 

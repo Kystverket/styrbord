@@ -129,7 +129,7 @@ const ColorTokenCollections = ({ dataColor, dataColorScheme }: StoryArgs) => {
 };
 
 const meta = {
-  title: 'Foundations/Color Collections',
+  title: 'Grunnleggende/Fargesamlinger',
   tags: ['autodocs'],
   component: ColorTokenCollections,
   args: {
@@ -151,7 +151,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Preview of collection color tokens. The `--ds-color-*` aliases resolve to the collection set by `data-color` on an ancestor; each story below shows one collection.',
+          'Fargetokens for hver fargesamling. `--ds-color-*`-aliasene gir fargene fra samlingen som er satt med `data-color` på et overordnet element; hvert eksempel under viser én samling.',
       },
     },
   },

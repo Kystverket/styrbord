@@ -168,10 +168,11 @@
     padding: var(--ds-size-4);
     border-radius: var(--ds-border-radius-md);
   }
+  /* Wraps rather than a fixed three-column grid, where the colour picker was squeezed into the first column and cut
+     off on the 800px docs page. */
   .controls {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    grid-template-rows: auto;
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--ds-size-4);
     padding-bottom: var(--ds-size-2);
     align-items: baseline;

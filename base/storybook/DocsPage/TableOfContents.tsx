@@ -102,7 +102,7 @@ export const TableOfContents = ({ entries, page }: { entries: TocEntry[]; page: 
         ))}
       </ul>
       <Divider className={classes.divider} />
-      <Button variant="outline" size="sm" href={reportUrl(page)} className={classes.report}>
+      <Button variant="outline" size="md" href={reportUrl(page)} className={classes.report}>
         <GitHubIcon />
         Rapporter bug
       </Button>

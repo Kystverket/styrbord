@@ -7,7 +7,7 @@ type ChipColor = NonNullable<ChipButtonProps['data-color']>;
 const chipColors: ChipColor[] = [...styrbordSemanticColors, ...styrbordPaletteColors];
 
 const meta = {
-  title: 'Components/Form/Chip',
+  title: 'Komponenter/Skjema/Chip',
   component: Chip.Radio,
   tags: ['autodocs', 'ds'],
   parameters: {

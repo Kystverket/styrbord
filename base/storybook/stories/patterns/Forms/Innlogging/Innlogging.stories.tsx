@@ -5,7 +5,7 @@ import { Innlogging } from './Innlogging';
 import readme from './README.md?raw';
 
 const meta = {
-  title: 'Patterns/Forms/Innlogging',
+  title: 'Mønstre/Skjema/Innlogging',
   component: Innlogging,
   tags: ['autodocs'],
   parameters: {
