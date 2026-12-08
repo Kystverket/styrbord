@@ -13,6 +13,8 @@ const meta = {
     docs: {
       // README.md er både dokumentasjonen her og veiledningen som følger med npm-pakken.
       description: { component: readme.replace(/^# .*\n/, '') },
+      // Eksemplene først, så resten av README. Se DocsPage.
+      examplesFirst: true,
     },
   },
 } satisfies Meta<typeof Soknadsskjema>;
