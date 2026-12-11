@@ -32,7 +32,7 @@ export function HeaderApps({ links, applications }: HeaderAppsProps) {
 
   const id = useId();
 
-  if (!applications || applications.length < 1) {
+  if (!applications || applications.length < 2) {
     return null;
   }
 
