@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.22.1](https://github.com/Kystverket/styrbord/compare/styrbord-v2.22.0...styrbord-v2.22.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **base:** tekstfelt beholder hjørnene når en passordbehandler legger inn knappen sin ([#465](https://github.com/Kystverket/styrbord/issues/465)) ([ab8b5ab](https://github.com/Kystverket/styrbord/commit/ab8b5abba8f336e4386490c125db0366ee4aea91))
+
 ## [2.22.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.21.3...styrbord-v2.22.0) (2026-12-04)
 
 
