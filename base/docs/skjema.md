@@ -18,6 +18,7 @@ Retningslinjene bygger på Designsystemets mønstre for
 | Tall                                | `NumberInput`                                                  |
 | Lang tekst                          | `TextArea` (med `maxLength` får den tegnteller)                |
 | Ett valg av få (2–5)                | `BorderedRadioGroup`                                           |
+| Ett valg av få, med ikon            | `RadioCardGroup` (store kort)                                  |
 | Ett valg av mange                   | `Select`, eller `Suggestion` når listen er lang                |
 | Flere valg                          | `Checkbox` med `useCheckboxGroup`, eller `BorderedToggleGroup` |
 | Ja/nei som får virkning med en gang | `Switch`                                                       |
@@ -29,7 +30,31 @@ Styrbords felt er kontrollerte: `value` og `onChange(value)`, der `onChange` få
 `label`, `description`, `error`, `onBlur` og `id`, og de fleste har `required` og `optional`. `Checkbox` og
 `Switch` er Designsystemets og bruker vanlige events.
 
-## Spør om minst mulig
+### Valg som kort
+
+`RadioCardGroup` viser alternativene som store kort med ikon og tekst, for eksempel fire fjes for hvor fornøyd
+brukeren er. Det er en vanlig radiogruppe under panseret, så gruppenavnet, valgt verdi og piltastene virker som
+i `BorderedRadioGroup`. Lag ikke dette selv med knapper.
+
+```tsx
+<RadioCardGroup
+  label="Hvor fornøyd er du med tjenesten?"
+  value={rating}
+  onChange={setRating}
+  error={ratingError}
+  options={[
+    { value: 1, label: 'Svært misfornøyd', icon: 'sentiment_very_dissatisfied' },
+    { value: 2, label: 'Misfornøyd', icon: 'sentiment_dissatisfied' },
+    { value: 3, label: 'Fornøyd', icon: 'sentiment_satisfied' },
+    { value: 4, label: 'Svært fornøyd', icon: 'sentiment_very_satisfied' },
+  ]}
+/>
+```
+
+- **Teksten bærer meningen.** Ikonet er pynt og skjules for skjermlesere, så `label` må si alt. Et eget bilde
+  kan gis som element i `icon`.
+- Hold `label` kort. `description` på et alternativ leses opp som en del av navnet.
+- Bruk kortene for få alternativer (2–5). Uten ikon gir `BorderedRadioGroup` det samme med mindre plass.
 
 - Spør bare om det tjenesten faktisk trenger. Da blir det sjelden valgfrie felt.
 - Ikke for mange spørsmål på én side, og spørsmålene på samme side hører sammen.

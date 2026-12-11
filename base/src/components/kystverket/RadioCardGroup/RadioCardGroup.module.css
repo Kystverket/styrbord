@@ -1,0 +1,111 @@
+@layer styrbord-modules {
+  .group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--ds-size-2);
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-size-2);
+    padding: var(--ds-size-4);
+    border: var(--ds-border-width-default) solid var(--ds-color-neutral-border-default);
+    border-radius: var(--ds-border-radius-lg);
+    background-color: var(--ds-color-neutral-background-default);
+    color: var(--ds-color-neutral-text-default);
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .card:hover:not(:has(.input:disabled)) {
+    background-color: var(--ds-color-surface-tinted);
+  }
+
+  /* Selected: a thicker border (not colour alone) and a tinted background. The inset shadow avoids layout shift. */
+  .card:has(.input:checked) {
+    border-color: var(--ds-color-base-default);
+    box-shadow: inset 0 0 0 var(--ds-border-width-default) var(--ds-color-base-default);
+    background-color: var(--ds-color-surface-tinted);
+  }
+
+  .card:has(.input:focus-visible) {
+    outline: var(--ds-color-focus-outer) solid var(--ds-border-width-focus);
+    outline-offset: var(--ds-border-width-focus);
+  }
+
+  .card:has(.input:disabled) {
+    cursor: not-allowed;
+    opacity: var(--ds-opacity-disabled);
+  }
+
+  .card:has(.input[aria-readonly='true']) {
+    cursor: default;
+  }
+
+  /* With an error the group sets data-color="danger", so every card gets a red border. */
+  .group[data-color='danger'] .card {
+    border-color: var(--ds-color-border-default);
+  }
+
+  /*
+   * The native radio covers the whole card, transparent. It stays in the accessibility tree and takes focus
+   * and arrow keys, and a screen reader's or voice control's pointer lands on the card itself.
+   */
+  .input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .icon {
+    display: flex;
+    color: var(--ds-color-text-subtle);
+  }
+
+  .card:has(.input:checked) .icon {
+    color: var(--ds-color-text-default);
+  }
+
+  .icon img,
+  .icon svg {
+    width: var(--ds-size-12);
+    height: var(--ds-size-12);
+  }
+
+  /* Doubled class to win over Icon's own size class in the same layer. */
+  .materialIcon.materialIcon {
+    --icon-size: var(--ds-size-12);
+    --icon-font-size: var(--ds-size-12);
+  }
+
+  .label {
+    font-size: var(--ds-body-md-font-size);
+    font-weight: var(--ds-font-weight-medium);
+    line-height: var(--ds-body-md-line-height);
+  }
+
+  .card:has(.input:checked) .label {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  .description {
+    color: var(--ds-color-neutral-text-subtle);
+    font-size: var(--ds-body-sm-font-size);
+    line-height: var(--ds-body-sm-line-height);
+  }
+
+  @media (forced-colors: active) {
+    .card:has(.input:checked) {
+      border-color: Highlight;
+      box-shadow: inset 0 0 0 var(--ds-border-width-default) Highlight;
+    }
+  }
+}
