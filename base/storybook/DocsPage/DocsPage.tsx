@@ -82,18 +82,32 @@ const DocsPage = () => {
     parameters.docs?.extractComponentDescription?.(component, { component, parameters });
   const storyDescription: unknown = story?.parameters.docs?.description?.story;
 
+  // `docs.examplesFirst` (the form patterns): only the intro's opening paragraph sits under the title, the
+  // examples follow straight after, and the rest of the intro comes below them. What the pattern looks like
+  // matters most; the guidance is there for building it.
+  const examplesFirst = parameters.docs?.examplesFirst === true && typeof description === 'string';
+  const [lead, guide] = examplesFirst ? splitLead(description) : [description, undefined];
+
   // The intro's own headings go in the table of contents under "Beskrivelse". Read from the page once it has
   // rendered, which also covers the fallback.
   const introRef = useRef<HTMLDivElement>(null);
   const [introHeadings, setIntroHeadings] = useState<TocEntry[]>([]);
+  const guideRef = useRef<HTMLDivElement>(null);
+  const [guideHeadings, setGuideHeadings] = useState<TocEntry[]>([]);
   useLayoutEffect(() => {
-    const headings = introRef.current?.querySelectorAll<HTMLElement>('h2[id]') ?? [];
-    setIntroHeadings([...headings].map((heading) => ({ id: heading.id, label: heading.textContent ?? '' })));
+    const read = (element: HTMLElement | null) =>
+      [...(element?.querySelectorAll<HTMLElement>('h2[id]') ?? [])].map((heading) => ({
+        id: heading.id,
+        label: heading.textContent ?? '',
+      }));
+    setIntroHeadings(read(introRef.current));
+    setGuideHeadings(read(guideRef.current));
   }, [description]);
 
   const toc: TocEntry[] = [
     { id: 'docs-beskrivelse', label: 'Beskrivelse', children: introHeadings },
     ...(story ? [{ id: 'docs-eksempler', label: stories.length > 1 ? 'Eksempler' : 'Eksempel' }] : []),
+    ...guideHeadings,
     ...(preparedMeta.component ? [{ id: 'docs-props', label: 'Props' }] : []),
   ];
 
@@ -120,8 +134,8 @@ const DocsPage = () => {
               ))}
             </div>
             <div ref={introRef}>
-              {typeof description === 'string' ? (
-                <DocsMarkdown>{description}</DocsMarkdown>
+              {typeof lead === 'string' ? (
+                <DocsMarkdown>{lead}</DocsMarkdown>
               ) : (
                 <DocsProse>
                   <Description />
@@ -230,6 +244,12 @@ const DocsPage = () => {
             </section>
           )}
 
+          {guide && (
+            <section ref={guideRef} className={classes.section}>
+              <DocsMarkdown>{guide}</DocsMarkdown>
+            </section>
+          )}
+
           {preparedMeta.component && (
             <section id="docs-props" className={classes.section}>
               <Heading level={2} data-size="md">
@@ -256,6 +276,12 @@ const DocsPage = () => {
       </div>
     </Unstyled>
   );
+};
+
+/** Splits markdown at its first `##` heading: the opening text, and the rest (or `undefined` if there is none). */
+const splitLead = (markdown: string): [string, string | undefined] => {
+  const start = markdown.search(/^## /m);
+  return start === -1 ? [markdown, undefined] : [markdown.slice(0, start).trim(), markdown.slice(start)];
 };
 
 const PHONE_WIDTH = 375;

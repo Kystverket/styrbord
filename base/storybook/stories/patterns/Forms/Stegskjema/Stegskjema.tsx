@@ -13,6 +13,7 @@ import {
   TextArea,
   TextInput,
 } from '~/main';
+import classes from './Stegskjema.module.css';
 
 // Bygger på Søknadsskjema-mønsteret: samme regler for feilmeldinger og oppsummering, men delt i steg.
 // Knappene følger docs/knapper.md: «Neste steg» først, «Forrige steg» etter, ingen «Forrige steg» på første steg.
@@ -85,7 +86,7 @@ export const validate = (values: Values): Errors => {
   const errors: Errors = {};
   if (!values.navn.trim()) errors.navn = 'Skriv inn navnet ditt';
   if (!values.epost.trim()) errors.epost = 'Skriv inn e-postadressen din';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.epost.trim()))
+  else if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(values.epost.trim()))
     errors.epost = 'E-postadressen må ha med @ og et domene, for eksempel navn@firma.no';
   // Godta mellomrom, bindestrek og landskode i stedet for å kreve ett format.
   const telefon = values.telefon.replace(/[\s-]/g, '').replace(/^(\+|00)47/, '');
@@ -113,13 +114,39 @@ const withError = (errors: Errors, field: Field, message: string | undefined): E
   return next;
 };
 
-export const Stegskjema = () => {
-  const [values, setValues] = useState<Values>(initialValues);
-  const [step, setStep] = useState(0);
+// Svarene demoen starter med når den åpner på gjennomgangen. Organisasjonsnummer står tomt, så
+// oppsummeringen viser «Ikke oppgitt».
+const exampleValues: Values = {
+  navn: 'Kari Nordmann',
+  epost: 'kari@example.no',
+  telefon: '+47 912 34 567',
+  orgnr: '',
+  tiltak: 'farvannsskilt',
+  storrelse: 'LS1',
+  gjelder: 'nytt',
+  beskrivelse: 'Skiltet markerer en ny bro over sundet.',
+};
+
+type StegskjemaProps = {
+  /**
+   * Bare for demoen: vis første steg slik det ser ut etter «Neste steg» med tomme felt, med
+   * feiloppsummering og feil på feltene.
+   */
+  visFeil?: boolean;
+  /** Bare for demoen: start på gjennomgangen, med svarene fylt ut. */
+  visGjennomgang?: boolean;
+};
+
+export const Stegskjema = ({ visFeil = false, visGjennomgang = false }: StegskjemaProps) => {
+  const [values, setValues] = useState<Values>(visGjennomgang ? exampleValues : initialValues);
+  const [step, setStep] = useState(visGjennomgang ? lastStep : 0);
   // Feilene som vises, som i Søknadsskjema. «Må fylles ut»-feil vises først når brukeren har trykket
   // «Neste steg» på steget, så det huskes per steg.
-  const [shown, setShown] = useState<Errors>({});
-  const [attempted, setAttempted] = useState<Set<number>>(new Set());
+  const [shown, setShown] = useState<Errors>(() => (visFeil ? stepErrors(initialValues, 0) : {}));
+  const [attempted, setAttempted] = useState<Set<number>>(() => {
+    if (visGjennomgang) return new Set(steps.map((_, index) => index).slice(0, lastStep));
+    return new Set(visFeil ? [0] : []);
+  });
   const [sent, setSent] = useState(false);
   const summaryRef = useRef<ComponentRef<typeof ErrorSummary>>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -240,6 +267,20 @@ export const Stegskjema = () => {
                 </Heading>
               </Surface>
 
+              {/* Øverst på steget, under overskriften, som i Søknadsskjema. Den tar fokus når steget stopper. */}
+              {summaryFields.length > 0 && (
+                <ErrorSummary ref={summaryRef}>
+                  <ErrorSummary.Heading>For å gå videre må du rette opp dette:</ErrorSummary.Heading>
+                  <ErrorSummary.List>
+                    {summaryFields.map((field) => (
+                      <ErrorSummary.Item key={field}>
+                        <ErrorSummary.Link href={`#${fieldId(field)}`}>{shown[field]}</ErrorSummary.Link>
+                      </ErrorSummary.Item>
+                    ))}
+                  </ErrorSummary.List>
+                </ErrorSummary>
+              )}
+
               {step === 0 && (
                 <Surface gap={5}>
                   <TextInput
@@ -332,29 +373,28 @@ export const Stegskjema = () => {
 
               {step === lastStep && <Summary rows={summaryRows} />}
 
-              {/* Rett over knappene, som i Søknadsskjema: steget byttes uten at siden lastes på nytt. */}
-              {summaryFields.length > 0 && (
-                <ErrorSummary ref={summaryRef}>
-                  <ErrorSummary.Heading>For å gå videre må du rette opp dette:</ErrorSummary.Heading>
-                  <ErrorSummary.List>
-                    {summaryFields.map((field) => (
-                      <ErrorSummary.Item key={field}>
-                        <ErrorSummary.Link href={`#${fieldId(field)}`}>{shown[field]}</ErrorSummary.Link>
-                      </ErrorSummary.Item>
-                    ))}
-                  </ErrorSummary.List>
-                </ErrorSummary>
-              )}
-
-              {/* Hovedhandlingen først. På liten skjerm står «Forrige steg» under. */}
-              <Surface horizontal="screen-sm" gap={4} align="start">
-                <Button type="submit" variant="filled">
+              {/* Gruppen står til venstre. På stor skjerm står «Forrige steg» til venstre og «Neste steg» til høyre.
+              På liten skjerm står knappene under hverandre, med «Neste steg» øverst. «Forrige steg» står derfor
+              to ganger, og den som ikke vises, er skjult med display: none (show/hide på Surface). Da følger
+              tabulatorrekkefølgen det brukeren ser, på begge skjermstørrelser. På liten skjerm fyller
+              knappene hele bredden. */}
+              <Surface horizontal="screen-sm" gap={4} className={classes.knapper}>
+                {step > 0 && (
+                  <Surface show="screen-sm">
+                    <Button type="button" variant="outline" onClick={() => goTo(step - 1)} className={classes.knapp}>
+                      Forrige steg
+                    </Button>
+                  </Surface>
+                )}
+                <Button type="submit" variant="filled" className={classes.knapp}>
                   {step === lastStep ? 'Send inn' : 'Neste steg'}
                 </Button>
                 {step > 0 && (
-                  <Button type="button" variant="outline" onClick={() => goTo(step - 1)}>
-                    Forrige steg
-                  </Button>
+                  <Surface hide="screen-sm">
+                    <Button type="button" variant="outline" onClick={() => goTo(step - 1)} className={classes.knapp}>
+                      Forrige steg
+                    </Button>
+                  </Surface>
                 )}
               </Surface>
             </Surface>

@@ -63,9 +63,8 @@ stjerne, og en tekst gir et merke på hvert påkrevde felt.
 
 - **På feltet**, med `error`. Styrbords felt viser den under feltet med ikon og rød farge, og kobler den til
   feltet (`aria-invalid`, `aria-describedby`).
-- **I `ErrorSummary`** når det er flere feil, **rett over send- eller Neste-knappen**. Flytt den til toppen
-  av siden hvis siden lastes på nytt ved Neste, hvis brukeren kommer tilbake til skjemaet, eller hvis
-  løsningen ikke stopper brukeren fra å gå videre.
+- **I `ErrorSummary`** når det er flere feil, **øverst**: under overskriften og teksten om hvilke felt som må
+  fylles ut, eller under overskriften på steget i et skjema med steg.
 - Oppsummeringen har alle feilene på siden eller steget, i samme rekkefølge som feltene. Hver feil er en
   `ErrorSummary.Link` med `href="#<feltets id>"`, og lenketeksten er den samme som feilmeldingen på feltet.
 - **Flytt fokus til oppsummeringen** når innsendingen stopper (`ref` + `focus()`).

@@ -1,0 +1,23 @@
+/* Siden bak kortet: den beige bakgrunnen fra primary. Surface har ingen variant for background-default,
+   så den settes her. */
+.side {
+  background: var(--ds-color-primary-background-default);
+}
+
+/* Kortet er like bredt som i Figma og i selvbetjeningen: smalt nok til at feltene ikke blir lange
+   streker, bredt nok til at hjelpeteksten under e-post får plass på to linjer. */
+.kort {
+  width: 100%;
+  max-width: 30rem;
+}
+
+/* Knappene fyller kortets bredde. Button har ingen breddeprop, og .ds-button har width: fit-content, så
+   selektoren må være sterkere enn én klasse. */
+.kort .knapp {
+  width: 100%;
+}
+
+/* «Problemer med å logge inn?» står midt under skjemaet, som i Figma. */
+.hjelp {
+  text-align: center;
+}

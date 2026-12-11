@@ -1,16 +1,6 @@
 # Søknadsskjema
 
-Et skjema med gruppering, feil som vises når brukeren forlater et felt eller sender inn, og feiloppsummering over send-knappen som tar fokus.
-
-## Når du bruker mønsteret
-
-Når brukeren skal fylle ut og sende inn noe som blir behandlet videre: søknader, meldinger, registreringer.
-Er skjemaet langt nok til at brukeren mister oversikten, del det i steg med `Stepper`. Reglene er de samme,
-men knappene blir «Neste steg» og «Forrige steg» (se `knapper.md` i veiledningen). Mønsteret Stegskjema viser
-hvordan.
-
-Mønsteret sier hvordan skjemaet skal oppføre seg og hvordan Styrbord-komponentene settes sammen. _Hvordan_ du
-validerer (egne funksjoner, react-hook-form, zod, på serveren) bestemmer applikasjonen.
+Et skjema med gruppering, feil som vises når brukeren forlater et felt eller sender inn, og feiloppsummering øverst som tar fokus. Er skjemaet langt, del det i steg som i Stegskjema.
 
 ## Regler
 
@@ -18,13 +8,17 @@ Bygger på Designsystemets retningslinjer for [feilmeldinger](https://designsyst
 [påkrevde og valgfrie felt](https://designsystemet.no/no/patterns/required-and-optional-fields) og
 [knapper](https://designsystemet.no/no/patterns/button-placement-and-order).
 
+Reglene sier hvordan skjemaet skal oppføre seg. _Hvordan_ du validerer (egne funksjoner, react-hook-form, zod,
+på serveren) bestemmer applikasjonen.
+
 - **Feil vises når brukeren forlater feltet eller sender inn, aldri mens hen skriver.** «Må fylles ut»-feil
   vises først når brukeren prøver å sende inn; å tabbe seg gjennom et tomt felt er ikke en feil. En feil
   forsvinner i det øyeblikket den er rettet.
-- **`ErrorSummary` rett over send-knappen**, med én lenke per feil i samme rekkefølge som feltene. Står
-  skjemaet over flere sider som lastes på nytt, flytt den til toppen.
+- **`ErrorSummary` øverst, under overskriften og «Alle feltene må fylles ut»**, med én lenke per feil i
+  samme rekkefølge som feltene.
 - **Fokus flyttes til oppsummeringen** når innsendingen stopper.
-- **Send-knappen er aldri deaktivert**, og den er skjemaets eneste hovedhandling, til venstre.
+- **Send-knappen er aldri deaktivert**, og den er skjemaets eneste hovedhandling, til venstre. På liten skjerm
+  fyller den hele bredden.
 - **Er alle feltene påkrevd, står det én gang øverst**, og feltene merkes ikke. Er noen valgfrie, merk bare
   dem, og skriv øverst at resten må fylles ut (se `skjema.md`).
 - **Feilmeldingen sier hva brukeren skal gjøre**, med nøkkelordet fra ledeteksten tidlig: «Beskrivelsen må ha
@@ -50,6 +44,8 @@ import { Button, Heading, Paragraph, Surface } from '@kystverket/styrbord';
       <Paragraph>Alle feltene må fylles ut.</Paragraph>
     </Surface>
 
+    {/* ErrorSummary her, under overskriften */}
+
     <Surface gap={5}>
       <Heading level={2} data-size="sm">
         Om deg
@@ -57,15 +53,24 @@ import { Button, Heading, Paragraph, Surface } from '@kystverket/styrbord';
       {/* feltene */}
     </Surface>
 
-    {/* ErrorSummary her, rett over knappen */}
-
-    <Surface horizontal>
-      <Button type="submit" variant="filled">
+    <Surface horizontal="screen-sm" className={classes.knapper}>
+      <Button type="submit" variant="filled" className={classes.knapp}>
         Send søknad
       </Button>
     </Surface>
   </Surface>
 </form>;
+```
+
+På liten skjerm fyller knappen hele bredden. `Button` har ingen breddeprop, og `.ds-button` har
+`width: fit-content`, så det trengs litt CSS med samme brytepunkt som `horizontal="screen-sm"` (640px):
+
+```css
+@media (width < 640px) {
+  .knapper .knapp {
+    width: 100%;
+  }
+}
 ```
 
 ### Felt
