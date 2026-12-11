@@ -78,6 +78,14 @@
   --spacing-128: 128px;
 }
 
+// Designsystemet keeps inputs at 16px or more (--dsc-input-font-size: max(1rem, 1em)), so iOS does not zoom
+// into text fields. Toggles got it too, and the translate below centres them on 0.5lh: at data-size="sm" that
+// was the 16px input's 24px line, not the 14px label's 21px, which left the control 1.5px low. Toggles take no
+// text, so they follow the label.
+.ds-field .ds-input:is([type='radio'], [type='checkbox']) {
+  --dsc-input-font-size: 1em;
+}
+
 @supports (width: round(down, 0.1em, 1px)) {
   .ds-field:has(input:is([type='radio'], [type='checkbox']))
     .ds-input:is([type='radio'], [type='checkbox']):not([aria-label]) {
