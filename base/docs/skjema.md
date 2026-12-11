@@ -51,8 +51,15 @@ i `BorderedRadioGroup`. Lag ikke dette selv med knapper.
 />
 ```
 
-- **Teksten bærer meningen.** Ikonet er pynt og skjules for skjermlesere, så `label` må si alt. Et eget bilde
-  kan gis som element i `icon`.
+- **Teksten bærer meningen.** Ikonet er pynt og skjules for skjermlesere, så `label` må si alt.
+- I stedet for et ikon-id kan `icon` være et eget element: et bilde, en SVG, en illustrasjon. Et `<img>` eller
+  `<svg>` får ikonets høyde og beholder formatet; høyden endres med `--radio-card-media-size`. Gi bildet
+  `alt=""`, og legg ikke noe interaktivt i kortet.
+
+```tsx
+{ value: 'sjark', label: 'Sjark', icon: <img src={sjarkBilde} alt="" /> }
+```
+
 - Hold `label` kort. `description` på et alternativ leses opp som en del av navnet.
 - Bruk kortene for få alternativer (2–5). Uten ikon gir `BorderedRadioGroup` det samme med mindre plass.
 

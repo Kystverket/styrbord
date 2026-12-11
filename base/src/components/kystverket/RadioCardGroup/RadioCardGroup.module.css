@@ -67,6 +67,8 @@
 
   .icon {
     display: flex;
+    justify-content: center;
+    max-width: 100%;
     color: var(--ds-color-text-subtle);
   }
 
@@ -74,10 +76,16 @@
     color: var(--ds-color-text-default);
   }
 
-  .icon img,
-  .icon svg {
-    width: var(--ds-size-12);
-    height: var(--ds-size-12);
+  /*
+   * Your own image or SVG gets the icon's height and keeps its aspect ratio. :where() keeps the specificity at
+   * zero, so a class or style on the element itself wins. Other elements are left at their own size.
+   */
+  .icon > :where(img, svg) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: var(--radio-card-media-size, var(--ds-size-12));
+    object-fit: contain;
   }
 
   /* Doubled class to win over Icon's own size class in the same layer. */

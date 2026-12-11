@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
+import cat1 from '@assets/img/cats/Cat 1.jpg';
+import cat2 from '@assets/img/cats/Cat 2.jpg';
+import cat3 from '@assets/img/cats/Cat 3.jpg';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
 import RadioCardGroup from './RadioCardGroup';
 import type { RadioCardGroupProps, RadioCardValue } from './RadioCardGroup.types';
@@ -106,5 +109,68 @@ export const UtenIkon: Story = {
       { value: 'ukentlig', label: 'Ukentlig' },
       { value: 'sjeldnere', label: 'Sjeldnere' },
     ],
+  },
+};
+
+export const MedBilde: Story = {
+  name: 'Med bilde',
+  args: {
+    label: 'Hvilken katt vil du adoptere?',
+    options: [
+      { value: 'pus', label: 'Pus', icon: <img src={cat1} alt="" /> },
+      { value: 'findus', label: 'Findus', icon: <img src={cat2} alt="" /> },
+      { value: 'garfield', label: 'Garfield', icon: <img src={cat3} alt="" /> },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ '--radio-card-media-size': 'var(--ds-size-22)' } as CSSProperties}>
+        <Story />
+      </div>
+    ),
+  ],
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Et eget `<img>` i `icon` får ikonets høyde og beholder formatet. Høyden settes med ' +
+          '`--radio-card-media-size` på et element rundt gruppen. Gi bildet `alt=""`: det er pynt, og ' +
+          '`label` sier hva kortet betyr.',
+      },
+    },
+  },
+};
+
+const Swatch = ({ color }: { color: string }) => (
+  <span
+    data-color={color}
+    style={{
+      display: 'block',
+      width: 'var(--ds-size-12)',
+      height: 'var(--ds-size-12)',
+      borderRadius: 'var(--ds-border-radius-full)',
+      backgroundColor: 'var(--ds-color-base-default)',
+    }}
+  />
+);
+
+export const MedEgetElement: Story = {
+  name: 'Med eget element',
+  args: {
+    label: 'Velg farge på merket',
+    options: [
+      { value: 'primary', label: 'Blå', icon: <Swatch color="primary" /> },
+      { value: 'success', label: 'Grønn', icon: <Swatch color="success" /> },
+      { value: 'warning', label: 'Oransje', icon: <Swatch color="warning" /> },
+    ],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Hvilket som helst element kan stå i stedet for ikonet, og beholder sin egen størrelse. Det skjules ' +
+          'for skjermlesere, så det kan ikke inneholde noe interaktivt.',
+      },
+    },
   },
 };
