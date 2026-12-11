@@ -3,7 +3,18 @@ import { Header, HeaderProps } from './Header';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
 import { ApplicationHeaderContext } from './headerContext';
 import cat from '@assets/img/cats/Cat 3.jpg';
-import { Avatar, AvatarProvider, Surface } from '~/main';
+import {
+  Avatar,
+  AvatarProvider,
+  Dropdown,
+  DropdownButton,
+  DropdownItem,
+  DropdownList,
+  DropdownTrigger,
+  DropdownTriggerContext,
+  Icon,
+  Surface,
+} from '~/main';
 
 const meta = {
   title: 'Sideoppsett/Header',
@@ -237,6 +248,46 @@ export const medAvatarProvider: Story = {
           ))}
         </Surface>
       </AvatarProvider>
+    ),
+  ],
+};
+
+/**
+ * Egne handlinger i `slots` ser ut som lenkene i headeren. Språkvelgeren her er Designsystemets
+ * `DropdownTrigger` med `variant="tertiary"`, slik mange applikasjoner lager den.
+ */
+export const MedSprakvelger: Story = {
+  args: {
+    ...defaultProps,
+    links: [
+      { label: 'Hjelp', url: '#', position: 'main' },
+      { icon: 'login', label: 'Logg inn', url: '#', position: 'main' },
+    ],
+    slots: {
+      postLinks: (
+        <DropdownTriggerContext>
+          <DropdownTrigger variant="tertiary" aria-label="Velg språk">
+            <Icon material="language" size="sm" />
+            Bokmål
+          </DropdownTrigger>
+          <Dropdown placement="bottom-end">
+            <DropdownList data-color="neutral">
+              {['Bokmål', 'Nynorsk', 'English'].map((language) => (
+                <DropdownItem key={language}>
+                  <DropdownButton>{language}</DropdownButton>
+                </DropdownItem>
+              ))}
+            </DropdownList>
+          </Dropdown>
+        </DropdownTriggerContext>
+      ),
+    },
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ marginBottom: '200px' }}>
+        <Story />
+      </div>
     ),
   ],
 };
