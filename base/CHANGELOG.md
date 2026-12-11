@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.23.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.22.1...styrbord-v2.23.0) (2026-12-11)
+
+
+### Features
+
+* **base:** hideLabel og aria-props på TextInput og NumberInput ([#479](https://github.com/Kystverket/styrbord/issues/479)) ([d05df8f](https://github.com/Kystverket/styrbord/commit/d05df8f1e295c8dec5688947768bb8857bc123bf)), closes [#471](https://github.com/Kystverket/styrbord/issues/471)
+
+
+### Bug Fixes
+
+* **base:** Header viser ikke applikasjonsknappen når det bare finnes én applikasjon ([#482](https://github.com/Kystverket/styrbord/issues/482)) ([0cd7519](https://github.com/Kystverket/styrbord/commit/0cd751995708b679ae77ef2d83516af2a4bf3508)), closes [#480](https://github.com/Kystverket/styrbord/issues/480)
+* **base:** knappene i headeren ser like ut ([#478](https://github.com/Kystverket/styrbord/issues/478)) ([8e6bd06](https://github.com/Kystverket/styrbord/commit/8e6bd06bdd1e7b96c19fd5ed398deb03d8164def)), closes [#468](https://github.com/Kystverket/styrbord/issues/468)
+* **base:** required={true} viser «Må fylles ut» i stedet for stjerne ([#474](https://github.com/Kystverket/styrbord/issues/474)) ([f3005c0](https://github.com/Kystverket/styrbord/commit/f3005c07770b45d61c9befb899794be10eb4a219)), closes [#422](https://github.com/Kystverket/styrbord/issues/422)
+
 ## [2.22.1](https://github.com/Kystverket/styrbord/compare/styrbord-v2.22.0...styrbord-v2.22.1) (2026-12-11)
 
 
