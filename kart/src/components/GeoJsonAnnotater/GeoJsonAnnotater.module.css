@@ -1,0 +1,27 @@
+/* Visually hidden, still read: the same rules as Designsystemet's .ds-sr-only.
+   Can become TextInput's hideLabel once that is released (#471). */
+.field > label {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Designsystemet spaces every child of the field after the first
+   (.ds-field > * + *). The hidden label is still the first child, so without
+   this the input sits --ds-size-2 below the number. */
+.field > label + * {
+  margin-top: 0;
+}
+
+/* As tall as the input, so the number stays level with it when an error
+   message below the input makes the row taller. */
+.number {
+  display: flex;
+  align-items: center;
+  min-height: var(--ds-size-12);
+}

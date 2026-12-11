@@ -1,4 +1,8 @@
 {
+  "annotations": {
+    "fieldLabel": "{{label}}, markering #{{number}}",
+    "fieldLabelFallback": "Markering #{{number}}"
+  },
   "controls": {
     "label": "Kartkontrollar"
   },
