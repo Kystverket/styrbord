@@ -6,7 +6,8 @@
     "directionalPoint": "Tegn retningspunkt",
     "linestring": "Tegn linje",
     "point": "Tegn punkt",
-    "polygon": "Tegn polygon"
+    "polygon": "Tegn polygon",
+    "rectangle": "Tegn rektangel"
   },
   "fields": {
     "direction": "Retning (grader)",

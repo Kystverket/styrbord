@@ -233,6 +233,46 @@ export const PolygonsOnly: Story = {
 };
 
 /**
+ * `rectangle` is opt-in: add it to `modes` to get it beside point, line and
+ * polygon. Click one corner, move, click the opposite corner. The rectangle
+ * is emitted as an ordinary `Polygon` and edited like one afterwards.
+ */
+const RectangleTemplate: StoryFn<typeof GeoJsonEditor> = () => {
+  const [data, setData] = useState<FeatureCollection>({
+    type: "FeatureCollection",
+    features: [],
+  });
+
+  return (
+    <div>
+      <GeoJsonEditor
+        value={data}
+        onChange={setData}
+        modes={["point", "linestring", "polygon", "rectangle"]}
+        showCenterAction
+      />
+      <pre
+        style={{
+          marginTop: 16,
+          padding: 12,
+          background: "#f5f5f5",
+          borderRadius: 8,
+          fontSize: "0.8rem",
+          maxHeight: 280,
+          overflow: "auto",
+        }}
+      >
+        {JSON.stringify(data, null, 2)}
+      </pre>
+    </div>
+  );
+};
+
+export const WithRectangle: Story = {
+  render: RectangleTemplate,
+};
+
+/**
  * Only directional-point mode. Each placed point stores a `direction` angle
  * (0–360°) that can be used to represent headings, bearings, etc.
  */

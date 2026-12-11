@@ -6,7 +6,8 @@
     "directionalPoint": "Draw directional point",
     "linestring": "Draw line",
     "point": "Draw point",
-    "polygon": "Draw polygon"
+    "polygon": "Draw polygon",
+    "rectangle": "Draw rectangle"
   },
   "fields": {
     "direction": "Direction (degrees)",
