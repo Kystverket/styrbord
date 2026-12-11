@@ -47,8 +47,8 @@ Styrbords felt er kontrollerte: `value` og `onChange(value)`, der `onChange` få
   retningslinje og avviker fra Designsystemets mønster, som merker hvert felt.
 - Merk ikke påkrevde felt: ingen stjerne, «Obligatorisk», «Påkrevd» eller «Må fylles ut».
 
-I Styrbord gir `optional` merket «Valgfritt». Bruk ikke `required` til å merke felt: `required={true}` gir en
-stjerne, og en tekst gir et merke på hvert påkrevde felt.
+I Styrbord gir `optional` merket «Valgfritt» og `required` merket «Må fylles ut». Etter retningslinjen over
+bruker du bare `optional`: `required` merker hvert påkrevde felt.
 
 ## Feilmeldinger
 
