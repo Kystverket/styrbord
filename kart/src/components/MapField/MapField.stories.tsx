@@ -78,7 +78,9 @@ const WithAnnotationsTemplate: StoryFn<typeof MapField> = () => {
       value={data}
       onChange={setData}
       fitBounds
-      annotations={[{ name: "beskrivelse", type: "text" }]}
+      annotations={[
+        { name: "beskrivelse", type: "text", label: "Beskrivelse" },
+      ]}
       validationErrors={{}}
       touchedState={{}}
     />

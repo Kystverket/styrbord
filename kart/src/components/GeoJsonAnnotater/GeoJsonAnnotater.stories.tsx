@@ -20,6 +20,7 @@ const Wrapper = (props: GeoJsonAnnotaterProps) => {
         data={data}
         onChange={onChange}
         annotations={props.annotations}
+        getError={props.getError}
       />
       <pre>{JSON.stringify(data, null, 2)}</pre>
     </>
@@ -56,9 +57,29 @@ const defaultProps: GeoJsonAnnotaterProps = {
     ],
   },
   onChange: () => console.log("clicked onChange"),
-  annotations: [{ name: "beskrivelse", type: "text" }],
+  annotations: [{ name: "beskrivelse", type: "text", label: "Beskrivelse" }],
 };
 
+/** Feltet heter «Beskrivelse, markering #1» for skjermlesere; bare nummeret vises. */
 export const Default: Story = {
   args: defaultProps,
+};
+
+/** Uten `label` heter feltet «Markering #1». */
+export const WithoutLabel: Story = {
+  args: {
+    ...defaultProps,
+    annotations: [{ name: "beskrivelse", type: "text" }],
+  },
+};
+
+/** Feilen vises under feltet og er koblet til det med `aria-describedby`. */
+export const WithError: Story = {
+  args: {
+    ...defaultProps,
+    getError: (key) =>
+      key === "features[0].properties.beskrivelse"
+        ? "Beskrivelsen er for kort"
+        : null,
+  },
 };

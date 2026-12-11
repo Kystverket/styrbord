@@ -1,4 +1,8 @@
 {
+  "annotations": {
+    "fieldLabel": "{{label}}, feature #{{number}}",
+    "fieldLabelFallback": "Feature #{{number}}"
+  },
   "controls": {
     "label": "Map controls"
   },
