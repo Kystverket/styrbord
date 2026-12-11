@@ -50,8 +50,8 @@
     },
     "loading": "Lastar",
     "maxFilesReached": "Maksimalt tal filer er lasta opp.",
-    "previewFileAriaLabel": "Førehandsvis fil",
-    "removeFileAriaLabel": "Fjern fil",
+    "previewFileAriaLabel": "Førehandsvis fil {{fileName}}",
+    "removeFileAriaLabel": "Fjern fil {{fileName}}",
     "unknownFilename": "Ukjent filnamn",
     "uploading": "Lastar opp fil...",
     "uploadingPleaseWait": "Vennlegst vent med å velje fleire filer før alle filene er lasta opp",
@@ -105,6 +105,9 @@
     "pin": "Fest sidepanel",
     "resize": "Endre breidd på sidepanel",
     "unpin": "Løysne sidepanel"
+  },
+  "stepper": {
+    "completed": "fullført"
   },
   "textArea": {
     "charactersOver": "Du har {count} teikn for mykje.",

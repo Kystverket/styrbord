@@ -50,8 +50,8 @@
     },
     "loading": "Loading",
     "maxFilesReached": "Maximum number of files uploaded.",
-    "previewFileAriaLabel": "Preview file",
-    "removeFileAriaLabel": "Remove file",
+    "previewFileAriaLabel": "Preview file {{fileName}}",
+    "removeFileAriaLabel": "Remove file {{fileName}}",
     "unknownFilename": "Unknown filename",
     "uploading": "Uploading file...",
     "uploadingPleaseWait": "Please wait to select more files until all files are uploaded",
@@ -105,6 +105,9 @@
     "pin": "Pin side panel",
     "resize": "Resize side panel",
     "unpin": "Unpin side panel"
+  },
+  "stepper": {
+    "completed": "completed"
   },
   "textArea": {
     "charactersOver": "You have {count} characters too many.",
