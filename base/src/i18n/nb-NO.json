@@ -50,8 +50,8 @@
     },
     "loading": "Laster",
     "maxFilesReached": "Maksimalt antall filer er lastet opp.",
-    "previewFileAriaLabel": "Forhåndsvis fil",
-    "removeFileAriaLabel": "Fjern fil",
+    "previewFileAriaLabel": "Forhåndsvis fil {{fileName}}",
+    "removeFileAriaLabel": "Fjern fil {{fileName}}",
     "unknownFilename": "Ukjent filnavn",
     "uploading": "Laster opp fil...",
     "uploadingPleaseWait": "Vennligst vent med å velge flere filer før alle filene er lastet opp",
@@ -105,6 +105,9 @@
     "pin": "Fest sidepanel",
     "resize": "Endre bredde på sidepanel",
     "unpin": "Løsne sidepanel"
+  },
+  "stepper": {
+    "completed": "fullført"
   },
   "textArea": {
     "charactersOver": "Du har {count} tegn for mye.",

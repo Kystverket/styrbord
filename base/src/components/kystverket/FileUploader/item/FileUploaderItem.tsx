@@ -7,7 +7,7 @@ import { convertBytesToReadable } from '~/utils/convertBytesToReadable';
 type FileUploaderItemProps = {
   file: FileInfo;
   extraInfo?: ExtraFileInfo;
-  t: (key: string) => string;
+  t: (key: string, params?: Record<string, string | number>) => string;
   onDeleteFile: (file: FileInfo) => void;
   onPreviewFile?: () => void;
   actions?: FileUploaderFileAction[];
@@ -21,6 +21,8 @@ export const getPrefixIcon = (contentType: FileInfo['contentType']): MaterialIco
 };
 
 export function FileUploaderItem({ file, extraInfo, t, onDeleteFile, onPreviewFile, actions }: FileUploaderItemProps) {
+  // The file name goes into the button names, so that with several files each button says which one it acts on.
+  const fileName = file.fileName || t('unknownFilename');
   return (
     <Surface className={classes.itemWrapper}>
       <Surface className={classes.filePreview}>
@@ -53,14 +55,20 @@ export function FileUploaderItem({ file, extraInfo, t, onDeleteFile, onPreviewFi
             </Button>
           ))}
         {onPreviewFile && file.status === 'uploaded' && (
-          <Button onClick={onPreviewFile} aria-label={t('previewFileAriaLabel')} icon variant="ghost" color="neutral">
+          <Button
+            onClick={onPreviewFile}
+            aria-label={t('previewFileAriaLabel', { fileName })}
+            icon
+            variant="ghost"
+            color="neutral"
+          >
             <Icon material="visibility" />
           </Button>
         )}
         {(file.status === 'uploaded' || file.status === 'error') && (
           <Button
             onClick={() => onDeleteFile(file)}
-            aria-label={t('removeFileAriaLabel')}
+            aria-label={t('removeFileAriaLabel', { fileName })}
             icon
             variant="ghost"
             color="neutral"
