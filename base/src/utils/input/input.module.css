@@ -30,4 +30,25 @@
   .sizeFit {
     width: fit-content;
   }
+
+  /*
+   * `hideLabel`: labelen skjules visuelt, men leses fortsatt opp og er koblet til feltet.
+   * Samme regler som Designsystemets `ds-sr-only`, satt på feltet fordi `Textfield` ikke tar imot
+   * en klasse på `<label>`. Elementet etter labelen mister avstanden over seg, så feltet ikke får
+   * et tomt mellomrom øverst.
+   */
+  .hideLabel > label {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  .hideLabel > label + * {
+    margin-top: 0;
+  }
 }

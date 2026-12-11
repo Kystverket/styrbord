@@ -1,7 +1,7 @@
 import { Textfield } from '@digdir/designsystemet-react';
 import classes from './NumberInput.module.scss';
 import { LabelContent } from '~/main';
-import { InputSize, inputWidthClass } from '~/utils/input/input';
+import { hideLabelClass, InputSize, inputWidthClass, textfieldLabelProps } from '~/utils/input/input';
 import { useEffect, useState } from 'react';
 
 export interface NumberInputProps {
@@ -10,6 +10,8 @@ export interface NumberInputProps {
   className?: string;
   placeholder?: string;
   label?: string;
+  /** Skjuler labelen visuelt. Den leses fortsatt opp av skjermlesere og er koblet til feltet. */
+  hideLabel?: boolean;
   description?: string;
   value: number | null | undefined;
   onBlur?: () => void;
@@ -25,6 +27,10 @@ export interface NumberInputProps {
   align?: 'left' | 'right';
   width?: InputSize;
   id?: string;
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  /** Slås sammen med id-ene feltet selv setter for beskrivelse og feilmelding. */
+  'aria-describedby'?: string;
 }
 
 export const NumberInput = ({
@@ -45,8 +51,17 @@ export const NumberInput = ({
   return (
     <Textfield
       id={props.id}
-      className={[className, inputWidthClass(width), classes['align-' + align]].join(' ')}
-      label={<LabelContent text={props.label} required={props.required} optional={props.optional} />}
+      className={[className, inputWidthClass(width), classes['align-' + align], hideLabelClass(props.hideLabel)]
+        .filter(Boolean)
+        .join(' ')}
+      {...textfieldLabelProps(
+        props.label ? (
+          <LabelContent text={props.label} required={props.required} optional={props.optional} />
+        ) : undefined,
+        props['aria-label'],
+        props['aria-labelledby'],
+      )}
+      aria-describedby={props['aria-describedby']}
       description={props.description}
       readOnly={props.readOnly}
       placeholder={props.placeholder}
