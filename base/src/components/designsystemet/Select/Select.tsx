@@ -1,5 +1,6 @@
 import { Select as DsSelect, Field, Label, ValidationMessage } from '@digdir/designsystemet-react';
 import { LabelContent } from '~/main';
+import { hideLabelClass } from '~/utils/input/input';
 import { useState } from 'react';
 import './Select.override.scss';
 
@@ -13,6 +14,8 @@ export interface SelectProps {
   optional?: boolean | string | undefined;
   required?: boolean | string | undefined;
   label?: string;
+  /** Skjuler labelen visuelt. Den leses fortsatt opp av skjermlesere og er koblet til feltet. */
+  hideLabel?: boolean;
   description?: string;
   value?: string;
   placeholder?: string;
@@ -30,10 +33,12 @@ export const Select = ({ ...props }: SelectProps) => {
   const classNames = [props.className, 'override', isOpen ? 'select-open' : ''].filter(Boolean).join(' ');
 
   return (
-    <Field>
-      <Label>
-        <LabelContent text={props.label} required={props.required} optional={props.optional} />
-      </Label>
+    <Field className={hideLabelClass(props.hideLabel)}>
+      {props.label && (
+        <Label>
+          <LabelContent text={props.label} required={props.required} optional={props.optional} />
+        </Label>
+      )}
       {props.description && <Field.Description>{props.description}</Field.Description>}
       <DsSelect
         id={props.id}

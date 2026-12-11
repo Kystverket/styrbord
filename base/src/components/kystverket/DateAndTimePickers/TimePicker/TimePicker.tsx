@@ -1,6 +1,6 @@
 import { Field, Label, ValidationMessage } from '@digdir/designsystemet-react';
 import { InputSize, LabelContent } from '~/main';
-import { inputWidthClass } from '~/utils/input/input';
+import { hideLabelClass, inputWidthClass } from '~/utils/input/input';
 import { PickerControl } from '../PickerControl/PickerControl';
 import { timeKind } from '../PickerControl/pickerKinds';
 import { usePickerText } from '../PickerControl/usePickerText';
@@ -14,6 +14,8 @@ export interface TimePickerProps {
   optional?: boolean | string;
   required?: boolean | string;
   label: string;
+  /** Skjuler labelen visuelt. Den leses fortsatt opp av skjermlesere og er koblet til feltet. */
+  hideLabel?: boolean;
   description?: string;
   /** Takes precedence over the built-in format and min/max messages. */
   error?: string;
@@ -40,6 +42,7 @@ export const TimePicker = ({
   width = 'full',
   className,
   label,
+  hideLabel,
   loading,
   required,
   optional,
@@ -74,8 +77,8 @@ export const TimePicker = ({
   const shownError = props.error || error;
 
   return (
-    <Field className={[className, inputWidthClass(width)].filter(Boolean).join(' ')}>
-      <Label style={{ display: 'block', width: 'fit-content' }}>
+    <Field className={[className, inputWidthClass(width), hideLabelClass(hideLabel)].filter(Boolean).join(' ')}>
+      <Label style={hideLabel ? undefined : { display: 'block', width: 'fit-content' }}>
         <LabelContent text={label} required={required} optional={optional} loading={loading} />
       </Label>
       {props.description && <Field.Description>{props.description}</Field.Description>}

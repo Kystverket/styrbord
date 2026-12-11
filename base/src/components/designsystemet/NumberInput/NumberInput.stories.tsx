@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { NumberInput, NumberInputProps } from './NumberInput';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
 import { useEffect, useState } from 'react';
+import { Table } from '~/main';
 
 const Wrapper = (props: NumberInputProps & { externallyChanging?: boolean }) => {
   const [value, setValue] = useState<number | undefined | null>(props.value);
@@ -127,4 +128,32 @@ export const ExternalChanges: Story = {
     label: 'Value changes every second, wonky behavior is expected',
     externallyChanging: true,
   },
+};
+
+/**
+ * `hideLabel` skjuler labelen visuelt, men den leses fortsatt opp og er koblet til feltet. Bruk det når
+ * ledeteksten står et annet sted, her i kolonneoverskriften. Gi hver rad en label som skiller den fra de andre.
+ */
+export const HideLabel: Story = {
+  render: (args) => (
+    <Table>
+      <Table.Head>
+        <Table.Row>
+          <Table.HeaderCell>Tiltak</Table.HeaderCell>
+          <Table.HeaderCell>Kostnad</Table.HeaderCell>
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
+        {['Mudring', 'Molo', 'Kai'].map((tiltak) => (
+          <Table.Row key={tiltak}>
+            <Table.Cell>{tiltak}</Table.Cell>
+            <Table.Cell>
+              <Wrapper {...args} label={`Kostnad, ${tiltak}`} hideLabel suffix="kr" align="right" />
+            </Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  ),
+  args: defaultArgs,
 };

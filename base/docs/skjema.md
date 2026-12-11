@@ -29,6 +29,23 @@ Styrbords felt er kontrollerte: `value` og `onChange(value)`, der `onChange` få
 `label`, `description`, `error`, `onBlur` og `id`, og de fleste har `required` og `optional`. `Checkbox` og
 `Switch` er Designsystemets og bruker vanlige events.
 
+### Felt uten synlig ledetekst
+
+Et felt skal alltid ha et tilgjengelig navn. Når ledeteksten står et annet sted på skjermen, for eksempel i
+kolonneoverskriften i en tabell eller på første rad i en liste med like rader, gi feltet likevel `label` og sett
+`hideLabel`. Labelen skjules visuelt, men leses opp og er koblet til feltet. Lag ikke egen `<label>` utenfor
+feltet, og skjul ikke Styrbords label med egen CSS.
+
+```tsx
+<NumberInput label={`Kostnad, ${rad.navn}`} hideLabel value={rad.kostnad} onChange={...} />
+```
+
+`hideLabel` finnes på `TextInput`, `NumberInput`, `TextArea`, `Select`, `Suggestion`, `Datepicker`, `TimePicker`
+og `DateTimePicker`. `TextInput`, `NumberInput` og `TextArea` tar også `aria-label`, `aria-labelledby` og
+`aria-describedby`, som sendes til `<input>`. Bruk dem når navnet eller beskrivelsen allerede står i et annet
+element med id; `aria-describedby` slås sammen med koblingene feltet selv lager til beskrivelse og feilmelding.
+Foretrekk `label` med `hideLabel` framfor `aria-label`: da kommer «Valgfritt» fra `optional` med i navnet.
+
 ## Spør om minst mulig
 
 - Spør bare om det tjenesten faktisk trenger. Da blir det sjelden valgfrie felt.
