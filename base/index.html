@@ -60,19 +60,50 @@
     
     <link href="./sb-addons/storybook-6/manager-bundle.js" rel="modulepreload" />
       <style>
+  /* Same files as src/css/styrbord.scss. Relative, so they also resolve when Storybook is served from a subpath. */
+  @font-face {
+    font-family: 'Museo sans';
+    src:
+      url('./fonts/museo-sans-300.woff2') format('woff2'),
+      url('./fonts/museo-sans-300.woff') format('woff');
+    font-display: swap;
+    font-style: normal;
+    font-weight: 300;
+  }
+
+  @font-face {
+    font-family: 'Museo sans';
+    src:
+      url('./fonts/museo-sans-500.woff2') format('woff2'),
+      url('./fonts/museo-sans-500.woff') format('woff');
+    font-display: swap;
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  @font-face {
+    font-family: 'Museo sans';
+    src:
+      url('./fonts/museo-sans-700.woff2') format('woff2'),
+      url('./fonts/museo-sans-700.woff') format('woff');
+    font-display: swap;
+    font-style: normal;
+    font-weight: 700;
+  }
+
   button[aria-label='Expand all'],
   button[title='Expand all'] {
     display: none !important;
   }
 
   button[aria-label='Collapse']:hover {
-    background: #d4f2fd !important;
-    color: #000667 !important;
+    background: var(--ds-color-primary-surface-tinted) !important;
+    color: var(--ds-color-primary-text-default) !important;
   }
 
   button[aria-label='Expand']:hover {
-    background: #d4f2fd !important;
-    color: #000667 !important;
+    background: var(--ds-color-primary-surface-tinted) !important;
+    color: var(--ds-color-primary-text-default) !important;
   }
 
   #root > div {
@@ -134,23 +165,62 @@
   }
 
   .sidebar-container {
-    color: #2a2b35;
+    color: var(--ds-color-neutral-text-default);
   }
 
   .sidebar-container .sidebar-header a {
     font-size: 20px;
   }
+  /* Storybook caps the brand image at 150px wide, with !important. */
+  .sidebar-container .sidebar-header img {
+    max-width: 200px !important;
+  }
 
   .sidebar-container .sidebar-item :is(a, button) {
     align-items: center;
     font: inherit;
-    font-weight: 400;
+    font-weight: var(--ds-font-weight-medium);
+  }
+  .sidebar-container .sidebar-subheading button {
+    font-size: 12px;
+    font-weight: var(--ds-font-weight-semibold);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .sidebar-container .sidebar-subheading {
+    margin-bottom: var(--ds-size-2);
+  }
+  /* Top-level categories cannot be collapsed (see manager.ts), so they get no arrow and no pointer. */
+  .sidebar-container .sidebar-subheading [data-action='collapse-root'],
+  .sidebar-container .sidebar-subheading [data-action='collapse-root']:is(:hover, :active) {
+    background: none;
+    color: var(--ds-color-neutral-text-default);
+    cursor: default;
+    height: auto;
+    /* Storybook sets the line height to the font size and clips the overflow, which cut off descenders (the g in
+       Grunnleggende). */
+    line-height: 1.5;
+    /* Lines the name up with the arrows of the items below; Storybook indents those 8px. */
+    padding: 0 0 0 8px;
+  }
+  .sidebar-container .sidebar-subheading [data-action='collapse-root'] > :first-child {
+    display: none;
   }
   .sidebar-container .sidebar-item a {
     gap: 0;
   }
+  /* Storybook keeps room on the right for the item context menu, which is hidden below. Without it the tag badges sit at
+     the right edge. */
+  .sidebar-container .sidebar-item :is(a, button) > :last-child {
+    margin-inline-end: 0;
+  }
+  /* The selected item gets a 1px-wide "Skip to content" link beside it, which pushed its badge 1px to the left. Out of
+     the flow, it takes no room; focused, it stays as Storybook shows it. */
+  .sidebar-container .sidebar-item a[href='#storybook-preview-wrapper']:not(:focus) {
+    position: absolute;
+  }
   .sidebar-container .sidebar-item:hover {
-    background: #d4f2fd;
+    background: var(--ds-color-primary-surface-tinted);
   }
   .sidebar-container .sidebar-item,
   .sidebar-container .sidebar-subheading,
@@ -161,9 +231,12 @@
     line-height: 1.5;
     text-transform: none;
   }
+  .sidebar-container .sidebar-item:not([data-selected='true']) {
+    color: var(--ds-color-neutral-text-subtle);
+  }
 
   .sidebar-item[data-selected='true'] {
-    background: #000667 !important;
+    background: var(--ds-color-primary-brand) !important;
   }
 
   .sidebar-container
@@ -181,15 +254,17 @@
   .search-field.search-field {
     box-shadow: none;
     position: relative;
-    border: 1px solid #bbbbc1 !important;
-    border-radius: 2px !important;
+    border: 1px solid var(--ds-color-neutral-border-subtle) !important;
+    border-radius: var(--ds-border-radius-default) !important;
+    font-size: var(--ds-font-size-3);
+    font-weight: var(--ds-font-weight-regular);
     margin: 0 0 0 8px !important;
     height: 42px !important;
   }
 
   .search-field.search-field:focus-within {
-    outline: 2px solid #000667 !important;
-    border-color: #000667 !important;
+    outline: 2px solid var(--ds-color-focus-outer) !important;
+    border-color: var(--ds-color-focus-outer) !important;
   }
 
   .search-field.search-field #storybook-explorer-searchfield {
@@ -212,11 +287,11 @@
 
   [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='component']:hover,
   [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='group']:hover {
-    background: #d4f2fd !important;
+    background: var(--ds-color-primary-surface-tinted) !important;
   }
   [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='component']:focus,
   [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='group']:focus {
-    background: #d4f2fd !important;
+    background: var(--ds-color-primary-surface-tinted) !important;
   }
 </style>
  

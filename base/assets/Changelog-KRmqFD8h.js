@@ -1,0 +1,3 @@
+var a=Object.defineProperty;var s=(n,e)=>a(n,"name",{value:e,configurable:!0});import{u as r,j as t,M as i,a as m}from"./iframe-DwzMgrHu.js";import{C as c}from"./CHANGELOG-mlgWcipn.js";import"./preload-helper-WZGGo0DI.js";function o(n){const e={p:"p",...r(),...n.components};return t.jsxs(t.Fragment,{children:[t.jsx(i,{title:"Endringslogg"}),`
+`,t.jsxs(e.p,{children:["Følgende tekst hentes fra ",t.jsx("a",{href:"https://github.com/Kystverket/styrbord/blob/main/base/CHANGELOG.md",children:"CHANGELOG.md"}),"."]}),`
+`,t.jsx(m,{children:c})]})}s(o,"_createMdxContent");function u(n={}){const{wrapper:e}={...r(),...n.components};return e?t.jsx(e,{...n,children:t.jsx(o,{...n})}):o(n)}s(u,"MDXContent");export{u as default};
