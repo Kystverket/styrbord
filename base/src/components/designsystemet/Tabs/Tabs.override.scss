@@ -73,6 +73,10 @@
     --icon-font-size: var(--ds-font-size-5);
   }
 
+  &[aria-selected='true'] .material-symbols-outlined {
+    font-weight: 400;
+  }
+
   // Holder av bredden for 500 med en usynlig kopi av teksten. Spannet lages i Tabs.tsx.
   [data-label] {
     display: inline-flex;

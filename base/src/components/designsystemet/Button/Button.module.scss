@@ -7,6 +7,10 @@
   --dsc-button-padding: var(--ds-size-2) var(--ds-size-3);
   --dsc-button-gap: 0;
   --icon-size: var(--ds-size-7);
+
+  :global(.material-symbols-outlined) {
+    font-weight: 400;
+  }
 }
 
 .textContent {
