@@ -31,15 +31,15 @@ export const Sammenligning: StoryFn = () => (
           </Tabs.List>
         </Tabs>
         <div style={{ display: 'flex', gap: 'var(--ds-size-2)', flexWrap: 'wrap' }}>
-          <Button variant="filled">
+          <Button variant="filled" size={size}>
             <Icon material="file_save" />
             Lagre
           </Button>
-          <Button variant="outline">
+          <Button variant="outline" size={size}>
             <Icon material="add" />
             Legg til
           </Button>
-          <Button variant="ghost">
+          <Button variant="ghost" size={size}>
             <Icon material="edit" />
             Rediger
           </Button>
