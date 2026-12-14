@@ -18,11 +18,19 @@ export default {
   parameters: {
     docs: {
       description: {
-        component:
-          'Styrbord bruker `data-color="neutral"` og `variant="secondary"` som standard. En ToggleGroup står ' +
-          'ofte sammen med andre komponenter og skal ikke være den tydeligste handlingen på siden. Sett ' +
-          '`variant` eller `data-color` for å velge noe annet.\n\n' +
+        component: [
+          'Toggle group samler relaterte alternativer. Komponenten består av en gruppe knapper som henger',
+          'sammen, der bare én knapp kan velges om gangen.',
+          '',
           '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/toggle-group/overview)',
+          '',
+          '## Standardutseende',
+          '',
+          'Styrbord bruker `data-color="neutral"` og `variant="secondary"` som standard, ikke Designsystemets',
+          '`primary`. En ToggleGroup står ofte sammen med andre komponenter, for eksempel over en liste eller et',
+          'kart, og skal ikke konkurrere med hovedhandlingen. Sett `variant` eller `data-color` bare når valget er',
+          'det viktigste i visningen.',
+        ].join('\n'),
       },
     },
   },
