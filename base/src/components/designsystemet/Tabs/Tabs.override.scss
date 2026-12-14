@@ -73,11 +73,6 @@
     --icon-font-size: var(--ds-font-size-5);
   }
 
-  // Ikonfonten har bare vekt 400; kanten gjør ikonet like kraftig som teksten i 500.
-  &[aria-selected='true'] .material-symbols-outlined {
-    -webkit-text-stroke: 0.2px currentColor;
-  }
-
   // Holder av bredden for 500 med en usynlig kopi av teksten. Spannet lages i Tabs.tsx.
   [data-label] {
     display: inline-flex;

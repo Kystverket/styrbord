@@ -48,7 +48,8 @@
     position: relative;
     width: var(--icon-container-size) !important;
     height: var(--icon-container-size) !important;
-    font-weight: var(--ds-font-weight-regular);
+    /* Follows the surrounding text; needs the variable icon font (css/material-symbols.css). */
+    font-weight: inherit;
     user-select: none;
   }
   .icon {
