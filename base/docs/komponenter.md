@@ -7,7 +7,7 @@ Alt importeres fra `@kystverket/styrbord`. Pakken eksporterer tre slags komponen
 - **Styrbords egne** (`Surface`, `PageHeading`, `Header`, `Footer`, `Datepicker`, `FileUploader`,
   `BorderedRadioGroup`, `Stepper`, `Summary` …). Finnes bare her.
 - **Designsystemet-komponenter med Styrbord-tilpasning** (`Button`, `TextInput`, `TextArea`, `Select`,
-  `NumberInput`, `Tabs`, `Tag` …). API-et kan avvike fra Designsystemets. Les typene, ikke Designsystemets
+  `NumberInput`, `Tabs`, `Tag`, `ToggleGroup` …). API-et kan avvike fra Designsystemets. Les typene, ikke Designsystemets
   eksempler.
 - **Uendrede Designsystemet-komponenter** (`Heading`, `Paragraph`, `Checkbox`, `ErrorSummary`, `Dialog` …).
   Designsystemets dokumentasjon gjelder.
@@ -29,6 +29,13 @@ virker ikke:
 
 Bruk én `filled`-knapp for hovedhandlingen i en visning, og `outline` eller `ghost` for resten. Plassering,
 rekkefølge og tekst: se [knapper.md](knapper.md).
+
+## ToggleGroup
+
+Standard er `data-color="neutral"` og `variant="secondary"`, ikke Designsystemets `primary`. En ToggleGroup
+står ofte sammen med andre komponenter, for eksempel over en liste eller et kart, og skal ikke konkurrere
+med hovedhandlingen. Sett `variant="primary"` eller en annen `data-color` bare når valget er det viktigste i
+visningen.
 
 ## Layout: Surface
 
