@@ -2,7 +2,21 @@
 // som ellers tegnes oppå valgene, og dekket 1 px av den blå fokusringen langs
 // ytterkanten, så den hvite delen så tykkest ut. Nå er det 3 px blå og 3 px
 // hvit, som på Button.
+//
+// Hjørnene: fokus ligger på innsiden, så den hvite inset-skyggen (6 px) gjorde
+// innsiden av ringen firkantet (4 px radius minus 6 px). Valget får radius +
+// 6 px mens det har fokus, så ringen får samme form som på Button: fargeflaten
+// innerst har 4 px radius, og ringen runder seg utenpå den.
 :is(.ds-toggle-group, .ds-togglegroup) :is(a:focus-visible, button:focus-visible, label:has(input:focus-visible)) {
   position: relative;
   z-index: 1;
+  border-radius: calc(var(--dsc-button-border-radius) + var(--ds-border-width-focus) * 2);
+  // Begge ringene som inset-skygger, ytterst blå og innenfor hvit, 3 px hver.
+  // Outline med negativ offset ble tegnet tynnere enn skyggen.
+  box-shadow: var(
+    --_ds--focus,
+    inset 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-outer),
+    inset 0 0 0 calc(var(--ds-border-width-focus) * 2) var(--ds-color-focus-inner)
+  );
+  outline: none;
 }
