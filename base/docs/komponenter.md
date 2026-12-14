@@ -7,7 +7,7 @@ Alt importeres fra `@kystverket/styrbord`. Pakken eksporterer tre slags komponen
 - **Styrbords egne** (`Surface`, `PageHeading`, `Header`, `Footer`, `Datepicker`, `FileUploader`,
   `BorderedRadioGroup`, `Stepper`, `Summary` …). Finnes bare her.
 - **Designsystemet-komponenter med Styrbord-tilpasning** (`Button`, `TextInput`, `TextArea`, `Select`,
-  `NumberInput`, `Tabs`, `Tag` …). API-et kan avvike fra Designsystemets. Les typene, ikke Designsystemets
+  `NumberInput`, `Tabs`, `Tag`, `Chip` …). API-et kan avvike fra Designsystemets. Les typene, ikke Designsystemets
   eksempler.
 - **Uendrede Designsystemet-komponenter** (`Heading`, `Paragraph`, `Checkbox`, `ErrorSummary`, `Dialog` …).
   Designsystemets dokumentasjon gjelder.
@@ -67,6 +67,19 @@ Et kort der hele flaten er klikkbar, for eksempel for å åpne et `SideSheet` el
 - **`data-size`** er `sm` eller `md` (standard). Bruk `sm` i tette lister og skjemaer.
 - **Innhold i `children`** kan ha egne lenker og knapper. De ligger over kortet og virker hver for seg.
   Resten av kortet åpner kortets egen handling.
+
+## Chip
+
+Chip er for filtre: `Chip.Checkbox` og `Chip.Radio` for valg, `Chip.Removable` for et aktivt filter som kan
+fjernes, `Chip.Button` for en handling som «Tøm alle filtre». Ikke bruk chip til meny, navigasjon eller
+status.
+
+- **Bare kort tekst, helst ett eller to ord.** Ikke ikoner, tall eller `Badge` i chipen. Antall og status
+  vises med `Badge` ved siden av, en kategori som ikke kan velges med `Tag`.
+- **Valgt chip har tykkere tekst** enn en chip som ikke er valgt. `Chip.Checkbox` og `Chip.Radio` holder av
+  bredden for den tykke teksten, så chipen står stille når den velges. Det virker bare for tekst: et element
+  i chipen (eller `asChild`) får ikke holdt av bredden, og chipen flytter seg når den velges.
+- **Tekst og variabler kan blandes** (`Kategori: {navn}`).
 
 ## Farger
 

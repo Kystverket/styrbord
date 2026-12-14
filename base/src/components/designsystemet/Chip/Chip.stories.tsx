@@ -104,3 +104,22 @@ export const Button = {
     },
   },
 } satisfies StoryObj<typeof Chip.Button>;
+
+/**
+ * Valgt chip har tykkere tekst, men samme bredde: chipen holder av plassen. Tekst og variabler kan
+ * blandes (`Kategori: {navn}`). Ikoner, tall og `Badge` hører ikke hjemme i en chip.
+ */
+export const ValgtHolderBredden: Story = {
+  render: () => {
+    const kategorier = ['Fisk', 'Skalldyr', 'Tang'];
+    return (
+      <Surface horizontal gap={2}>
+        {kategorier.map((navn, i) => (
+          <Chip.Checkbox key={navn} name="kategori" value={navn} defaultChecked={i === 0}>
+            Kategori: {navn}
+          </Chip.Checkbox>
+        ))}
+      </Surface>
+    );
+  },
+};
