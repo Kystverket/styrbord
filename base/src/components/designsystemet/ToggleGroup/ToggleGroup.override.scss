@@ -1,0 +1,16 @@
+// Fokus på utsiden av valget, som på Button. Designsystemet tegner fokus på
+// innsiden (inset box-shadow og negativ outline-offset), fordi gruppa har
+// overflow-x: auto og ville klippet en ring på utsiden.
+:is(.ds-toggle-group, .ds-togglegroup) {
+  // Ellers klippes fokusringen. Konsekvens: en gruppe som er bredere enn
+  // plassen, får ikke lenger horisontal rulling.
+  overflow: visible;
+
+  :is(a:focus-visible, button:focus-visible, label:has(input:focus-visible)) {
+    box-shadow: var(--_ds--focus, var(--dsc-focus-boxShadow));
+    outline-offset: var(--_ds--focus, var(--ds-border-width-focus));
+    // Over nabovalgene, så ringen ikke havner under dem.
+    position: relative;
+    z-index: 1;
+  }
+}
