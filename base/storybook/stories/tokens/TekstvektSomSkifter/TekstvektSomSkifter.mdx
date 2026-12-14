@@ -5,54 +5,35 @@ import { TekstvektDemo } from './TekstvektDemo';
 
 # Tekstvekt som skifter
 
-Noen komponenter har tykkere tekst når de er valgt, aktive eller åpne. Tykk tekst er bredere enn tynn, så
-uten noe ekstra blir elementet bredere når vekten byttes, og alt ved siden av flytter seg. Styrbord holder av
-bredden for den tykke teksten på forhånd, slik at ingenting flytter seg.
+Noen komponenter får tykkere tekst når de er valgt. Tykk tekst er bredere, så komponenten ville vokst og
+skjøvet på naboene. Styrbord holder av plassen på forhånd.
 
 <TekstvektDemo />
 
 ## Regelen
 
-| Tilstand                                   | Vekt | Token                      |
-| ------------------------------------------ | ---- | -------------------------- |
-| Ikke valgt, på lys bakgrunn                | 300  | `--ds-font-weight-regular` |
-| Valgt eller aktiv, særlig på mørk bakgrunn | 500  | `--ds-font-weight-medium`  |
+| Tilstand                  | Vekt | Token                      |
+| ------------------------- | ---- | -------------------------- |
+| Ikke valgt, lys bakgrunn  | 300  | `--ds-font-weight-regular` |
+| Valgt, ofte mørk bakgrunn | 500  | `--ds-font-weight-medium`  |
 
-Tynn tekst er roligere på lys bakgrunn. På mørk bakgrunn blir tynn tekst lett for svak, så der brukes 500.
+**Hvorfor:** Museo Sans 300 er svært tynn og blir for svak lys på mørk bakgrunn. Byttes fonten eller
+brødtekstvekten, bør regelen vurderes på nytt. Kanskje holder det da å vise valgt med farge.
 
-### Regelen kommer av fonten
+## Brukes i
 
-Kystverkets font er Museo Sans, og vanlig brødtekst bruker den i 300 (`--ds-font-weight-regular`). Museo Sans
-300 er en svært tynn vekt. Den leses godt mørk på lys bakgrunn, men blir for svak lys på mørk bakgrunn. Hele
-regelen over, og dermed behovet for å holde av bredden, kommer av det.
-
-Byttes fonten, eller blir brødteksten en kraftigere vekt, er det ikke sikkert det trengs lenger. Med en font
-som leses godt i samme vekt på lys og mørk bakgrunn, kan valgt tilstand vises med farge alene, og teksten kan
-ha samme vekt hele tiden. Da trengs ikke grepet. Vurder regelen på nytt sammen med fontbyttet, ikke bare
-vektene.
-
-## Komponenter som bruker det
-
-| Komponent                     | Tynn (300) | Tykk (500)                                 |
-| ----------------------------- | ---------- | ------------------------------------------ |
-| `Chip.Checkbox`, `Chip.Radio` | Ikke valgt | Valgt (mørk bakgrunn)                      |
-| `Chip.Removable`              | –          | Alltid, siden den alltid har mørk bakgrunn |
+| Komponent                     | 300        | 500    |
+| ----------------------------- | ---------- | ------ |
+| `Chip.Checkbox`, `Chip.Radio` | Ikke valgt | Valgt  |
+| `Chip.Removable`              | –          | Alltid |
 
 ## Slik virker det
 
-Grepet er hentet fra GitHubs designsystem Primer. Teksten får en usynlig kopi av seg selv i den tykke vekten,
-med høyde 0. Kopien tar ikke plass i høyden og vises ikke, heller ikke for skjermlesere, men den gjør
-elementet like bredt som den tykke teksten. Når vekten byttes, er plassen der allerede.
+En usynlig kopi av teksten i 500, uten høyde, gjør komponenten like bred som den tykke teksten (grepet er
+fra Primer). Ulempen er litt luft etter tynn tekst, rundt 1 px for korte ord. Bare ren tekst får holdt av
+plass, så hold teksten kort og uten andre elementer.
 
-Prisen er at elementet er litt bredere enn teksten når den er tynn: det er litt luft etter teksten. For korte
-tekster er det rundt 1 px.
+## For utviklere
 
-Det virker bare for tekst. Står det et ikon eller et annet element i komponenten, holdes det ikke av plass til
-det, så komponenten flytter seg litt likevel. Derfor skal komponenter som bytter vekt bare ha kort tekst.
-
-## Ta det i bruk i en ny komponent
-
-For utviklere: pakk teksten med `reserveWeight` fra `src/components/shared/ReservedWeight/`, og bytt vekt i
-CSS for tilstanden. Den holder av plass til 500 som standard; en annen vekt settes med
-`--kyv-reserved-weight` på komponenten. Se `Chip.tsx` for et eksempel, og legg komponenten inn i tabellen
-over.
+Pakk teksten med `reserveWeight` fra `src/components/shared/ReservedWeight/` og bytt vekt i CSS. Annen vekt
+enn 500 settes med `--kyv-reserved-weight`. Se `Chip.tsx`, og legg komponenten inn i «Brukes i».

@@ -18,7 +18,7 @@ export const TekstvektDemo = () => (
     style={{ fontFamily: 'var(--ds-font-family)', marginBlock: 'var(--ds-size-6)' }}
   >
     <Surface gap={2}>
-      <Paragraph data-size="sm">Uten: chipene blir bredere når de velges, og naboene flytter seg</Paragraph>
+      <Paragraph data-size="sm">Uten: naboene flytter seg når en chip velges</Paragraph>
       <Surface horizontal gap={2}>
         {valg.map((navn) => (
           <DsChip.Checkbox key={navn} name="uten" value={navn}>
@@ -28,7 +28,7 @@ export const TekstvektDemo = () => (
       </Surface>
     </Surface>
     <Surface gap={2}>
-      <Paragraph data-size="sm">Med: bredden er holdt av, ingenting flytter seg</Paragraph>
+      <Paragraph data-size="sm">Med: ingenting flytter seg</Paragraph>
       <Surface horizontal gap={2}>
         {valg.map((navn) => (
           <Chip.Checkbox key={navn} name="med" value={navn}>
