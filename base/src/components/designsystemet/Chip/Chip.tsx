@@ -15,7 +15,7 @@ import { reserveWeight } from '../../shared/ReservedWeight/ReservedWeight';
  * endrer bredde når den velges. Button og Removable bytter aldri vekt, og er Designsystemets egne.
  */
 
-export const ChipCheckbox = forwardRef<HTMLLabelElement, ChipCheckboxProps>(function ChipCheckbox(
+export const ChipCheckbox = forwardRef<HTMLLabelElement, ChipCheckboxProps>(function StyrbordChipCheckbox(
   { asChild, children, ...props },
   ref,
 ) {
@@ -27,7 +27,7 @@ export const ChipCheckbox = forwardRef<HTMLLabelElement, ChipCheckboxProps>(func
 });
 ChipCheckbox.displayName = 'Chip.Checkbox';
 
-export const ChipRadio = forwardRef<HTMLLabelElement, ChipRadioProps>(function ChipRadio(
+export const ChipRadio = forwardRef<HTMLLabelElement, ChipRadioProps>(function StyrbordChipRadio(
   { asChild, children, ...props },
   ref,
 ) {
