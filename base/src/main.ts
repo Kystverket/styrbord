@@ -287,7 +287,7 @@ export type {
   ChipRadioProps,
   ChipRemovableProps,
 } from '@digdir/designsystemet-react';
-export { ChipCheckbox, ChipRadio, ChipRemovable, Chip, ChipButton } from '@digdir/designsystemet-react';
+export { ChipCheckbox, ChipRadio, ChipRemovable, Chip, ChipButton } from './components/designsystemet/Chip/Chip';
 
 export type { CheckboxProps } from '@digdir/designsystemet-react';
 export { Checkbox } from '@digdir/designsystemet-react';

@@ -9,7 +9,7 @@ const chipColors: ChipColor[] = [...styrbordSemanticColors, ...styrbordPaletteCo
 const meta = {
   title: 'Komponenter/Skjema/Chip',
   component: Chip.Radio,
-  tags: ['autodocs', 'ds'],
+  tags: ['autodocs', 'ds-override'],
   parameters: {
     customStyles: { display: 'flex', gap: 'var(--ds-size-2)' },
     docs: {
