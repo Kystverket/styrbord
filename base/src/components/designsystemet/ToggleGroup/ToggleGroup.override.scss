@@ -1,16 +1,9 @@
-// Fokus: valget med fokus legges over gruppa. Gruppas kantlinje er en outline
-// som ellers tegnes oppå valgene, og dekket 1 px av den blå fokusringen langs
-// ytterkanten, så den hvite delen så tykkest ut. Nå er det 3 px blå og 3 px
-// hvit, som på Button.
+// Tynnere hvit fokusring. Designsystemet tegner fokus på innsiden: 3 px blå
+// outline over en hvit inset-skygge på 6 px, så 3 px hvitt er synlig. Her er
+// skyggen 3 px + 2 px, så det hvite er 2 px.
 :is(.ds-toggle-group, .ds-togglegroup) :is(a:focus-visible, button:focus-visible, label:has(input:focus-visible)) {
-  position: relative;
-  z-index: 1;
-  // Begge ringene som inset-skygger, ytterst blå og innenfor hvit, 3 px hver.
-  // Outline med negativ offset ble tegnet tynnere enn skyggen.
   box-shadow: var(
     --_ds--focus,
-    inset 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-outer),
-    inset 0 0 0 calc(var(--ds-border-width-focus) * 2) var(--ds-color-focus-inner)
+    inset 0 0 0 calc(var(--ds-border-width-focus) + var(--ds-border-width-default) * 2) var(--ds-color-focus-inner)
   );
-  outline: none;
 }
