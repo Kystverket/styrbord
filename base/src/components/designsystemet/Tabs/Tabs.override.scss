@@ -2,13 +2,54 @@
 :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) button,
 :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > [role='tab'],
 :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > u-tab {
-  font-weight: 500;
-  padding-inline: 0;
-  gap: 7px;
+  font-weight: 300;
+  color: var(--ds-color-primary-text-default);
+  // Padding under løfter teksten for luft til streken. Endres sammen med ::before.
+  padding: 0 var(--ds-size-3) calc(var(--ds-size-1) * 2);
+  gap: var(--ds-size-2);
 }
 
-:is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) button {
-  padding-block: 9px;
+// Hover og fokus tegnes på ::before, så de får samme form.
+:is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > :is([role='tab'], u-tab) {
+  isolation: isolate; // så flaten (z-index -1) havner bak teksten, ikke bak lista
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    // Løftet like mye som teksten (padding over).
+    inset-block: calc(var(--ds-size-3) / 2 - var(--ds-size-1)) calc(var(--ds-size-3) / 2 + var(--ds-size-1));
+    inset-inline: 0;
+    border-radius: var(--ds-border-radius-md);
+    transition: background-color 0.12s ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover::before {
+      background-color: var(--ds-color-neutral-surface-tinted);
+    }
+  }
+
+  &:active::before {
+    background-color: var(--ds-color-neutral-surface-hover);
+  }
+
+  &:focus-visible {
+    box-shadow: none;
+    outline: none;
+  }
+
+  &:focus-visible::before {
+    box-shadow: var(--dsc-focus-boxShadow-middle);
+    outline: var(--dsc-focus-outline);
+    outline-offset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > :is([role='tab'], u-tab)::before {
+    transition: none;
+  }
 }
 
 // Aktiv tab - tekstfarge på den valgte taben
@@ -16,7 +57,40 @@
   :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > [role='tab'][aria-selected='true'],
   :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > u-tab[aria-selected='true']
 ) {
+  font-weight: 500;
   color: var(--ds-color-primary-text-default);
+}
+
+// Ikoner
+:is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > :is([role='tab'], u-tab) {
+  &:not([aria-selected='true']) .material-symbols-outlined {
+    color: var(--ds-color-primary-text-subtle);
+  }
+
+  // Må settes på Icons ytre boks, ikke på selve ikonet, ellers blir boksen for høy.
+  :has(> .material-symbols-outlined) {
+    --icon-size: var(--ds-font-size-5);
+    --icon-font-size: var(--ds-font-size-5);
+  }
+
+  // Ikonfonten har bare vekt 400; kanten gjør ikonet like kraftig som teksten i 500.
+  &[aria-selected='true'] .material-symbols-outlined {
+    -webkit-text-stroke: 0.2px currentColor;
+  }
+
+  // Holder av bredden for 500 med en usynlig kopi av teksten. Spannet lages i Tabs.tsx.
+  [data-label] {
+    display: inline-flex;
+    flex-direction: column;
+
+    &::before {
+      content: attr(data-label);
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      font-weight: 500;
+    }
+  }
 }
 
 // Aktiv tab - understreken (::after) på den valgte taben
@@ -28,17 +102,20 @@
   transform: translateY(1px);
 }
 
-// Hover på inaktiv tab - viser en understrek ved hover
+// Hover på inaktiv tab - ingen understrek; hover vises som flaten over (::before)
 :is(
   :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > [role='tab']:hover:not([aria-selected='true']),
   :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > u-tab:hover:not([aria-selected='true'])
 ):after {
-  background: var(--ds-color-neutral-border-subtle);
-  transform: translateY(1px);
+  background: none;
 }
 
 // Tab-listen (container) - tillater overflow slik at understrek ikke klippes
 :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) {
   overflow: initial !important;
-  gap: var(--ds-size-6);
+  // Plass til fokusringen mellom tabene.
+  gap: var(--ds-size-2);
+  // Like høy som en knapp i samme størrelse.
+  box-sizing: border-box;
+  min-height: var(--ds-size-12);
 }
