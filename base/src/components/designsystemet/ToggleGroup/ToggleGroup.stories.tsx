@@ -27,8 +27,7 @@ export default {
       },
       customizations: [
         '- **Dempet standard.** Styrbord bruker `data-color="neutral"` og `variant="secondary"` når du ikke',
-        '  setter dem, ikke Designsystemets `primary`. Valgt alternativ får hvit bakgrunn med kantlinje på en lys',
-        '  grå gruppe, i stedet for fylt primærfarge. En ToggleGroup står ofte sammen med andre komponenter, for',
+        '  setter dem, ikke Designsystemets `primary`. En ToggleGroup står ofte sammen med andre komponenter, for',
         '  eksempel over en liste eller et kart, og skal ikke konkurrere med hovedhandlingen.',
         '- **Sterkere variant ved behov.** Sett `variant="primary"` eller en annen `data-color` når valget er det',
         '  viktigste i visningen.',
