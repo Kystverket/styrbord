@@ -17,6 +17,12 @@
     --icon-size: var(--ds-font-size-5);
     --icon-font-size: var(--ds-font-size-5);
   }
+
+  // Icon-only: .textContent is the span Button.tsx wraps text in.
+  &:not(:has(.textContent)) :has(> :global(.material-symbols-outlined)) {
+    --icon-size: var(--ds-font-size-6);
+    --icon-font-size: var(--ds-font-size-6);
+  }
 }
 
 .textContent {
