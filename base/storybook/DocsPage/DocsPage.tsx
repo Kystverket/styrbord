@@ -89,7 +89,7 @@ const DocsPage = () => {
   const [lead, guide] = examplesFirst ? splitLead(description) : [description, undefined];
 
   // `docs.customizations` (markdown): what Styrbord has changed in a Designsystemet component, especially how it
-  // looks. Its own section after the intro, so the difference isn't buried in the description.
+  // looks. Its own section after the examples, so the page still opens on what the component looks like.
   const customizations: unknown = parameters.docs?.customizations;
 
   // The intro's own headings go in the table of contents under "Beskrivelse". Read from the page once it has
@@ -110,8 +110,8 @@ const DocsPage = () => {
 
   const toc: TocEntry[] = [
     { id: 'docs-beskrivelse', label: 'Beskrivelse', children: introHeadings },
-    ...(typeof customizations === 'string' ? [{ id: 'docs-tilpasset', label: 'Tilpasset fra Designsystemet' }] : []),
     ...(story ? [{ id: 'docs-eksempler', label: stories.length > 1 ? 'Eksempler' : 'Eksempel' }] : []),
+    ...(typeof customizations === 'string' ? [{ id: 'docs-tilpasset', label: 'Tilpasset fra Designsystemet' }] : []),
     ...guideHeadings,
     ...(preparedMeta.component ? [{ id: 'docs-props', label: 'Props' }] : []),
   ];
@@ -148,15 +148,6 @@ const DocsPage = () => {
               )}
             </div>
           </header>
-
-          {typeof customizations === 'string' && (
-            <section id="docs-tilpasset" className={classes.section}>
-              <Heading level={2} data-size="md">
-                Tilpasset fra Designsystemet
-              </Heading>
-              <DocsMarkdown>{customizations}</DocsMarkdown>
-            </section>
-          )}
 
           {story && (
             <section id="docs-eksempler" className={classes.section}>
@@ -255,6 +246,15 @@ const DocsPage = () => {
                   onReady={() => requestAnimationFrame(() => setHeld(undefined))}
                 />
               </div>
+            </section>
+          )}
+
+          {typeof customizations === 'string' && (
+            <section id="docs-tilpasset" className={classes.section}>
+              <Heading level={2} data-size="md">
+                Tilpasset fra Designsystemet
+              </Heading>
+              <DocsMarkdown>{customizations}</DocsMarkdown>
             </section>
           )}
 
