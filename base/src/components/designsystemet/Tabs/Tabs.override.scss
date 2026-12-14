@@ -11,6 +11,15 @@
   padding-block: 9px;
 }
 
+// Fokus på utsiden av taben. Designsystemet tegner fokus på innsiden (inset
+// box-shadow og negativ outline-offset), fordi tabene deres har padding på
+// sidene. Her er padding-inline 0, så fokusringen la seg oppå teksten.
+// Samme fokus som andre elementer: indre ring som box-shadow, ytre som outline.
+:is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > :is([role='tab'], u-tab):focus-visible {
+  box-shadow: var(--_ds--focus, var(--dsc-focus-boxShadow));
+  outline-offset: var(--_ds--focus, var(--ds-border-width-focus));
+}
+
 // Aktiv tab - tekstfarge på den valgte taben
 :is(
   :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > [role='tab'][aria-selected='true'],
