@@ -20,6 +20,17 @@ bredden for den tykke teksten på forhånd, slik at ingenting flytter seg.
 
 Tynn tekst er roligere på lys bakgrunn. På mørk bakgrunn blir tynn tekst lett for svak, så der brukes 500.
 
+### Regelen kommer av fonten
+
+Kystverkets font er Museo Sans, og vanlig brødtekst bruker den i 300 (`--ds-font-weight-regular`). Museo Sans
+300 er en svært tynn vekt. Den leses godt mørk på lys bakgrunn, men blir for svak lys på mørk bakgrunn. Hele
+regelen over, og dermed behovet for å holde av bredden, kommer av det.
+
+Byttes fonten, eller blir brødteksten en kraftigere vekt, er det ikke sikkert det trengs lenger. Med en font
+som leses godt i samme vekt på lys og mørk bakgrunn, kan valgt tilstand vises med farge alene, og teksten kan
+ha samme vekt hele tiden. Da trengs ikke grepet. Vurder regelen på nytt sammen med fontbyttet, ikke bare
+vektene.
+
 ## Komponenter som bruker det
 
 | Komponent                     | Tynn (300) | Tykk (500)                                 |
