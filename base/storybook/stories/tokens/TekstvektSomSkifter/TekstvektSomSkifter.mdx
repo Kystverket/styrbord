@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TekstvektDemo } from './TekstvektDemo';
+
+<Meta title="Grunnleggende/Typografi/Tekstvekt som skifter" />
+
+# Tekstvekt som skifter
+
+Noen komponenter har tykkere tekst når de er valgt, aktive eller åpne. Tykk tekst er bredere enn tynn, så
+uten noe ekstra blir elementet bredere når vekten byttes, og alt ved siden av flytter seg. Styrbord holder av
+bredden for den tykke teksten på forhånd, slik at ingenting flytter seg.
+
+<TekstvektDemo />
+
+## Regelen
+
+| Tilstand                                   | Vekt | Token                      |
+| ------------------------------------------ | ---- | -------------------------- |
+| Ikke valgt, på lys bakgrunn                | 300  | `--ds-font-weight-regular` |
+| Valgt eller aktiv, særlig på mørk bakgrunn | 500  | `--ds-font-weight-medium`  |
+
+Tynn tekst er roligere på lys bakgrunn. På mørk bakgrunn blir tynn tekst lett for svak, så der brukes 500.
+
+## Komponenter som bruker det
+
+| Komponent                     | Tynn (300) | Tykk (500)                                 |
+| ----------------------------- | ---------- | ------------------------------------------ |
+| `Chip.Checkbox`, `Chip.Radio` | Ikke valgt | Valgt (mørk bakgrunn)                      |
+| `Chip.Removable`              | –          | Alltid, siden den alltid har mørk bakgrunn |
+
+## Slik virker det
+
+Grepet er hentet fra GitHubs designsystem Primer. Teksten får en usynlig kopi av seg selv i den tykke vekten,
+med høyde 0. Kopien tar ikke plass i høyden og vises ikke, heller ikke for skjermlesere, men den gjør
+elementet like bredt som den tykke teksten. Når vekten byttes, er plassen der allerede.
+
+Prisen er at elementet er litt bredere enn teksten når den er tynn: det er litt luft etter teksten. For korte
+tekster er det rundt 1 px.
+
+Det virker bare for tekst. Står det et ikon eller et annet element i komponenten, holdes det ikke av plass til
+det, så komponenten flytter seg litt likevel. Derfor skal komponenter som bytter vekt bare ha kort tekst.
+
+## Ta det i bruk i en ny komponent
+
+For utviklere: pakk teksten med `reserveWeight` fra `src/components/shared/ReservedWeight/`, og bytt vekt i
+CSS for tilstanden. Den holder av plass til 500 som standard; en annen vekt settes med
+`--kyv-reserved-weight` på komponenten. Se `Chip.tsx` for et eksempel, og legg komponenten inn i tabellen
+over.
