@@ -11,6 +11,12 @@
   :global(.material-symbols-outlined) {
     font-weight: 400;
   }
+
+  // Must be set on Icon's outer box, not the icon itself, or the box gets too tall (same as Tabs).
+  :has(> :global(.material-symbols-outlined)) {
+    --icon-size: var(--ds-font-size-5);
+    --icon-font-size: var(--ds-font-size-5);
+  }
 }
 
 .textContent {

@@ -43,6 +43,12 @@ export const Sammenligning: StoryFn = () => (
             <Icon material="edit" />
             Rediger
           </Button>
+          <Button variant="outline" size={size} aria-label="Slett">
+            <Icon material="delete" />
+          </Button>
+          <Button variant="ghost" size={size} aria-label="Flere valg">
+            <Icon material="more_vert" />
+          </Button>
         </div>
         <div style={{ display: 'flex', gap: 'var(--ds-size-2)', flexWrap: 'wrap' }}>
           <Tag icon="check_circle">Godkjent</Tag>
