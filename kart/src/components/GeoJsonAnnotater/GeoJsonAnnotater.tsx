@@ -64,11 +64,9 @@ export const GeoJsonAnnotater = ({
               #{number}
             </span>
             <Surface grow>
-              {/* The label is visually hidden by the CSS module; base's
-                  TextInput has no prop for that yet (#471). */}
               <TextInput
                 id={getId("features", index, "properties", annotation.name)}
-                className={styles.field}
+                hideLabel
                 label={
                   annotation.label
                     ? t("annotations.fieldLabel", {
