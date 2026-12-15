@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.24.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.23.0...styrbord-v2.24.0) (2026-12-15)
+
+
+### Features
+
+* **base:** radiokort for enkeltvalg med ikon og tekst ([#477](https://github.com/Kystverket/styrbord/issues/477)) ([29fe674](https://github.com/Kystverket/styrbord/commit/29fe6748257238950c91e8c5c304905235b464b9))
+* **base:** ToggleGroup er neutral og secondary som standard ([#487](https://github.com/Kystverket/styrbord/issues/487)) ([3204aee](https://github.com/Kystverket/styrbord/commit/3204aeed16d5de8a3bba89ccfd296ad58fd96799))
+
+
+### Bug Fixes
+
+* **base:** checkbox, radio og switch står midt på labelen på data-size="sm" ([#485](https://github.com/Kystverket/styrbord/issues/485)) ([b710aeb](https://github.com/Kystverket/styrbord/commit/b710aeb5b5e385b4a5e1d9ed2242161da0f13f97))
+* **base:** Stepper og FileUploader sier tilstand og filnavn til skjermlesere ([#475](https://github.com/Kystverket/styrbord/issues/475)) ([df61fc1](https://github.com/Kystverket/styrbord/commit/df61fc146792d5feae12355d0db582f267f4b03c))
+
 ## [2.23.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.22.1...styrbord-v2.23.0) (2026-12-15)
 
 
