@@ -63,6 +63,25 @@ i `BorderedRadioGroup`. Lag ikke dette selv med knapper.
 - Hold `label` kort. `description` på et alternativ leses opp som en del av navnet.
 - Bruk kortene for få alternativer (2–5). Uten ikon gir `BorderedRadioGroup` det samme med mindre plass.
 
+### Felt uten synlig ledetekst
+
+Et felt skal alltid ha et tilgjengelig navn. Når ledeteksten står et annet sted på skjermen, for eksempel i
+kolonneoverskriften i en tabell eller på første rad i en liste med like rader, gi feltet likevel `label` og sett
+`hideLabel`. Labelen skjules visuelt, men leses opp og er koblet til feltet. Lag ikke egen `<label>` utenfor
+feltet, og skjul ikke Styrbords label med egen CSS.
+
+```tsx
+<NumberInput label={`Kostnad, ${rad.navn}`} hideLabel value={rad.kostnad} onChange={...} />
+```
+
+`hideLabel` finnes på `TextInput`, `NumberInput`, `TextArea`, `Select`, `Suggestion`, `Datepicker`, `TimePicker`
+og `DateTimePicker`. `TextInput`, `NumberInput` og `TextArea` tar også `aria-label`, `aria-labelledby` og
+`aria-describedby`, som sendes til `<input>`. Bruk dem når navnet eller beskrivelsen allerede står i et annet
+element med id; `aria-describedby` slås sammen med koblingene feltet selv lager til beskrivelse og feilmelding.
+Foretrekk `label` med `hideLabel` framfor `aria-label`: da kommer «Valgfritt» fra `optional` med i navnet.
+
+## Spør om minst mulig
+
 - Spør bare om det tjenesten faktisk trenger. Da blir det sjelden valgfrie felt.
 - Ikke for mange spørsmål på én side, og spørsmålene på samme side hører sammen.
 - Gi brukeren det hen trenger å vite **før** hen begynner, ikke bak et spørsmålstegn.
@@ -79,8 +98,8 @@ i `BorderedRadioGroup`. Lag ikke dette selv med knapper.
   retningslinje og avviker fra Designsystemets mønster, som merker hvert felt.
 - Merk ikke påkrevde felt: ingen stjerne, «Obligatorisk», «Påkrevd» eller «Må fylles ut».
 
-I Styrbord gir `optional` merket «Valgfritt». Bruk ikke `required` til å merke felt: `required={true}` gir en
-stjerne, og en tekst gir et merke på hvert påkrevde felt.
+I Styrbord gir `optional` merket «Valgfritt» og `required` merket «Må fylles ut». Etter retningslinjen over
+bruker du bare `optional`: `required` merker hvert påkrevde felt.
 
 ## Feilmeldinger
 

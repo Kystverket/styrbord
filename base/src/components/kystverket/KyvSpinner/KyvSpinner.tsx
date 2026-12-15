@@ -1,4 +1,4 @@
-import { useId, useSyncExternalStore, type ReactElement } from 'react';
+import { useId, useLayoutEffect, useState, type ReactElement } from 'react';
 import { useTranslation } from '~/translations';
 import classes from './KyvSpinner.module.css';
 import {
@@ -280,18 +280,17 @@ const OutlineArt = ({ id, season }: { id: string; season?: KyvSpinnerSeason }): 
   );
 };
 
-const noopSubscribe = () => () => {};
-
 /**
- * Datoen leses i nettleseren, ikke på serveren: tidssonen kan være en annen der, og ved
- * hydrering brukes server-verdien (ingen pynt) før klienten tar over.
+ * Datoen leses i nettleseren, ikke på serveren: tidssonen kan være en annen der. Første render
+ * er uten pynt, slik serveren også rendrer, så hydreringen stemmer. Datoen settes i
+ * useLayoutEffect, som kjører før nettleseren tegner, så React tegner aldri feil utgave først.
+ * HTML fra serveren vises likevel uten pynt til JavaScript har lastet.
  */
 const useSeason = (season: KyvSpinnerProps['season']): KyvSpinnerSeason | undefined => {
-  const autoSeason = useSyncExternalStore(
-    noopSubscribe,
-    () => (season === 'auto' ? seasonForDate(new Date()) : undefined),
-    () => undefined,
-  );
+  const [autoSeason, setAutoSeason] = useState<KyvSpinnerSeason | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (season === 'auto') setAutoSeason(seasonForDate(new Date()));
+  }, [season]);
   if (season === 'auto') return autoSeason;
   return season === 'none' ? undefined : season;
 };
