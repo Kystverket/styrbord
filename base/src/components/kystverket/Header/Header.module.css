@@ -65,6 +65,21 @@
     }
   }
 
+  /*
+   * Actions an app puts in `slots` are often Designsystemet's tertiary button (a language picker made
+   * with DropdownTrigger, for instance). Upstream that has text-subtle and wider spacing, so it stood
+   * out from the links next to it. Give it the look of .mainLinkButton. Styrbord's ghost Button
+   * already has text-default and sets its own spacing. Selected states keep their upstream colours.
+   */
+  .headerContainer
+    :global(
+      .ds-button[data-variant='tertiary']:not([aria-current='true'], [aria-checked='true'], :has(input:checked))
+    ) {
+    --dsc-button-color: var(--ds-color-text-default);
+    --dsc-button-gap: var(--ds-size-1);
+    --dsc-button-padding: var(--ds-size-3) var(--ds-size-4);
+  }
+
   @container header (width < 64rem) {
     .smallScreenHide {
       display: none;
