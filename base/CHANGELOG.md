@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.24.1](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.0...styrbord-v2.24.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **base:** FileUploader reports finished uploads to the latest onChange and files ([#494](https://github.com/Kystverket/styrbord/issues/494)) ([2f92d2f](https://github.com/Kystverket/styrbord/commit/2f92d2ff9dab5f53df66b151f103e98102985e98))
+
 ## [2.24.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.23.0...styrbord-v2.24.0) (2026-12-15)
 
 
