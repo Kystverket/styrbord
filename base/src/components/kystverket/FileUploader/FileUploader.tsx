@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode, useContext, useEffect, useId, useRef, useState } from 'react';
+import { ReactNode, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Exif, ExtraFileInfo, FileInfo, FileUploaderAction, FileUploaderFileAction } from './FileUploader.types';
 import { Field, Label, Spinner, ValidationMessage } from '@digdir/designsystemet-react';
 import classes from './FileUploader.module.css';
@@ -189,6 +189,22 @@ export const FileUploader = ({
     void fetchPreviewFiles();
   }, [allowFilePreview, files, fileRetrieverContext]);
 
+  // An upload finishes long after the file was picked. By then the parent has re-rendered with new
+  // data and a new onChange, so the upload must report to those, not to the ones it started with:
+  // an app whose onChange rebuilds the whole form would otherwise overwrite what the user typed
+  // while the file uploaded. latestFiles is also set on each call, so two uploads finishing before
+  // the parent re-renders don't overwrite each other.
+  const latestFiles = useRef(files);
+  const latestOnChange = useRef(onChange);
+  useLayoutEffect(() => {
+    latestFiles.current = files;
+    latestOnChange.current = onChange;
+  });
+  const reportChange = (newFiles: FileInfo[]) => {
+    latestFiles.current = newFiles;
+    latestOnChange.current(newFiles);
+  };
+
   const onUploadFile = (uploadedFiles: File[]) => {
     Promise.all(
       uploadedFiles.map<Promise<FileAndExif>>(async (file) => {
@@ -200,7 +216,7 @@ export const FileUploader = ({
         }
       }),
     ).then((filesWithExif) => {
-      onFilesChanged(filesWithExif, files, fileUploaderContext.uploadFile, onChange, t, {
+      onFilesChanged(filesWithExif, () => latestFiles.current, fileUploaderContext.uploadFile, reportChange, t, {
         allowedFileTypes: allowedFileTypes,
         maxFiles: maxFiles,
         maxSizeInBytes: maxSizeInBytes,
