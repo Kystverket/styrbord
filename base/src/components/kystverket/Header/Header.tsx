@@ -36,6 +36,7 @@ export interface HeaderProps {
     variant?: LogoVariant;
     product?: string;
   };
+  /** Applikasjonene brukeren kan bytte mellom. Applikasjonsvelgeren vises bare når det er mer enn én. */
   applications?: HeaderApplication[];
   links?: HeaderLinkItem[];
   profile?: HeaderProfile;

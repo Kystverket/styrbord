@@ -21,12 +21,11 @@ const LabelContent = ({ text, loading = false, optional = false, required = fals
     <span>
       {text}
       {loading && <Spinner aria-label="spinning" data-size="xs" className={style.loading} />}
-      {required && requiredText && (
+      {required && (
         <Tag data-size="sm" className={`${style.spacing} ${style.tag}`} data-color="warning">
-          {requiredText}
+          {requiredText ?? t('labelContent.required')}
         </Tag>
       )}
-      {required && !requiredText && <span className={style.requiredStar}>*</span>}
       {optional && (
         <Tag data-size="sm" className={`${style.spacing} ${style.tag}`}>
           {optionalText ?? t('labelContent.optional')}

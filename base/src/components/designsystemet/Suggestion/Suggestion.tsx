@@ -6,20 +6,34 @@ import {
   ValidationMessage,
 } from '@digdir/designsystemet-react';
 import { LabelContent } from '~/main';
+import { hideLabelClass } from '~/utils/input/input';
 
 export type SuggestionProps = {
   label?: string;
+  /** Skjuler labelen visuelt. Den leses fortsatt opp av skjermlesere og er koblet til feltet. */
+  hideLabel?: boolean;
   required?: boolean | string;
   optional?: boolean | string;
   error?: string;
 } & DsSuggestionProps;
 
-function SuggestionRoot({ children, label, className, required, optional, error, ...props }: SuggestionProps) {
+function SuggestionRoot({
+  children,
+  label,
+  hideLabel,
+  className,
+  required,
+  optional,
+  error,
+  ...props
+}: SuggestionProps) {
   return (
-    <Field className={className}>
-      <Label>
-        <LabelContent text={label} required={required} optional={optional} />
-      </Label>
+    <Field className={[className, hideLabelClass(hideLabel)].filter(Boolean).join(' ') || undefined}>
+      {label && (
+        <Label>
+          <LabelContent text={label} required={required} optional={optional} />
+        </Label>
+      )}
       <DsSuggestion {...props}>
         {children}
         <DsSuggestion.Toggle />

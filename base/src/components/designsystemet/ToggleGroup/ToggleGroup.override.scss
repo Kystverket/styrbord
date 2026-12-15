@@ -1,0 +1,9 @@
+// Tynnere hvit fokusring. Designsystemet tegner fokus på innsiden: 3 px blå
+// outline over en hvit inset-skygge på 6 px, så 3 px hvitt er synlig. Her er
+// skyggen 3 px + 2 px, så det hvite er 2 px.
+:is(.ds-toggle-group, .ds-togglegroup) :is(a:focus-visible, button:focus-visible, label:has(input:focus-visible)) {
+  box-shadow: var(
+    --_ds--focus,
+    inset 0 0 0 calc(var(--ds-border-width-focus) + var(--ds-border-width-default) * 2) var(--ds-color-focus-inner)
+  );
+}

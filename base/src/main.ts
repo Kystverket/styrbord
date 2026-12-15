@@ -107,6 +107,13 @@ export type { BorderedToggleGroupProps } from './components/kystverket/BorderedT
 export { default as BorderedRadioGroup } from './components/kystverket/BorderedRadioGroup/borderedRadioGroup';
 export type { BorderedRadioGroupProps } from './components/kystverket/BorderedRadioGroup/borderedRadioGroup';
 
+export { default as RadioCardGroup } from './components/kystverket/RadioCardGroup/RadioCardGroup';
+export type {
+  RadioCardGroupProps,
+  RadioCardOption,
+  RadioCardValue,
+} from './components/kystverket/RadioCardGroup/RadioCardGroup.types';
+
 export { Summary } from './components/kystverket/Summary/summary';
 export type { SummaryProps, SummaryRowProps } from './components/kystverket/Summary/summary.types';
 

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TextInput, TextInputProps } from './TextInput';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
-import { Surface } from '~/main';
+import { Surface, Table } from '~/main';
 
 const meta = {
   title: 'Komponenter/Skjema/TextInput',
@@ -106,6 +106,41 @@ export const LabelSizes: Story = {
       <TextInput {...args} label="Read only" readOnly />
       <TextInput {...args} label="Disabled" disabled />
     </Surface>
+  ),
+  args: {
+    ...defaultArgs,
+    description: undefined,
+  },
+};
+
+/**
+ * `hideLabel` skjuler labelen visuelt, men den leses fortsatt opp og er koblet til feltet. Bruk det når
+ * ledeteksten står et annet sted, her i kolonneoverskriften. Gi hver rad en label som skiller den fra de andre.
+ */
+export const HideLabel: Story = {
+  render: (args) => (
+    <Table>
+      <Table.Head>
+        <Table.Row>
+          <Table.HeaderCell>Eiendom</Table.HeaderCell>
+          <Table.HeaderCell>Gårdsnummer</Table.HeaderCell>
+          <Table.HeaderCell>Bruksnummer</Table.HeaderCell>
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
+        {['Kaia', 'Moloen'].map((eiendom) => (
+          <Table.Row key={eiendom}>
+            <Table.Cell>{eiendom}</Table.Cell>
+            <Table.Cell>
+              <TextInput {...args} label={`Gårdsnummer, ${eiendom}`} hideLabel inputMode="numeric" />
+            </Table.Cell>
+            <Table.Cell>
+              <TextInput {...args} label={`Bruksnummer, ${eiendom}`} hideLabel inputMode="numeric" />
+            </Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
   ),
   args: {
     ...defaultArgs,
