@@ -30,6 +30,24 @@ virker ikke:
 Bruk én `filled`-knapp for hovedhandlingen i en visning, og `outline` eller `ghost` for resten. Plassering,
 rekkefølge og tekst: se [knapper.md](knapper.md).
 
+## Tabs
+
+Bruk `Tabs`, `Tabs.List`, `Tabs.Tab` og `Tabs.Panel` fra Styrbord. Valgt tab skilles fra de andre med
+tykkere tekst (500 mot 300) og strek under. Alle tabs har tekst i primærfarge. Ikonene er lysere når taben ikke er valgt. Styrbord holder av bredden for den tykke teksten,
+så tabene står stille når en annen velges. Det virker når teksten er en streng rett i `Tabs.Tab`:
+
+```tsx
+<Tabs.Tab value="saker">
+  <Icon material="description" />
+  Saker
+</Tabs.Tab>
+```
+
+Tekst pakket inn i et eget element (`<span>Saker</span>`) virker også, men da kan tabene flytte seg en
+piksel eller to. Det samme gjelder `TabsTab`, som er Designsystemets uendrede komponent.
+
+Ikoner i en tab er ett hakk mindre enn vanlige ikoner (16/18/20px for `sm`/`md`/`lg`).
+
 ## Layout: Surface
 
 `Surface` er en flex-boks med avstand, farge, kantlinje og bredde som props. Ingenting er satt før du ber om

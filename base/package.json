@@ -39,7 +39,7 @@
   "license": "ISC",
   "dependencies": {
     "@digdir/designsystemet-css": "~1.24.0",
-    "@material-symbols/font-400": "^0.45.9"
+    "@fontsource-variable/material-symbols-outlined": "^5.3.13"
   },
   "peerDependencies": {
     "@digdir/designsystemet-react": "~1.24.0",
