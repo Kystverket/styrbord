@@ -155,12 +155,13 @@ export function GeoJsonEditor({
     if (!map || !mapReady || disabled || !onCoordinateClickRef.current) return;
 
     const handleClick = (e: maplibregl.MapMouseEvent) => {
-      // Suppress during active drawing (point/linestring/polygon/directional-point placement).
+      // Suppress during active drawing (point/linestring/polygon/rectangle/directional-point placement).
       const mode = activeModeRef.current;
       if (
         mode === "point" ||
         mode === "linestring" ||
         mode === "polygon" ||
+        mode === "rectangle" ||
         mode === "directional-point"
       )
         return;
@@ -773,6 +774,7 @@ export function GeoJsonEditor({
         mode === "point" ||
         mode === "linestring" ||
         mode === "polygon" ||
+        mode === "rectangle" ||
         mode === "directional-point"
       ) {
         if (prevHoveredId !== null) {
@@ -900,6 +902,7 @@ export function GeoJsonEditor({
               combinedMode === "point" ||
               combinedMode === "linestring" ||
               combinedMode === "polygon" ||
+              combinedMode === "rectangle" ||
               combinedMode === "directional-point"
                 ? showCenterAction
                 : false
