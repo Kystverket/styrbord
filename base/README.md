@@ -16,6 +16,12 @@ Alle komponentene og typene i Designsystemet er tilgjengelig i Styrbord med føl
 
 ## Endringer som kan skape visuell endring
 
+### 2026-12-15
+
+`ToggleGroup` bruker nå `data-color="neutral"` og `variant="secondary"` som standard, ikke Designsystemets `primary`.
+Uten disse propsene blir den dempet: grå bakgrunn, og det valgte alternativet får hvit bakgrunn med kantlinje. Vil du ha
+det gamle utseendet, sett `variant="primary" data-color="primary"`.
+
 ### 2026-12-04
 
 `KyvSpinner` bytter automatisk til en høytidsutgave av fyret etter dagens dato: Lucia (13. desember), jul (1. desember–6. januar),

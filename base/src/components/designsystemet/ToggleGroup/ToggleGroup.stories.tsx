@@ -6,7 +6,7 @@ import { useState } from 'react';
 export default {
   title: 'Komponenter/Skjema/ToggleGroup',
   component: ToggleGroup,
-  tags: ['autodocs', 'ds'],
+  tags: ['autodocs', 'ds-override'],
   decorators: [
     (Story) => (
       /* 80vw since storybook has padding, and does not stop elements from overflowing the x-axis */
@@ -18,9 +18,21 @@ export default {
   parameters: {
     docs: {
       description: {
-        component:
+        component: [
+          'Toggle group samler relaterte alternativer. Komponenten består av en gruppe knapper som henger',
+          'sammen, der bare én knapp kan velges om gangen.',
+          '',
           '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/toggle-group/overview)',
+        ].join('\n'),
       },
+      customizations: [
+        '- **Dempet standard.** Styrbord bruker `data-color="neutral"` og `variant="secondary"` når du ikke',
+        '  setter dem, ikke Designsystemets `primary`. En ToggleGroup står ofte sammen med andre komponenter, for',
+        '  eksempel over en liste eller et kart, og skal ikke konkurrere med hovedhandlingen.',
+        '- **Sterkere variant ved behov.** Sett `variant="primary"` eller en annen `data-color` når valget er det',
+        '  viktigste i visningen.',
+        '- Props og `ToggleGroup.Item` er ellers som i Designsystemet.',
+      ].join('\n'),
     },
   },
 } as Meta;
@@ -45,8 +57,8 @@ export const Variants: StoryFn<typeof ToggleGroup> = () => {
   return (
     <Surface gap={6}>
       <Surface>
-        <Paragraph>Primary / Main</Paragraph>
-        <ToggleGroup defaultValue="btn1">
+        <Paragraph>Primary / Primary</Paragraph>
+        <ToggleGroup defaultValue="btn1" variant="primary" data-color="primary">
           <ToggleGroup.Item value="btn1">Button</ToggleGroup.Item>
           <ToggleGroup.Item value="btn2">Button</ToggleGroup.Item>
           <ToggleGroup.Item value="btn3">Button</ToggleGroup.Item>
@@ -55,7 +67,7 @@ export const Variants: StoryFn<typeof ToggleGroup> = () => {
       </Surface>
       <Surface>
         <Paragraph>Primary / Neutral</Paragraph>
-        <ToggleGroup defaultValue="btn1" data-color="neutral">
+        <ToggleGroup defaultValue="btn1" variant="primary" data-color="neutral">
           <ToggleGroup.Item value="btn1">Button</ToggleGroup.Item>
           <ToggleGroup.Item value="btn2">Button</ToggleGroup.Item>
           <ToggleGroup.Item value="btn3">Button</ToggleGroup.Item>
@@ -63,8 +75,8 @@ export const Variants: StoryFn<typeof ToggleGroup> = () => {
         </ToggleGroup>
       </Surface>
       <Surface>
-        <Paragraph>Secondary / Main</Paragraph>
-        <ToggleGroup defaultValue="btn1" variant="secondary">
+        <Paragraph>Secondary / Primary</Paragraph>
+        <ToggleGroup defaultValue="btn1" variant="secondary" data-color="primary">
           <ToggleGroup.Item value="btn1">Button</ToggleGroup.Item>
           <ToggleGroup.Item value="btn2">Button</ToggleGroup.Item>
           <ToggleGroup.Item value="btn3">Button</ToggleGroup.Item>
@@ -72,7 +84,7 @@ export const Variants: StoryFn<typeof ToggleGroup> = () => {
         </ToggleGroup>
       </Surface>
       <Surface>
-        <Paragraph>Secondary / Neutral</Paragraph>
+        <Paragraph>Secondary / Neutral (standard)</Paragraph>
         <ToggleGroup defaultValue="btn1" variant="secondary" data-color="neutral">
           <ToggleGroup.Item value="btn1">Button</ToggleGroup.Item>
           <ToggleGroup.Item value="btn2">Button</ToggleGroup.Item>
@@ -108,23 +120,25 @@ export const IconVariants: StoryFn<typeof ToggleGroup> = () => {
   return (
     <Surface gap={6}>
       <Surface>
-        <Paragraph>Primary / Main</Paragraph>
-        <ToggleGroup defaultValue="option-1">{iconItems}</ToggleGroup>
+        <Paragraph>Primary / Primary</Paragraph>
+        <ToggleGroup defaultValue="option-1" variant="primary" data-color="primary">
+          {iconItems}
+        </ToggleGroup>
       </Surface>
       <Surface>
         <Paragraph>Primary / Neutral</Paragraph>
-        <ToggleGroup defaultValue="option-1" data-color="neutral">
+        <ToggleGroup defaultValue="option-1" variant="primary" data-color="neutral">
           {iconItems}
         </ToggleGroup>
       </Surface>
       <Surface>
-        <Paragraph>Secondary / Main</Paragraph>
-        <ToggleGroup defaultValue="option-1" variant="secondary">
+        <Paragraph>Secondary / Primary</Paragraph>
+        <ToggleGroup defaultValue="option-1" variant="secondary" data-color="primary">
           {iconItems}
         </ToggleGroup>
       </Surface>
       <Surface>
-        <Paragraph>Secondary / Neutral</Paragraph>
+        <Paragraph>Secondary / Neutral (standard)</Paragraph>
         <ToggleGroup defaultValue="option-1" variant="secondary" data-color="neutral">
           {iconItems}
         </ToggleGroup>
