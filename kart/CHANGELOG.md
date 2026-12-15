@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.8.0](https://github.com/Kystverket/styrbord/compare/styrbord-kart-v1.7.1...styrbord-kart-v1.8.0) (2026-12-15)
+
+
+### Features
+
+* **kart:** rektangel som tegnemodus i GeoJsonEditor ([#484](https://github.com/Kystverket/styrbord/issues/484)) ([dd942b5](https://github.com/Kystverket/styrbord/commit/dd942b53a4fd058e86f0a12fcafeb9a3c2d16241))
+
+
+### Bug Fixes
+
+* **kart:** tekstfeltene for kartmarkeringer har label og koblet feilmelding ([#476](https://github.com/Kystverket/styrbord/issues/476)) ([a34cd13](https://github.com/Kystverket/styrbord/commit/a34cd134d72669d92e82f669ffa32497b0b9b239))
+
 ## [1.7.1](https://github.com/Kystverket/styrbord/compare/styrbord-kart-v1.7.0...styrbord-kart-v1.7.1) (2026-12-07)
 
 
