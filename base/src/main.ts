@@ -107,6 +107,13 @@ export type { BorderedToggleGroupProps } from './components/kystverket/BorderedT
 export { default as BorderedRadioGroup } from './components/kystverket/BorderedRadioGroup/borderedRadioGroup';
 export type { BorderedRadioGroupProps } from './components/kystverket/BorderedRadioGroup/borderedRadioGroup';
 
+export { default as RadioCardGroup } from './components/kystverket/RadioCardGroup/RadioCardGroup';
+export type {
+  RadioCardGroupProps,
+  RadioCardOption,
+  RadioCardValue,
+} from './components/kystverket/RadioCardGroup/RadioCardGroup.types';
+
 export { Summary } from './components/kystverket/Summary/summary';
 export type { SummaryProps, SummaryRowProps } from './components/kystverket/Summary/summary.types';
 
@@ -404,8 +411,9 @@ export type { TextareaProps } from '@digdir/designsystemet-react';
 export { Textarea } from '@digdir/designsystemet-react';
 export type { TextfieldProps } from '@digdir/designsystemet-react';
 export { Textfield } from '@digdir/designsystemet-react';
-export type { ToggleGroupItemProps, ToggleGroupProps } from '@digdir/designsystemet-react';
-export { ToggleGroup, ToggleGroupItem } from '@digdir/designsystemet-react';
+export type { ToggleGroupItemProps } from '@digdir/designsystemet-react';
+export { ToggleGroupItem } from '@digdir/designsystemet-react';
+export { ToggleGroup, type ToggleGroupProps } from '~/components/designsystemet/ToggleGroup/ToggleGroup';
 export type { TooltipProps } from '@digdir/designsystemet-react';
 export { Tooltip } from '@digdir/designsystemet-react';
 export type { ValidationMessageProps } from '@digdir/designsystemet-react';
