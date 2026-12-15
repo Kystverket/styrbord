@@ -18,6 +18,12 @@
     flex-direction: column;
     justify-content: start;
     align-items: start;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .step-list-item {
+    display: contents;
   }
   .step-container.orientation-vertical.item-orientation-vertical {
     width: fit-content;
