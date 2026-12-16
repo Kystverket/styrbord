@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.24.2](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.1...styrbord-v2.24.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **base,kart,consent:** søkefeltet i Storybook får fokus ved klikk på teksten ([#497](https://github.com/Kystverket/styrbord/issues/497)) ([8c38d3a](https://github.com/Kystverket/styrbord/commit/8c38d3a893e1848289def1a0e9e33e699306475f))
+* **base:** ColorSchemeToggle icon-variant viser sol i stedet for lyspære ([#496](https://github.com/Kystverket/styrbord/issues/496)) ([11df87b](https://github.com/Kystverket/styrbord/commit/11df87b7a387d5d67a06c62ef4a5f374d004de3b))
+
 ## [2.24.1](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.0...styrbord-v2.24.1) (2026-12-15)
 
 
