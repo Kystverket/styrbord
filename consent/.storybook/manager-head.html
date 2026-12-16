@@ -142,6 +142,8 @@
     margin-left: 32px !important;
     opacity: 0.8;
     position: absolute;
+    /* Sits on top of the input: let clicks on the text through, or the field doesn't get focus */
+    pointer-events: none;
   }
 
   [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='component'],

@@ -28,7 +28,7 @@
     "build": "tsc && vite build && node scripts/build-favicons.mjs && node scripts/build-docs.mjs",
     "test": "echo \"Warning: no test specified\" && exit 0",
     "build:css": "sass src/css/index.scss dist/index.css --style=compressed",
-    "storybook": "storybook dev -p 6006",
+    "storybook": "storybook dev -p 6006 --host localhost",
     "storybook:build": "storybook build",
     "pretty:check": "npx prettier . --check",
     "pretty:fix": "npx prettier . --write",
