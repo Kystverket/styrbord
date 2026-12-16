@@ -191,15 +191,10 @@
     stroke-width: 1.6;
   }
 
-  /* The bulb only exists in the icon variant. */
-  .bulb {
-    display: none;
-  }
-
   /*
-   * Icon variant, for the small sizes where the scene does not read: a solid light bulb (light) or
-   * moon (dark) inside the same border as mono. The celestial group is scaled up and moved from the
-   * sky (centre y 16) to the middle of the button. With no sea to hide behind, the bulb sinks out
+   * Icon variant, for the small sizes where the scene does not read: a solid sun (light) or moon
+   * (dark) inside the same border as mono. The celestial group is scaled up and moved from the
+   * sky (centre y 16) to the middle of the button. With no sea to hide behind, the sun sinks out
    * through the bottom edge and the moon drops in from the top — the same movement as the sun and
    * moon in the other variants.
    */
@@ -215,7 +210,7 @@
     background: var(--ds-color-primary-surface-hover);
   }
 
-  .toggle[data-variant='icon'] :is(.sky, .sea, .horizon, .wave, .stars, .sunDisc, .sunRays) {
+  .toggle[data-variant='icon'] :is(.sky, .sea, .horizon, .wave, .stars) {
     display: none;
   }
 
@@ -223,12 +218,23 @@
     transform: translate(24px, 24px) scale(1.6) translate(-24px, -16px);
   }
 
-  .toggle[data-variant='icon'] .bulb {
-    display: inline;
-    fill: var(--_ink);
+  /* Smaller than the scene's sun, which would nearly fill the button once the group is scaled up. */
+  .toggle[data-variant='icon'] :is(.sunDisc, .sunRays) {
+    transform-box: view-box;
+    transform-origin: 24px 16px;
+    scale: 0.8;
   }
 
-  /* Larger than in the scene, so it weighs about the same as the bulb. Overrides the path's
+  .toggle[data-variant='icon'] .sunDisc {
+    fill: var(--_ink);
+    stroke: none;
+  }
+
+  .toggle[data-variant='icon'] .sunRays {
+    stroke: var(--_ink);
+  }
+
+  /* Larger than in the scene, so it weighs about the same as the sun. Overrides the path's
      transform attribute: the 24-grid moon centred on (24, 16) at 0.9 instead of 0.75. */
   .toggle[data-variant='icon'] .moonShape {
     fill: var(--_ink);
