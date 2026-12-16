@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/Kystverket/styrbord/compare/styrbord-kart-v1.8.0...styrbord-kart-v1.8.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **base,kart,consent:** søkefeltet i Storybook får fokus ved klikk på teksten ([#497](https://github.com/Kystverket/styrbord/issues/497)) ([8c38d3a](https://github.com/Kystverket/styrbord/commit/8c38d3a893e1848289def1a0e9e33e699306475f))
+
 ## [1.8.0](https://github.com/Kystverket/styrbord/compare/styrbord-kart-v1.7.1...styrbord-kart-v1.8.0) (2026-12-15)
 
 
