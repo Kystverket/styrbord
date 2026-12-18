@@ -4,3 +4,10 @@
     color: var(--ds-color-neutral-text-subtle);
   }
 }
+
+// De valgte i flervalg er chips med mørk bakgrunn, men ikke .ds-chip, så Chip.override.scss når dem ikke.
+// Samme vekt som Chip.Removable: 500, som leses bedre på mørk bakgrunn. De bytter aldri vekt, så ingen
+// bredde trenger å holdes av.
+.ds-suggestion > data {
+  font-weight: var(--ds-font-weight-medium);
+}

@@ -7,3 +7,15 @@
     padding-block: calc(0.5 * (var(--dsc-chip-height) - 1cap) - var(--dsc-chip-border-width));
   }
 }
+
+// Ikke valgt: 300 på lys bakgrunn. Valgt (og Removable, som alltid er mørk): 500, som leses bedre på
+// mørk bakgrunn. Chip.Checkbox og Chip.Radio holder av bredden for 500 (shared/ReservedWeight), så
+// chipen ikke endrer bredde når den velges.
+.ds-chip {
+  font-weight: var(--ds-font-weight-regular);
+}
+
+.ds-chip:has(input:checked),
+.ds-chip[data-removable] {
+  font-weight: var(--ds-font-weight-medium);
+}
