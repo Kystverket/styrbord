@@ -96,18 +96,17 @@
     display: none !important;
   }
 
-  button[aria-label='Collapse']:hover {
-    background: var(--ds-color-primary-surface-tinted) !important;
-    color: var(--ds-color-primary-text-default) !important;
-  }
-
-  button[aria-label='Expand']:hover {
+  button[data-action='collapse-root']:hover {
     background: var(--ds-color-primary-surface-tinted) !important;
     color: var(--ds-color-primary-text-default) !important;
   }
 
   #root > div {
+    /* Room for the focus ring around the sidebar items, which the sidebar clips: the sidebar moves out by this much and
+       its content (header, search, menu) moves back in, so the content stays at 21px. */
+    --sidebar-focus-room: calc(var(--ds-border-width-focus) * 2);
     padding: 21px !important;
+    padding-inline-start: calc(21px - var(--sidebar-focus-room)) !important;
     /* Fjerne padding siden ui blir sær på mobil ellers*/
     @media (width < 600px) {
       padding-inline: 0 !important;
@@ -168,6 +167,12 @@
     color: var(--ds-color-neutral-text-default);
   }
 
+  .sidebar-container .sidebar-header {
+    padding-left: var(--sidebar-focus-room);
+  }
+  #storybook-explorer-menu {
+    padding-inline-start: var(--sidebar-focus-room);
+  }
   .sidebar-container .sidebar-header a {
     font-size: 20px;
   }
@@ -182,29 +187,23 @@
     font-weight: var(--ds-font-weight-medium);
   }
   .sidebar-container .sidebar-subheading button {
-    font-size: 12px;
+    font-size: var(--ds-font-size-3);
     font-weight: var(--ds-font-weight-semibold);
     letter-spacing: 0;
     text-transform: none;
   }
   .sidebar-container .sidebar-subheading {
-    margin-bottom: var(--ds-size-2);
+    margin-block: var(--ds-size-2) 0;
   }
-  /* Top-level categories cannot be collapsed (see manager.ts), so they get no arrow and no pointer. */
-  .sidebar-container .sidebar-subheading [data-action='collapse-root'],
-  .sidebar-container .sidebar-subheading [data-action='collapse-root']:is(:hover, :active) {
-    background: none;
+  /* Same size as the menu items below, so the whole row is clickable. */
+  .sidebar-container .sidebar-subheading [data-action='collapse-root'] {
     color: var(--ds-color-neutral-text-default);
-    cursor: default;
-    height: auto;
+    flex: 1;
+    height: 30px;
+    justify-content: flex-start;
     /* Storybook sets the line height to the font size and clips the overflow, which cut off descenders (the g in
        Grunnleggende). */
     line-height: 1.5;
-    /* Lines the name up with the arrows of the items below; Storybook indents those 8px. */
-    padding: 0 0 0 8px;
-  }
-  .sidebar-container .sidebar-subheading [data-action='collapse-root'] > :first-child {
-    display: none;
   }
   .sidebar-container .sidebar-item a {
     gap: 0;
@@ -215,9 +214,32 @@
     margin-inline-end: 0;
   }
   /* The selected item gets a 1px-wide "Skip to content" link beside it, which pushed its badge 1px to the left. Out of
-     the flow, it takes no room; focused, it stays as Storybook shows it. */
-  .sidebar-container .sidebar-item a[href='#storybook-preview-wrapper']:not(:focus) {
+     the flow, it takes no room; focused, it covers the item. */
+  .sidebar-container .sidebar-item a[href^='#'] {
     position: absolute;
+  }
+  .sidebar-container .sidebar-item a[href^='#']:focus {
+    height: auto !important;
+    inset: 0;
+    width: auto !important;
+  }
+  /* Designsystemet's skip link (.ds-skip-link) when focused. */
+  .sidebar-container .sidebar-header > a[href^='#']:focus,
+  .sidebar-container .sidebar-item a[href^='#']:focus,
+  #storybook-preview-wrapper > a[href^='#']:focus {
+    background: var(--ds-color-primary-surface-hover) !important;
+    border-radius: var(--ds-border-radius-md);
+    box-shadow: none;
+    color: var(--ds-color-primary-text-default) !important;
+    display: grid;
+    font-size: var(--ds-font-size-3);
+    font-weight: var(--ds-font-weight-medium);
+    opacity: 1;
+    outline: none !important;
+    place-items: center;
+    text-decoration: underline;
+    text-decoration-thickness: max(1px, 0.0625rem);
+    text-underline-offset: max(5px, 0.25rem);
   }
   .sidebar-container .sidebar-item:hover {
     background: var(--ds-color-primary-surface-tinted);
@@ -258,13 +280,14 @@
     border-radius: var(--ds-border-radius-default) !important;
     font-size: var(--ds-font-size-3);
     font-weight: var(--ds-font-weight-regular);
-    margin: 0 0 0 8px !important;
+    margin: 0 0 0 var(--sidebar-focus-room) !important;
     height: 42px !important;
   }
 
   .search-field.search-field:focus-within {
-    outline: 2px solid var(--ds-color-focus-outer) !important;
-    border-color: var(--ds-color-focus-outer) !important;
+    box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-inner);
+    outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer) !important;
+    outline-offset: var(--ds-border-width-focus);
   }
 
   .search-field.search-field #storybook-explorer-searchfield {
@@ -282,18 +305,34 @@
     pointer-events: none;
   }
 
-  [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='component'],
-  [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='group'] {
+  /* Also removes the background Storybook puts on the item its arrow keys point at. */
+  [data-ref-id='storybook_internal']:not([data-selected='true']):is(
+      [data-nodetype='component'],
+      [data-nodetype='group'],
+      [data-nodetype='document'],
+      [data-nodetype='story']
+    ) {
     background: revert !important;
   }
 
-  [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='component']:hover,
-  [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='group']:hover {
+  [data-ref-id='storybook_internal']:not([data-selected='true']):is(
+      [data-nodetype='component'],
+      [data-nodetype='group'],
+      [data-nodetype='document'],
+      [data-nodetype='story']
+    ):is(:hover, :focus) {
     background: var(--ds-color-primary-surface-tinted) !important;
   }
-  [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='component']:focus,
-  [data-ref-id='storybook_internal']:not([data-selected='true'])[data-nodetype='group']:focus {
-    background: var(--ds-color-primary-surface-tinted) !important;
+
+  /* Designsystemet's focus ring (.ds-focus), in the room from --sidebar-focus-room. Not for the skip link, styled above. */
+  .sidebar-container
+    :is(.sidebar-item:has(:focus-visible:not([href^='#'])), [data-action='collapse-root']:focus-visible) {
+    box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-inner);
+    outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer) !important;
+    outline-offset: var(--ds-border-width-focus);
+  }
+  .sidebar-container .sidebar-item :focus-visible {
+    outline: none !important;
   }
 </style>
  
