@@ -1,4 +1,8 @@
 {
+  "annotations": {
+    "fieldLabel": "{{label}}, markering #{{number}}",
+    "fieldLabelFallback": "Markering #{{number}}"
+  },
   "controls": {
     "label": "Kartkontrollar"
   },
@@ -6,7 +10,8 @@
     "directionalPoint": "Teikn retningspunkt",
     "linestring": "Teikn linje",
     "point": "Teikn punkt",
-    "polygon": "Teikn polygon"
+    "polygon": "Teikn polygon",
+    "rectangle": "Teikn rektangel"
   },
   "fields": {
     "direction": "Retning (grader)",

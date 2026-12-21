@@ -1,7 +1,7 @@
-import React from 'react';
 import classes from './stepper.module.css';
 import { Icon, IconId } from '~/main';
 import { styrbordPaletteColors, styrbordSemanticColors } from '@kystverket/styrbord-tokens/colors';
+import { useTranslation } from '~/translations';
 
 export const stepItemColorOptions = ['auto', ...styrbordSemanticColors, ...styrbordPaletteColors];
 export type StepItemColor = (typeof stepItemColorOptions)[number];
@@ -45,6 +45,8 @@ const StepItem = ({
   index,
   itemOrientation = 'horizontal',
 }: StepItemProps) => {
+  const { scopedT } = useTranslation();
+  const t = scopedT('stepper');
   const autoColor = placement === 'current' || onClick ? 'primary' : 'neutral';
   if (dataColor === 'auto') dataColor = autoColor;
 
@@ -64,7 +66,14 @@ const StepItem = ({
   const content = (
     <>
       <span className={classes.icon}>{iconContent}</span>
-      {labels === 'always' && <span className={classes.label}>{label}</span>}
+      {labels === 'always' ? (
+        <span className={classes.label}>{label}</span>
+      ) : (
+        // The label is not shown, but screen readers still need it: `title` alone is not a reliable name.
+        <span className="ds-sr-only">{label}</span>
+      )}
+      {/* The check icon is aria-hidden, so a completed step says so in text. */}
+      {placement === 'before' && <span className="ds-sr-only">, {t('completed')}</span>}
     </>
   );
 
@@ -81,6 +90,7 @@ const StepItem = ({
       <button
         type="button"
         title={label}
+        aria-current={placement === 'current' ? 'step' : undefined}
         data-color={dataColor}
         className={classNames}
         onClick={() =>
@@ -96,7 +106,12 @@ const StepItem = ({
   }
 
   return (
-    <span data-color={dataColor} className={classNames} title={label}>
+    <span
+      data-color={dataColor}
+      className={classNames}
+      title={label}
+      aria-current={placement === 'current' ? 'step' : undefined}
+    >
       {content}
     </span>
   );
@@ -119,7 +134,9 @@ const Stepper = ({
 }: StepperProps) => {
   return (
     <div className={[classes['step-outer-container']].join(' ')} data-size={dataSize}>
-      <div
+      {/* role="list" because Safari drops list semantics from a list with `list-style: none`. */}
+      <ol
+        role="list"
         className={[
           classes['step-container'],
           classes[`orientation-${orientation}`],
@@ -143,12 +160,13 @@ const Stepper = ({
             };
           })
           .map((item, index) => (
-            <React.Fragment key={item.label}>
+            // The <li> has `display: contents`, so the divider and the step are laid out as before.
+            <li key={item.label} className={classes['step-list-item']}>
               {index > 0 && <span className={[classes.divider].join(' ')} aria-hidden="true" />}
               <StepItem {...item} />
-            </React.Fragment>
+            </li>
           ))}
-      </div>
+      </ol>
     </div>
   );
 };

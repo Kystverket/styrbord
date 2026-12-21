@@ -12,6 +12,7 @@ import {
   TerraDrawPointMode,
   TerraDrawLineStringMode,
   TerraDrawPolygonMode,
+  TerraDrawRectangleMode,
   TerraDrawSelectMode,
   TerraDrawRenderMode,
   type GeoJSONStoreFeatures,
@@ -42,8 +43,9 @@ type TerraDrawableMode = Exclude<DrawMode, "directional-point">;
 
 /**
  * Map a GeoJSON geometry type to the corresponding terra-draw drawing mode.
- * Falls back to `'static'` for unsupported geometry types or when the mode
- * isn't registered.
+ * A polygon goes to `'polygon'`, or to `'rectangle'` when only that is
+ * registered, so it can still be selected and edited. Falls back to
+ * `'static'` for unsupported geometry types or when no mode is registered.
  */
 function getModeForGeometry(
   geometry: Geometry,
@@ -61,7 +63,11 @@ function getModeForGeometry(
       break;
     case "Polygon":
     case "MultiPolygon":
-      mode = "polygon";
+      mode =
+        !registeredModes.includes("polygon") &&
+        registeredModes.includes("rectangle")
+          ? "rectangle"
+          : "polygon";
       break;
   }
   return mode && registeredModes.includes(mode) ? mode : "static";
@@ -71,6 +77,7 @@ type AnyTerraDrawMode =
   | TerraDrawPointMode
   | TerraDrawLineStringMode
   | TerraDrawPolygonMode
+  | TerraDrawRectangleMode
   | TerraDrawSelectMode
   | TerraDrawRenderMode;
 
@@ -301,6 +308,15 @@ export function useTerraDraw({
                 coordinatePointWidth: 5,
               },
             });
+          case "rectangle":
+            return new TerraDrawRectangleMode({
+              styles: {
+                fillColor: DRAW_COLOR,
+                fillOpacity: DRAW_FILL_OPACITY,
+                outlineColor: DRAW_COLOR,
+                outlineWidth: 4,
+              },
+            });
         }
       });
 
@@ -340,6 +356,18 @@ export function useTerraDraw({
                 },
               },
               polygon: {
+                feature: {
+                  draggable: true,
+                  coordinates: {
+                    midpoints: true,
+                    draggable: true,
+                    deletable: true,
+                  },
+                },
+              },
+              // A drawn rectangle is a polygon like any other once drawn: it
+              // need not stay rectangular when its corners are edited.
+              rectangle: {
                 feature: {
                   draggable: true,
                   coordinates: {
@@ -390,8 +418,8 @@ export function useTerraDraw({
       draw.setMode(initialMode);
       setActiveModeState(initialMode);
 
-      // Listen for changes — suppress during line/polygon drawing so
-      // intermediate vertices are not emitted.  The completed geometry
+      // Listen for changes — suppress during line/polygon/rectangle drawing
+      // so intermediate vertices are not emitted.  The completed geometry
       // is emitted from the "finish" handler instead.
       draw.on("change", () => {
         const currentMode = draw.getMode();
@@ -404,6 +432,9 @@ export function useTerraDraw({
           );
           return;
         }
+        // The rectangle changes on every pointer move while drawn and is
+        // finished by the second click, so it needs no "Ferdig" button.
+        if (currentMode === "rectangle") return;
         emitSnapshot();
       });
 
@@ -456,7 +487,7 @@ export function useTerraDraw({
             }
           });
         } else {
-          // Emit the completed feature for line/polygon drawings
+          // Emit the completed feature for line/polygon/rectangle drawings
           // (suppressed in the change handler during drawing).
           emitSnapshot();
         }

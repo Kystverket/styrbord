@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/Kystverket/styrbord/compare/styrbord-consent-v3.0.0...styrbord-consent-v3.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **base,kart,consent:** søkefeltet i Storybook får fokus ved klikk på teksten ([#497](https://github.com/Kystverket/styrbord/issues/497)) ([8c38d3a](https://github.com/Kystverket/styrbord/commit/8c38d3a893e1848289def1a0e9e33e699306475f))
+
 ## [3.0.0](https://github.com/Kystverket/styrbord/compare/styrbord-consent-v2.2.1...styrbord-consent-v3.0.0) (2026-11-26)
 
 

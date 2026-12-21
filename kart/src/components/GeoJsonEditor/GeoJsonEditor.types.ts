@@ -14,8 +14,17 @@ import type { InteractiveFeature } from "~/hooks/useFeatureInteraction";
 import type { CoordinateClickResult } from "~/utility/wmsGetFeatureInfo";
 import type { GeoJsonStyle } from "../GeoJsonViewer/GeoJsonViewer.types";
 
-/** Drawing modes available in the editor toolbar. */
-export type DrawMode = "point" | "linestring" | "polygon" | "directional-point";
+/**
+ * Drawing modes available in the editor toolbar. `rectangle` draws an
+ * axis-aligned rectangle (click, move, click) and emits it as an ordinary
+ * `Polygon`; once drawn it is edited like any other polygon.
+ */
+export type DrawMode =
+  | "point"
+  | "linestring"
+  | "polygon"
+  | "rectangle"
+  | "directional-point";
 
 export interface GeoJsonEditorProps extends MapBaseProps {
   /** Current GeoJSON value (controlled). Accepts a Feature or FeatureCollection. */
@@ -27,8 +36,10 @@ export interface GeoJsonEditorProps extends MapBaseProps {
   onChange?: (data: FeatureCollection) => void;
 
   /**
-   * Which drawing modes to show in the toolbar.
-   * Defaults to all three: `["point", "linestring", "polygon"]`.
+   * Which drawing modes to show in the toolbar: any of `"point"`,
+   * `"linestring"`, `"polygon"`, `"rectangle"` and `"directional-point"`.
+   * Defaults to `["point", "linestring", "polygon"]`; `"rectangle"` and
+   * `"directional-point"` are opt-in.
    */
   modes?: DrawMode[];
 

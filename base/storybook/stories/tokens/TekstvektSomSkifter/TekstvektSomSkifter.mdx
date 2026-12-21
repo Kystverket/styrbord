@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TekstvektDemo } from './TekstvektDemo';
+
+<Meta title="Grunnleggende/Typografi/Tekstvekt som skifter" />
+
+# Tekstvekt som skifter
+
+En typografiregel for komponenter der teksten skifter vekt med tilstanden, for eksempel valgt og ikke valgt.
+En komponent kan endre vekt for å bedre skille seg fra default-state eller fordi den i aktiv tilstand får mørk
+bakgrunn. Unngå å bruke regelen på elementer som kan ha mye tekst.
+
+<TekstvektDemo />
+
+## Regelen
+
+| Tilstand                  | Vekt | Token                      |
+| ------------------------- | ---- | -------------------------- |
+| Ikke valgt, lys bakgrunn  | 300  | `--ds-font-weight-regular` |
+| Valgt, ofte mørk bakgrunn | 500  | `--ds-font-weight-medium`  |
+
+**Hvorfor:** Museo Sans 300 er svært tynn og blir for svak på mørk bakgrunn. Byttes fonten eller
+brødtekstvekten, bør regelen vurderes på nytt.
+
+## Brukes i
+
+| Komponent                     | 300        | 500    |
+| ----------------------------- | ---------- | ------ |
+| `Chip.Checkbox`, `Chip.Radio` | Ikke valgt | Valgt  |
+| `Chip.Removable`              | –          | Alltid |
+| Valgte i `Suggestion`         | –          | Alltid |
+
+## Slik virker det
+
+En usynlig kopi av teksten i 500, uten høyde, gjør komponenten like bred som den tykke teksten (grepet er
+fra Primer). Ulempen er litt luft etter tynn tekst, rundt 1 px for korte ord. Bare ren tekst får holdt av
+plass, så hold teksten uten andre elementer.
+
+## For utviklere
+
+Pakk teksten med `reserveWeight` fra `src/components/shared/ReservedWeight/` og bytt vekt i CSS. Annen vekt
+enn 500 settes med `--kyv-reserved-weight`. Se `Chip.tsx`, og legg komponenten inn i «Brukes i».

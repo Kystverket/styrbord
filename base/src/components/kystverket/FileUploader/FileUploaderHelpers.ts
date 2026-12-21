@@ -8,15 +8,24 @@ type FileUploaderFilters = Pick<FileUploaderProps, 'maxSizeInBytes' | 'allowedFi
 const getContentType = (file: File): string =>
   file.type || (file.name.toLowerCase().endsWith('.geojson') ? 'application/geo+json' : '');
 
+/**
+ * Adds the picked files to the list and uploads the accepted ones.
+ *
+ * Uploads finish long after the files were picked, and the field may have changed in the meantime
+ * (another file deleted, the form reset). So each update reads the current list with `getState`
+ * and changes only its own entry, and `onChange` must reach the parent's latest callback, not the
+ * one from when the files were picked: calling an old one would write back the parent's old data.
+ */
 export const onFilesChanged = (
   files: FileAndExif[],
-  state: FileInfo[],
+  getState: () => FileInfo[],
   uploadFile: (file: FormData) => Promise<UploadFileResult>,
   onChange: (files: FileInfo[]) => void,
   t: (key: string) => string,
   filters?: FileUploaderFilters,
 ) => {
-  const newFilesState = [...state];
+  const state = getState();
+  const addedFiles: FileInfo[] = [];
   const fileObjectsByContextId: Record<string, File> = {};
 
   const { acceptedFiles, rejectedFiles } = validateFiles(files, state.length, filters);
@@ -25,7 +34,7 @@ export const onFilesChanged = (
   acceptedFiles.forEach((fileAndExif) => {
     const contextId = v4();
 
-    newFilesState.push({
+    addedFiles.push({
       contextId,
       fileName: fileAndExif.file.name,
       status: 'uploading',
@@ -38,7 +47,7 @@ export const onFilesChanged = (
   // Add rejected files with error status
   rejectedFiles.forEach((rejection) => {
     const contextId = v4();
-    newFilesState.push({
+    addedFiles.push({
       contextId,
       fileName: rejection.file.file.name,
       status: 'error',
@@ -48,38 +57,36 @@ export const onFilesChanged = (
     });
   });
 
-  onChange(newFilesState);
+  onChange([...state, ...addedFiles]);
+
+  // Replaces the file's entry in the current list. A file removed while it uploaded stays removed.
+  const updateFile = (contextId: string, update: (file: FileInfo) => FileInfo) => {
+    const current = getState();
+    if (!current.some((f) => f.contextId === contextId)) {
+      return;
+    }
+    onChange(current.map((f) => (f.contextId === contextId ? update(f) : f)));
+  };
 
   Object.keys(fileObjectsByContextId).forEach(async (contextId) => {
     try {
-      const uploadedFileState = newFilesState.find((f) => f.contextId === contextId);
-      if (!uploadedFileState) {
-        return;
-      }
-
       const formData = new FormData();
-      formData.append('file', fileObjectsByContextId[contextId], uploadedFileState.fileName);
+      const file = fileObjectsByContextId[contextId];
+      formData.append('file', file, file.name);
 
       const result = await uploadFile(formData);
       if (result.success) {
-        uploadedFileState.storageId = result.storageId;
-        uploadedFileState.status = 'uploaded';
-        delete uploadedFileState.error;
+        updateFile(contextId, ({ error: _error, ...f }) => ({ ...f, storageId: result.storageId, status: 'uploaded' }));
       } else {
-        uploadedFileState.status = 'error';
-        uploadedFileState.error = t(`errors.${result.error || 'unknown-error'}`);
+        updateFile(contextId, (f) => ({
+          ...f,
+          status: 'error',
+          error: t(`errors.${result.error || 'unknown-error'}`),
+        }));
       }
-      onChange([...newFilesState]);
     } catch (error) {
       console.error('Error when uploading', error);
-
-      const errorFileState = newFilesState.find((f) => f.contextId === contextId);
-      if (!errorFileState) {
-        return;
-      }
-      errorFileState.status = 'error';
-      errorFileState.error = t('errors.unknown-error');
-      onChange([...newFilesState]);
+      updateFile(contextId, (f) => ({ ...f, status: 'error', error: t('errors.unknown-error') }));
     }
   });
 };

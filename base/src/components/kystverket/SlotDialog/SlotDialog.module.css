@@ -17,6 +17,8 @@
       top: var(--ds-size-3);
       right: var(--ds-size-3);
       margin: 0;
+      /* Designsystemet puts the close label ("Lukk"/"Close") as text in the icon's ::before; it is wider than the icon and would widen the dialog */
+      overflow: hidden;
     }
   }
 

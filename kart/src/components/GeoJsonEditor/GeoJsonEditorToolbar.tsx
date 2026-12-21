@@ -36,6 +36,10 @@ const PolygonIcon = () => (
   />
 );
 
+const RectangleIcon = () => (
+  <MapIcon d="M116-212v-536h728v536H116Zm52-52h624v-432H168v432Zm0 0v-432 432Z" />
+);
+
 const SelectIcon = () => (
   <MapIcon
     viewBox="0 0 20 20"
@@ -69,6 +73,7 @@ const MODE_ICONS: Record<DrawMode, () => ReactNode> = {
   point: PointIcon,
   linestring: LineIcon,
   polygon: PolygonIcon,
+  rectangle: RectangleIcon,
   "directional-point": DirectionalPointIcon,
 };
 
@@ -76,6 +81,7 @@ const MODE_LABEL_KEYS: Record<DrawMode, string> = {
   point: "drawMode.point",
   linestring: "drawMode.linestring",
   polygon: "drawMode.polygon",
+  rectangle: "drawMode.rectangle",
   "directional-point": "drawMode.directionalPoint",
 };
 

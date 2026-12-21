@@ -7,7 +7,7 @@ Alt importeres fra `@kystverket/styrbord`. Pakken eksporterer tre slags komponen
 - **Styrbords egne** (`Surface`, `PageHeading`, `Header`, `Footer`, `Datepicker`, `FileUploader`,
   `BorderedRadioGroup`, `Stepper`, `Summary` …). Finnes bare her.
 - **Designsystemet-komponenter med Styrbord-tilpasning** (`Button`, `TextInput`, `TextArea`, `Select`,
-  `NumberInput`, `Tabs`, `Tag` …). API-et kan avvike fra Designsystemets. Les typene, ikke Designsystemets
+  `NumberInput`, `Tabs`, `Tag`, `ToggleGroup`, `Chip` …). API-et kan avvike fra Designsystemets. Les typene, ikke Designsystemets
   eksempler.
 - **Uendrede Designsystemet-komponenter** (`Heading`, `Paragraph`, `Checkbox`, `ErrorSummary`, `Dialog` …).
   Designsystemets dokumentasjon gjelder.
@@ -48,6 +48,19 @@ piksel eller to. Det samme gjelder `TabsTab`, som er Designsystemets uendrede ko
 
 Ikoner i en tab er ett hakk mindre enn vanlige ikoner (16/18/20px for `sm`/`md`/`lg`).
 
+## ToggleGroup
+
+Standard er `data-color="neutral"` og `variant="secondary"`, ikke Designsystemets `primary`. En ToggleGroup
+står ofte sammen med andre komponenter, for eksempel over en liste eller et kart, og skal ikke konkurrere
+med hovedhandlingen. Sett `variant="primary"` eller en annen `data-color` bare når valget er det viktigste i
+visningen.
+
+## Alert
+
+Bruk `Alert` sparsomt: når noe brukeren ikke ventet, har skjedd, og hen trenger å vite det nå. Mens noe laster,
+for informasjon som alltid står der, og for feil i skjema finnes det bedre løsninger. Se
+[varsler.md](varsler.md#vurder-heller).
+
 ## Layout: Surface
 
 `Surface` er en flex-boks med avstand, farge, kantlinje og bredde som props. Ingenting er satt før du ber om
@@ -85,6 +98,19 @@ Et kort der hele flaten er klikkbar, for eksempel for å åpne et `SideSheet` el
 - **`data-size`** er `sm` eller `md` (standard). Bruk `sm` i tette lister og skjemaer.
 - **Innhold i `children`** kan ha egne lenker og knapper. De ligger over kortet og virker hver for seg.
   Resten av kortet åpner kortets egen handling.
+
+## Chip
+
+Chip er for filtre: `Chip.Checkbox` og `Chip.Radio` for valg, `Chip.Removable` for et aktivt filter som kan
+fjernes, `Chip.Button` for en handling som «Tøm alle filtre». Ikke bruk chip til meny, navigasjon eller
+status.
+
+- **Bare kort tekst, helst ett eller to ord.** Ikke ikoner, tall eller `Badge` i chipen. Antall og status
+  vises med `Badge` ved siden av, en kategori som ikke kan velges med `Tag`.
+- **Valgt chip har tykkere tekst** enn en chip som ikke er valgt. `Chip.Checkbox` og `Chip.Radio` holder av
+  bredden for den tykke teksten, så chipen står stille når den velges. Det virker bare for tekst: et element
+  i chipen (eller `asChild`) får ikke holdt av bredden, og chipen flytter seg når den velges.
+- **Tekst og variabler kan blandes** (`Kategori: {navn}`).
 
 ## Farger
 

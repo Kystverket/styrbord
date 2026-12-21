@@ -10,8 +10,25 @@ const meta = {
   argTypes: {},
   parameters: {
     docs: {
+      // Teksten fra første ## vises under eksemplene. Se DocsPage.
+      examplesFirst: true,
       description: {
-        component: '[Dokumentasjon fra Designsystemet](https://designsystemet.no/no/components/docs/alert/overview)',
+        component: `
+Bruk \`Alert\` sparsomt: når noe brukeren ikke ventet, har skjedd, og hen trenger å vite det nå. Flere varsler på samme side er ofte et tegn på at noen av dem kan være noe annet. Mer i \`docs/varsler.md\` i pakken, og i [dokumentasjonen fra Designsystemet](https://designsystemet.no/no/components/docs/alert/overview).
+
+## Egnet til
+- En handling brukeren startet, feilet. Legg den nær det det gjelder, med en vei videre («Prøv igjen»).
+- Noe lyktes, men resultatet synes ikke på siden (\`data-color="success"\`).
+- Feil eller viktige hendelser i systemet.
+
+## Uegnet til
+- Noe som laster. Bruk statustekst i et \`role="status"\`-område, eventuelt med \`Spinner\`.
+- Informasjon som alltid står der. Bruk vanlig tekst, eller \`Card\`.
+- Feil i skjema. Bruk \`error\` på feltet, og \`ErrorSummary\` når det er flere.
+- Å bekrefte noe brukeren kan se har skjedd. Resultatet er bekreftelsen.
+- Valg brukeren må ta før hen kan fortsette. Bruk \`Dialog\`.
+- Å fremheve innhold visuelt.
+        `,
       },
     },
   },
