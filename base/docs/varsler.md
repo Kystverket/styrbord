@@ -11,6 +11,8 @@ En `Alert` skal fange oppmerksomheten om noe brukeren ikke ventet og trenger å 
 jo mindre virker hver enkelt, og skjermleserbrukere blir avbrutt hver gang. Ser du flere `Alert` på samme side,
 er det ofte et tegn på at noen av dem kan være noe annet. Unngå også `Alert` bare for å fremheve innhold.
 
+Et viktig varsel bør ikke kunne lukkes (`onDismiss`). Kan det lukkes, vurder om det trengs i det hele tatt.
+
 ## Vurder heller
 
 | Situasjon                                                                | Vurder                                                               |
