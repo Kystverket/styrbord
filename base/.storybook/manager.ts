@@ -27,7 +27,7 @@ document.head.append(tokenStyle);
 // shows the same text as a tooltip that is not linked to the toggle. React sets both again on every toggle, so keep
 // watching. Change the text node's value, not the node: React keeps a reference to it.
 const rootToggle = '[data-action="collapse-root"]';
-const tooltipText: Record<string, string> = { Collapse: 'Skjul', Expand: 'Vis' };
+const tooltipText: Record<string, string> = { Collapse: 'Lukk', Expand: 'Åpne' };
 const fixRootToggles = () => {
   for (const toggle of document.querySelectorAll(`${rootToggle}[aria-label]`)) {
     toggle.removeAttribute('aria-label');
