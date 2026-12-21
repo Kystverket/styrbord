@@ -6,6 +6,7 @@ import {
   type DialogProps as DSDialogProps,
 } from '@digdir/designsystemet-react';
 import { CSSProperties, forwardRef } from 'react';
+import { useTranslation } from '~/translations';
 
 export type DialogSize = 'sm' | 'md' | 'lg';
 
@@ -20,13 +21,16 @@ export type DialogProps = DSDialogProps & {
 };
 
 const DialogRoot = forwardRef<HTMLDialogElement, DialogProps>(function Dialog(
-  { 'max-width': maxWidth, style, ...props },
+  { 'max-width': maxWidth, style, closeButton, ...props },
   ref,
 ) {
+  const { t } = useTranslation();
   const sizeStyle: CSSProperties =
     maxWidth && maxWidth !== 'md' ? ({ '--dsc-dialog-max-width': sizeMaxWidth[maxWidth] } as CSSProperties) : {};
 
-  return <DSDialog ref={ref} style={{ ...sizeStyle, ...style }} {...props} />;
+  return (
+    <DSDialog ref={ref} style={{ ...sizeStyle, ...style }} closeButton={closeButton ?? t('dialog.close')} {...props} />
+  );
 });
 
 type DialogComponent = typeof DialogRoot & {
