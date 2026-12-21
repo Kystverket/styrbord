@@ -362,3 +362,35 @@ export const NestedDialogs: StoryFn<typeof Dialog> = () => {
     </>
   );
 };
+
+const closeButtonNames: Record<string, string> = {
+  'nb-NO': 'Lukk dialogvindu',
+  'nn-NO': 'Lukk dialogvindauge',
+  'en-US': 'Close dialog',
+};
+
+export const CloseButtonName: StoryFn<typeof Dialog> = () => {
+  const id = useId();
+  return (
+    <>
+      <Button command="show-modal" commandfor={id}>
+        Åpne dialog
+      </Button>
+      <Dialog id={id}>
+        <Heading style={{ marginBottom: 'var(--ds-size-2)' }}>Lukkeknappen følger språket</Heading>
+        <Paragraph>
+          Bytt språk i verktøylinjen. Skjermlesere leser «Lukk dialogvindu» på bokmål, «Lukk dialogvindauge» på nynorsk
+          og «Close dialog» på engelsk.
+        </Paragraph>
+      </Dialog>
+    </>
+  );
+};
+CloseButtonName.storyName = 'Navn på lukkeknappen';
+CloseButtonName.play = async ({ canvasElement, globals }) => {
+  const canvas = within(canvasElement);
+  await userEvent.click(canvas.getByRole('button', { name: 'Åpne dialog' }));
+  const dialog = canvas.getByRole('dialog');
+  const expected = closeButtonNames[(globals.locale as string | undefined) ?? 'nb-NO'];
+  await expect(within(dialog).getByRole('button', { name: expected })).toBeInTheDocument();
+};

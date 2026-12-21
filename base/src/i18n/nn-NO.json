@@ -19,6 +19,9 @@
     "open": "Opne datoveljar",
     "placeholder": "dd.mm.åååå"
   },
+  "dialog": {
+    "close": "Lukk dialogvindauge"
+  },
   "filePreviewer": {
     "download": "Last ned",
     "noFileSelected": "Inga fil er vald.",

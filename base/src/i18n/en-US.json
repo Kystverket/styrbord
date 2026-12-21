@@ -19,6 +19,9 @@
     "open": "Open date picker",
     "placeholder": "dd.mm.yyyy"
   },
+  "dialog": {
+    "close": "Close dialog"
+  },
   "filePreviewer": {
     "download": "Download",
     "noFileSelected": "No file selected.",
