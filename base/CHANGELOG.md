@@ -1,5 +1,41 @@
 # Changelog
 
+## [2.24.3](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.2...styrbord-v2.24.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **base:** SlotDialog får ikke vannrett scrollbar på grunn av lukkeknappen ([#499](https://github.com/Kystverket/styrbord/issues/499)) ([27706ed](https://github.com/Kystverket/styrbord/commit/27706ed4f8c0d54b79e9914c6cf358d5b6f2cebf))
+
+## [2.24.2](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.1...styrbord-v2.24.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **base,kart,consent:** søkefeltet i Storybook får fokus ved klikk på teksten ([#497](https://github.com/Kystverket/styrbord/issues/497)) ([8c38d3a](https://github.com/Kystverket/styrbord/commit/8c38d3a893e1848289def1a0e9e33e699306475f))
+* **base:** ColorSchemeToggle icon-variant viser sol i stedet for lyspære ([#496](https://github.com/Kystverket/styrbord/issues/496)) ([11df87b](https://github.com/Kystverket/styrbord/commit/11df87b7a387d5d67a06c62ef4a5f374d004de3b))
+
+## [2.24.1](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.0...styrbord-v2.24.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **base:** FileUploader reports finished uploads to the latest onChange and files ([#494](https://github.com/Kystverket/styrbord/issues/494)) ([2f92d2f](https://github.com/Kystverket/styrbord/commit/2f92d2ff9dab5f53df66b151f103e98102985e98))
+
+## [2.24.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.23.0...styrbord-v2.24.0) (2026-12-15)
+
+
+### Features
+
+* **base:** radiokort for enkeltvalg med ikon og tekst ([#477](https://github.com/Kystverket/styrbord/issues/477)) ([29fe674](https://github.com/Kystverket/styrbord/commit/29fe6748257238950c91e8c5c304905235b464b9))
+* **base:** ToggleGroup er neutral og secondary som standard ([#487](https://github.com/Kystverket/styrbord/issues/487)) ([3204aee](https://github.com/Kystverket/styrbord/commit/3204aeed16d5de8a3bba89ccfd296ad58fd96799))
+
+
+### Bug Fixes
+
+* **base:** checkbox, radio og switch står midt på labelen på data-size="sm" ([#485](https://github.com/Kystverket/styrbord/issues/485)) ([b710aeb](https://github.com/Kystverket/styrbord/commit/b710aeb5b5e385b4a5e1d9ed2242161da0f13f97))
+* **base:** Stepper og FileUploader sier tilstand og filnavn til skjermlesere ([#475](https://github.com/Kystverket/styrbord/issues/475)) ([df61fc1](https://github.com/Kystverket/styrbord/commit/df61fc146792d5feae12355d0db582f267f4b03c))
+
 ## [2.23.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.22.1...styrbord-v2.23.0) (2026-12-15)
 
 
