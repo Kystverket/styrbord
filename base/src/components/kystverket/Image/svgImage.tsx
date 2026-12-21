@@ -13,6 +13,7 @@ import Edialog from './svg/Edialog.svg?react';
 import Ohoi from './svg/OHOI.svg?react';
 import HavnOgFarvannsloven from './svg/havn-_og_farvannsloven.svg?react';
 import HavnOgFarvannslovenFarget from './svg/havn-_og_farvannsloven_farget.svg?react';
+import HoeringFarget from './svg/hoering_farget.svg?react';
 import DigitaleReferanseruter from './svg/digitale_referanseruter.svg?react';
 import Navigasjonsvarsler from './svg/navigasjonsvarsler.svg?react';
 import NavigasjonsvarslerFarget from './svg/navigasjonsvarsler_farget.svg?react';
@@ -139,6 +140,10 @@ export const ImageHavnOgFarvannsloven = (props: SvgImageProps) => {
 };
 export const ImageHavnOgFarvannslovenFarget = (props: SvgImageProps) => {
   return <HavnOgFarvannslovenFarget {...getImageProps({ name: 'havn_og_farvannsloven_farget', ...props })} />;
+};
+
+export const ImageHoeringFarget = (props: SvgImageProps) => {
+  return <HoeringFarget {...getImageProps({ name: 'hoering_farget', ...props })} />;
 };
 
 export const ImageIsmelding = (props: SvgImageProps) => {
