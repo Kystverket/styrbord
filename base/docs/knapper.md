@@ -45,6 +45,14 @@ Designsystemet omtaler knapper som primær, sekundær og tertiær. I Styrbord er
 - **«Avbryt» betyr at ingenting lagres eller endres.** Kan brukeren miste noe, spør først: «Vil du avbryte?
   Endringene du har gjort, blir ikke lagret.» Vil du tilby noe annet, si det: «Lagre og fortsett senere».
 
+## Lukkeknapper og ikonknapper
+
+- **Lukkeknapper er nøytrale:** `variant="ghost"` og `data-color="neutral"`, med kryss-ikon og et
+  `aria-label` som sier hva som lukkes («Lukk varsel»). Det gjelder også lukkeknapper du lager selv, for
+  eksempel i en `Popover`.
+- **Ikonknapper (`ghost` og `outline`) og andre `ghost`-knapper er nesten alltid nøytrale.** En
+  hovedhandling er en knapp med tekst, ikke en ikonknapp, så den trenger ikke farge for å skille seg ut.
+
 ## Knapp eller lenke?
 
 - `Button` når noe skjer på siden: sende, lagre, åpne en dialog.
