@@ -118,10 +118,20 @@ function useDynamicEdgeClamp(elRef: React.RefObject<HTMLElement | null>, enabled
 function trapFocus(sheetEl: HTMLElement, event: KeyboardEvent) {
   if (event.key !== 'Tab') return;
   const focusable = Array.from(sheetEl.querySelectorAll<HTMLElement>(FOCUSABLE));
-  if (!focusable.length) return;
+  if (!focusable.length) {
+    event.preventDefault();
+    sheetEl.focus();
+    return;
+  }
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
   const active = document.activeElement;
+  // Focus behind the backdrop (e.g. the opener, if the sheet could not take focus yet): pull it in.
+  if (!sheetEl.contains(active)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+    return;
+  }
   if (event.shiftKey) {
     if (active === first || active === sheetEl) {
       event.preventDefault();
@@ -210,15 +220,29 @@ const SideSheetRoot = forwardRef<HTMLElement, SideSheetProps>(function SideSheet
   useEffect(() => {
     if (open) {
       previousFocusRef.current = document.activeElement;
-      if (isModal) {
-        requestAnimationFrame(() => {
-          sheetRef.current?.focus();
-        });
-      }
     } else if (previousFocusRef.current instanceof HTMLElement) {
       previousFocusRef.current.focus();
     }
-  }, [open, isModal]);
+  }, [open]);
+
+  // The overlay's `visibility` transitions from `hidden`, and is still `hidden` in the first
+  // frame after opening, where `focus()` silently does nothing. So retry each frame until focus
+  // actually lands in the sheet, giving up after ~0.5 s (the transition is 200 ms).
+  useEffect(() => {
+    if (!isModal) return;
+    let frame = 0;
+    let attempts = 0;
+    function tryFocus() {
+      const el = sheetRef.current;
+      if (!el || el.contains(document.activeElement)) return;
+      el.focus();
+      if (!el.contains(document.activeElement) && ++attempts < 30) {
+        frame = requestAnimationFrame(tryFocus);
+      }
+    }
+    frame = requestAnimationFrame(tryFocus);
+    return () => cancelAnimationFrame(frame);
+  }, [isModal]);
 
   useEffect(() => {
     if (!isModal || !sheetRef.current) return;
