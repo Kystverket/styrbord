@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.25.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.3...styrbord-v2.25.0) (2026-12-21)
+
+
+### Features
+
+* **base:** variabel ikonfont der ikoner følger tekstvekten (test) ([#491](https://github.com/Kystverket/styrbord/issues/491)) ([6b83721](https://github.com/Kystverket/styrbord/commit/6b837213b4611028eecc5c664f16541966e8a9c3))
+
+
+### Bug Fixes
+
+* **base:** Alert får riktig størrelse, én rolle og lukkeknapp med navn ([#502](https://github.com/Kystverket/styrbord/issues/502)) ([3c5bfc5](https://github.com/Kystverket/styrbord/commit/3c5bfc5c0ae0c86d81d297b35cdc0b44f42b2bf1))
+* **base:** Chip har tynn tekst når den ikke er valgt og tykk når den er valgt, uten å endre bredde ([#489](https://github.com/Kystverket/styrbord/issues/489)) ([a572c9d](https://github.com/Kystverket/styrbord/commit/a572c9ddfeff99b8ef79053bef197a5ca5e8373d))
+* **base:** ekte kategoriknapper, bibliotekets fokusring og justering i Storybook-sidebaren ([#503](https://github.com/Kystverket/styrbord/issues/503)) ([21f2993](https://github.com/Kystverket/styrbord/commit/21f299320126732573790d1c4629423cc09b310a))
+* **base:** lukkeknappen i Dialog får navn på brukerens språk ([#505](https://github.com/Kystverket/styrbord/issues/505)) ([c857f46](https://github.com/Kystverket/styrbord/commit/c857f46b0fbbd8ed6140f648c16cc4650e598a9c))
+* **base:** Popover har grå kant når data-color ikke er satt ([#506](https://github.com/Kystverket/styrbord/issues/506)) ([b9c2a3d](https://github.com/Kystverket/styrbord/commit/b9c2a3d3158e9a433ea490181f4cdc0a12af71ba))
+* **base:** Stepper kutter ikke stegnavn og har strekene midt på sirklene ([#504](https://github.com/Kystverket/styrbord/issues/504)) ([f3c8b23](https://github.com/Kystverket/styrbord/commit/f3c8b23b8beedf44f75c54f05176d8646d7c701c))
+
 ## [2.24.3](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.2...styrbord-v2.24.3) (2026-12-18)
 
 
