@@ -20,7 +20,7 @@ tokenStyle.textContent = `:root { ${Object.entries(colors.light)
 // Only colours are exported as JS. These are the resolved values from kystverket.css at the default size.
 // The font itself is declared in manager-head.html.
 tokenStyle.textContent +=
-  ' :root { --ds-border-radius-default: 0.25rem; --ds-border-radius-md: 0.25rem; --ds-font-size-3: 0.875rem; --ds-font-weight-regular: 300; --ds-font-weight-medium: 500; --ds-font-weight-semibold: 700; --ds-font-family: Museo sans; --ds-size-2: 0.5rem; }';
+  ' :root { --ds-border-radius-default: 0.25rem; --ds-border-radius-md: 0.25rem; --ds-font-size-3: 0.875rem; --ds-font-weight-regular: 300; --ds-font-weight-medium: 500; --ds-font-weight-semibold: 700; --ds-font-family: Museo sans; --ds-size-2: 0.5rem; --ds-border-width-focus: 3px; }';
 document.head.append(tokenStyle);
 
 // Storybook names the category toggles "Collapse"/"Expand", which hides the category name from screen readers, and
@@ -46,6 +46,43 @@ new MutationObserver(fixRootToggles).observe(document.body, {
   subtree: true,
   characterData: true,
   attributeFilter: ['aria-label'],
+});
+
+// The arrow keys move Storybook's highlight through the tree without moving focus (focus sits on the menu, or on the
+// page once Storybook blurs a category toggle), so the highlight is all a keyboard user sees. Storybook marks it with a
+// background from a rule we cannot target: mark the item instead, and manager-head.html gives it the focus ring. Only
+// while the keyboard is in use and no other element shows its own focus, or there would be two rings.
+let usingKeyboard = false;
+const markHighlight = () => {
+  const tree = document.getElementById('storybook-explorer-tree');
+  const refId = tree?.getAttribute('data-highlighted-ref-id');
+  const itemId = tree?.getAttribute('data-highlighted-item-id');
+  const focused = document.activeElement;
+  const item =
+    tree && refId && itemId
+      ? tree.querySelector(`[data-ref-id="${CSS.escape(refId)}"][data-item-id="${CSS.escape(itemId)}"]`)
+      : null;
+  const focusIsElsewhere =
+    focused && focused !== document.body && focused.id !== 'storybook-explorer-menu' && !item?.contains(focused);
+  const marked = usingKeyboard && !focusIsElsewhere ? item : null;
+  for (const element of document.querySelectorAll('[data-keyboard-highlight]')) {
+    if (element !== marked) element.removeAttribute('data-keyboard-highlight');
+  }
+  if (marked && !marked.hasAttribute('data-keyboard-highlight')) marked.setAttribute('data-keyboard-highlight', '');
+};
+document.addEventListener('keydown', (event) => {
+  if (['Tab', 'ArrowUp', 'ArrowDown'].includes(event.key)) usingKeyboard = true;
+});
+document.addEventListener('pointerdown', () => {
+  usingKeyboard = false;
+  markHighlight();
+});
+document.addEventListener('focusin', markHighlight);
+document.addEventListener('focusout', () => requestAnimationFrame(markHighlight));
+new MutationObserver(markHighlight).observe(document.body, {
+  childList: true,
+  subtree: true,
+  attributeFilter: ['data-highlighted-item-id'],
 });
 
 // storybook-addon-tag-badges 3.x only reads `style`; it ignores the old `bgColor`/`fgColor`. These follow Styrbord's
