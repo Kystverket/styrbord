@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.24.3](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.2...styrbord-v2.24.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **base:** SlotDialog får ikke vannrett scrollbar på grunn av lukkeknappen ([#499](https://github.com/Kystverket/styrbord/issues/499)) ([27706ed](https://github.com/Kystverket/styrbord/commit/27706ed4f8c0d54b79e9914c6cf358d5b6f2cebf))
+
 ## [2.24.2](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.1...styrbord-v2.24.2) (2026-12-16)
 
 
