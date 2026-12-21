@@ -23,17 +23,11 @@ tokenStyle.textContent +=
   ' :root { --ds-border-radius-default: 0.25rem; --ds-border-radius-md: 0.25rem; --ds-font-size-3: 0.875rem; --ds-font-weight-regular: 300; --ds-font-weight-medium: 500; --ds-font-weight-semibold: 700; --ds-font-family: Museo sans; --ds-size-2: 0.5rem; }';
 document.head.append(tokenStyle);
 
-// Storybook names the category toggles "Collapse"/"Expand", which hides the category name from screen readers, and
-// shows it as a tooltip that is not linked to the toggle. React sets the label again on every toggle, so keep watching.
-const rootToggle = '[data-action="collapse-root"]';
+// Storybook names the category toggles "Collapse"/"Expand", which hides the category name from screen readers.
+// React sets the label again on every toggle, so keep watching.
 const nameFromText = () => {
-  for (const toggle of document.querySelectorAll(`${rootToggle}[aria-label]`)) {
+  for (const toggle of document.querySelectorAll('[data-action="collapse-root"][aria-label]')) {
     toggle.removeAttribute('aria-label');
-  }
-  if (document.querySelector(`${rootToggle}:is(:hover, :focus-visible)`)) {
-    for (const tooltip of document.querySelectorAll<HTMLElement>('[role="tooltip"]')) {
-      tooltip.style.display = 'none';
-    }
   }
 };
 new MutationObserver(nameFromText).observe(document.body, {

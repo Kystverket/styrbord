@@ -124,9 +124,12 @@
   .sidebar-container .sidebar-subheading {
     margin-bottom: var(--ds-size-2);
   }
+  /* Same size as the menu items below, so the whole row is clickable. */
   .sidebar-container .sidebar-subheading [data-action='collapse-root'] {
     color: var(--ds-color-neutral-text-default);
-    height: auto;
+    flex: 1;
+    height: 30px;
+    justify-content: flex-start;
     /* Storybook sets the line height to the font size and clips the overflow, which cut off descenders (the g in
        Grunnleggende). */
     line-height: 1.5;
