@@ -1,4 +1,7 @@
 {
+  "alert": {
+    "close": "Lukk varsel"
+  },
   "colorSchemeToggle": {
     "toDark": "Byt til mørk modus",
     "toLight": "Byt til lys modus"

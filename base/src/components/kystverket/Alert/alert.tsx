@@ -1,9 +1,10 @@
 import classes from './alert.module.css';
 import React from 'react';
 import Icon from '../Icon/icon';
-import { Surface, DataColor, Heading } from '~/main';
+import { Surface, DataColor, Heading, Button } from '~/main';
 import { Alert as DsAlert, AlertProps as DsAlertProps } from '@digdir/designsystemet-react';
 import { smaller } from '../../../utils/sizing';
+import { useTranslation } from '~/translations';
 
 export type AlertProps = DsAlertProps & {
   title?: string;
@@ -12,7 +13,9 @@ export type AlertProps = DsAlertProps & {
   width?: 'content' | 'md' | 'full';
   'data-size'?: 'sm' | 'md' | 'lg';
   className?: string;
-  role?: 'status';
+  /** Leses bare opp hvis elementet med rollen finnes på siden før meldingen settes inn. Se docs/varsler.md. */
+  role?: 'alert' | 'status';
+  /** Viser en lukkeknapp. Et viktig varsel bør ikke kunne lukkes. */
   onDismiss?: () => void;
   'border-style'?: 'none' | 'solid';
   'data-color'?: DataColor;
@@ -25,8 +28,10 @@ const Alert = ({
   width = 'content',
   className = '',
   'border-style': borderStyle = 'solid',
+  onDismiss,
   ...props
 }: AlertProps) => {
+  const { t } = useTranslation();
   const classNames = [classes.alert, className, classes['width-' + width]];
 
   if (borderStyle === 'solid') {
@@ -34,25 +39,29 @@ const Alert = ({
   }
 
   return (
-    <DsAlert className={classNames.join(' ')} style={props.style} {...props}>
+    <DsAlert className={classNames.join(' ')} style={props.style} {...props} data-size={dataSize}>
       <Surface horizontal justify="between" align="start" gap={2}>
         <Surface horizontal align="start" gap={2}>
           <Surface gap={1}>
-            {title && (
-              <Heading data-size={smaller(smaller(dataSize))}>
-                <span role={props.role}>{title}</span>
-              </Heading>
-            )}
+            {title && <Heading data-size={smaller(smaller(dataSize))}>{title}</Heading>}
             <div data-size={dataSize}>
               {text}
               {props.children}
             </div>
           </Surface>
         </Surface>
-        {props.onDismiss ? (
-          <button className={classes.closeButton} onClick={props.onDismiss}>
+        {onDismiss ? (
+          <Button
+            variant="ghost"
+            color="neutral"
+            size="sm"
+            icon
+            className={classes.closeButton}
+            onClick={onDismiss}
+            aria-label={t('alert.close')}
+          >
             <Icon material="close" />
-          </button>
+          </Button>
         ) : null}
       </Surface>
     </DsAlert>

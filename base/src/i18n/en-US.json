@@ -1,4 +1,7 @@
 {
+  "alert": {
+    "close": "Close alert"
+  },
   "colorSchemeToggle": {
     "toDark": "Switch to dark mode",
     "toLight": "Switch to light mode"
