@@ -12,8 +12,10 @@ import {
   Icon,
   Paragraph,
   Switch,
+  Tabs,
   Tag,
   TextInput,
+  ToggleGroup,
 } from '~/main';
 import cat1 from '@assets/img/cats/Cat 1.jpg';
 import cat2 from '@assets/img/cats/Cat 2.jpg';
@@ -36,8 +38,10 @@ const scaleLabel: Record<Scale, string> = {
   proposal: 'Forslag',
 };
 
+const scales = ['current', 'proposal'] as const;
+
 const cellStyle: CSSProperties = {
-  padding: '0.25rem 0.75rem',
+  padding: '0.625rem 0.75rem',
   textAlign: 'right',
   fontVariantNumeric: 'tabular-nums',
   borderBottom: '1px solid var(--ds-color-neutral-border-subtle)',
@@ -49,8 +53,12 @@ const headerCellStyle: CSSProperties = {
   borderBottom: '1px solid var(--ds-color-neutral-border-default)',
 };
 
-/** Resolves `--ds-size-{token}` to px inside the given scale and mode. */
-function ResolvedSize({ token, mode, scale }: Readonly<{ token: number; mode: Mode; scale: Scale }>) {
+const groupStartStyle: CSSProperties = {
+  borderInlineStart: '1px solid var(--ds-color-neutral-border-default)',
+};
+
+/** Measures `--ds-size-{token}` in px inside the given scale and mode. */
+function useResolvedSize(token: number, mode: Mode, scale: Scale) {
   const probe = useRef<HTMLSpanElement>(null);
   const [px, setPx] = useState<string>('');
 
@@ -61,23 +69,44 @@ function ResolvedSize({ token, mode, scale }: Readonly<{ token: number; mode: Mo
     if (next !== px) setPx(next);
   });
 
+  const element = (
+    <span data-size-scale={scale} style={{ display: 'contents' }}>
+      <span
+        ref={probe}
+        data-size={mode}
+        aria-hidden
+        style={{ position: 'absolute', visibility: 'hidden', width: `var(--ds-size-${token})` }}
+      />
+    </span>
+  );
+
+  return [px, element] as const;
+}
+
+/** Proposal values that differ from today's are bold, so it needs both. */
+function ResolvedSize({
+  token,
+  mode,
+  scale,
+  groupStart,
+}: Readonly<{ token: number; mode: Mode; scale: Scale; groupStart: boolean }>) {
+  const [currentPx, currentProbe] = useResolvedSize(token, mode, 'current');
+  const [proposalPx, proposalProbe] = useResolvedSize(token, mode, 'proposal');
+  const px = scale === 'current' ? currentPx : proposalPx;
+  const changed = scale === 'proposal' && px !== '' && px !== currentPx;
   const onGrid = px !== '' && Number(px) % 4 === 0;
 
   return (
     <td
       style={{
         ...cellStyle,
+        ...(groupStart && groupStartStyle),
+        fontWeight: changed ? 700 : undefined,
         color: onGrid ? 'var(--ds-color-neutral-text-default)' : 'var(--ds-color-danger-text-subtle)',
       }}
     >
-      <span data-size-scale={scale} style={{ display: 'contents' }}>
-        <span
-          ref={probe}
-          data-size={mode}
-          aria-hidden
-          style={{ position: 'absolute', visibility: 'hidden', width: `var(--ds-size-${token})` }}
-        />
-      </span>
+      {currentProbe}
+      {proposalProbe}
       {px}
     </td>
   );
@@ -90,8 +119,8 @@ function ScaleTable() {
         Størrelsesskala: dagens og forslaget
       </Heading>
       <Paragraph>
-        Verdiene er px. Rødt betyr at verdien ikke er delelig med 4. I forslaget bruker large den felles 4 px-skalaen
-        direkte, mens medium ligger ett trinn ned og small to trinn ned.
+        Verdiene er px. Fet skrift betyr at forslaget endrer verdien. Rødt betyr at verdien ikke er delelig med 4. I
+        forslaget bruker large den felles 4 px-skalaen direkte, mens medium ligger ett trinn ned og small to trinn ned.
       </Paragraph>
       <table style={{ borderCollapse: 'collapse', width: 'max-content', position: 'relative' }}>
         <thead>
@@ -99,17 +128,17 @@ function ScaleTable() {
             <th style={{ ...headerCellStyle, textAlign: 'left' }} rowSpan={2}>
               Token
             </th>
-            {modes.map((mode) => (
-              <th key={mode} style={{ ...headerCellStyle, textAlign: 'center' }} colSpan={2}>
-                {mode}
+            {scales.map((scale) => (
+              <th key={scale} style={{ ...headerCellStyle, ...groupStartStyle, textAlign: 'center' }} colSpan={3}>
+                {scaleLabel[scale]}
               </th>
             ))}
           </tr>
           <tr>
-            {modes.map((mode) =>
-              (['current', 'proposal'] as const).map((scale) => (
-                <th key={`${mode}-${scale}`} style={headerCellStyle}>
-                  {scaleLabel[scale]}
+            {scales.map((scale) =>
+              modes.map((mode, i) => (
+                <th key={`${scale}-${mode}`} style={{ ...headerCellStyle, ...(i === 0 && groupStartStyle) }}>
+                  {mode}
                 </th>
               )),
             )}
@@ -119,9 +148,9 @@ function ScaleTable() {
           {tokens.map((token) => (
             <tr key={token}>
               <td style={{ ...cellStyle, textAlign: 'left', fontFamily: 'monospace' }}>--ds-size-{token}</td>
-              {modes.map((mode) =>
-                (['current', 'proposal'] as const).map((scale) => (
-                  <ResolvedSize key={`${mode}-${scale}`} token={token} mode={mode} scale={scale} />
+              {scales.map((scale) =>
+                modes.map((mode, i) => (
+                  <ResolvedSize key={`${scale}-${mode}`} token={token} mode={mode} scale={scale} groupStart={i === 0} />
                 )),
               )}
             </tr>
@@ -233,6 +262,27 @@ function ComponentsInMode({ mode }: Readonly<{ mode: Mode }>) {
       </div>
 
       <TextInput label="Navn" value="Ola Nordmann" readOnly />
+
+      {/* Neutral secondary: the proposed Styrbord default (draft PR), set here by hand. */}
+      <ToggleGroup defaultValue="innboks" aria-label="Mappe" data-color="neutral" variant="secondary">
+        <ToggleGroup.Item value="innboks">Innboks</ToggleGroup.Item>
+        <ToggleGroup.Item value="utkast">Utkast</ToggleGroup.Item>
+        <ToggleGroup.Item value="arkiv">Arkiv</ToggleGroup.Item>
+      </ToggleGroup>
+
+      <Tabs defaultValue="biler">
+        <Tabs.List>
+          <Tabs.Tab value="biler">
+            <Icon material="directions_car" aria-hidden />
+            Biler
+          </Tabs.Tab>
+          <Tabs.Tab value="sykler">
+            <Icon material="pedal_bike" aria-hidden />
+            Sykler
+          </Tabs.Tab>
+          <Tabs.Tab value="båter">Båter</Tabs.Tab>
+        </Tabs.List>
+      </Tabs>
     </div>
   );
 }
