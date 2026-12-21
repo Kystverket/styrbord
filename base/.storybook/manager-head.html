@@ -41,7 +41,11 @@
   }
 
   #root > div {
+    /* Room for the focus ring around the sidebar items, which the sidebar clips: the sidebar moves out by this much and
+       its content (header, search, menu) moves back in, so the content stays at 21px. */
+    --sidebar-focus-room: calc(var(--ds-border-width-focus) * 2);
     padding: 21px !important;
+    padding-inline-start: calc(21px - var(--sidebar-focus-room)) !important;
     /* Fjerne padding siden ui blir sær på mobil ellers*/
     @media (width < 600px) {
       padding-inline: 0 !important;
@@ -103,7 +107,10 @@
   }
 
   .sidebar-container .sidebar-header {
-    padding-left: 0;
+    padding-left: var(--sidebar-focus-room);
+  }
+  #storybook-explorer-menu {
+    padding-inline-start: var(--sidebar-focus-room);
   }
   .sidebar-container .sidebar-header a {
     font-size: 20px;
@@ -189,7 +196,7 @@
     border-radius: var(--ds-border-radius-default) !important;
     font-size: var(--ds-font-size-3);
     font-weight: var(--ds-font-weight-regular);
-    margin: 0 !important;
+    margin: 0 0 0 var(--sidebar-focus-room) !important;
     height: 42px !important;
   }
 
@@ -233,17 +240,17 @@
     background: var(--ds-color-primary-surface-tinted) !important;
   }
 
-  /* Designsystemet's inset focus ring (.ds-focus--inset): the menu clips anything outside the items.
-     data-keyboard-highlight is set in manager.ts. */
+  /* Designsystemet's focus ring (.ds-focus), in the room from --sidebar-focus-room. data-keyboard-highlight is set in
+     manager.ts. */
   .sidebar-container
     :is(
       .sidebar-item[data-keyboard-highlight],
       .sidebar-item:has(:focus-visible),
       [data-action='collapse-root']:focus-visible
     ) {
-    box-shadow: inset 0 0 0 calc(var(--ds-border-width-focus) * 2) var(--ds-color-focus-inner);
+    box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-inner);
     outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer) !important;
-    outline-offset: calc(var(--ds-border-width-focus) * -1);
+    outline-offset: var(--ds-border-width-focus);
   }
   .sidebar-container .sidebar-item :focus-visible {
     outline: none !important;
