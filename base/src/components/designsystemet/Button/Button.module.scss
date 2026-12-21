@@ -8,6 +8,8 @@
   --dsc-button-gap: 0;
   --icon-size: var(--ds-size-7);
 
+  // Icons otherwise inherit the text weight (Icon). Button text is 500, and a 500 icon looks too heavy
+  // next to it, a 300 icon too faint, so pin it one step below the text. Same as the selected tab.
   :global(.material-symbols-outlined) {
     font-weight: 400;
   }
