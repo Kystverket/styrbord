@@ -7,7 +7,7 @@
   }
   .closeButton {
     flex-shrink: 0;
-    /* Same value on both: keeps a one-line alert from growing and the button as close to the top as to the right. */
+    /* Pulls the button into the alert's padding, so it doesn't make a one-line alert taller. */
     margin-block: calc(var(--ds-size-2) * -1);
     margin-inline-end: calc(var(--ds-size-2) * -1);
   }
