@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button, ButtonProps } from './Button';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
-import { Icon } from '~/main';
+import { Icon, Surface } from '~/main';
 
 const meta = {
   title: 'Komponenter/Handlinger/Button',
@@ -29,6 +29,9 @@ const meta = {
           '| `dashed` | `secondary` + ekstra CSS |',
           '',
           'Eksempler fra Designsystemet må oversettes gjennom tabellen over.',
+          '',
+          '**Ikonknapper og lukkeknapper** er nesten alltid nøytrale (`data-color="neutral"`). En hovedhandling',
+          'er en knapp med tekst, ikke en ikonknapp. Se `docs/knapper.md`.',
         ].join('\n'),
       },
     },
@@ -121,4 +124,34 @@ export const WithIcon: Story = {
 
 export const WithTooltip: Story = {
   args: { ...defaultProps, variant: 'filled', tooltip: 'Lagre endringene dine' },
+};
+
+export const IconButtons: Story = {
+  name: 'Ikonknapper',
+  args: defaultProps,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Ikonknapper er nøytrale, både i `ghost` og `outline`. Lukkeknappen er `ghost` og har et `aria-label` ' +
+          'som sier hva som lukkes.',
+      },
+    },
+  },
+  render: () => (
+    <Surface horizontal gap={2} align="center">
+      <Button variant="ghost" data-color="neutral" icon aria-label="Lukk varsel">
+        <Icon material="close" />
+      </Button>
+      <Button variant="ghost" data-color="neutral" icon aria-label="Flere valg">
+        <Icon material="more_vert" />
+      </Button>
+      <Button variant="outline" data-color="neutral" icon aria-label="Rediger">
+        <Icon material="edit" />
+      </Button>
+      <Button variant="outline" data-color="neutral" icon aria-label="Last ned">
+        <Icon material="download" />
+      </Button>
+    </Surface>
+  ),
 };
