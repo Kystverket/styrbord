@@ -20,7 +20,7 @@ tokenStyle.textContent = `:root { ${Object.entries(colors.light)
 // Only colours are exported as JS. These are the resolved values from kystverket.css at the default size.
 // The font itself is declared in manager-head.html.
 tokenStyle.textContent +=
-  ' :root { --ds-border-radius-default: 0.25rem; --ds-border-radius-md: 0.25rem; --ds-font-size-2: 0.8125rem; --ds-font-size-3: 0.875rem; --ds-font-weight-regular: 300; --ds-font-weight-medium: 500; --ds-font-weight-semibold: 700; --ds-font-family: Museo sans; --ds-size-2: 0.5rem; --ds-border-width-focus: 3px; }';
+  ' :root { --ds-border-radius-default: 0.25rem; --ds-border-radius-md: 0.25rem; --ds-font-size-3: 0.875rem; --ds-font-weight-regular: 300; --ds-font-weight-medium: 500; --ds-font-weight-semibold: 700; --ds-font-family: Museo sans; --ds-size-2: 0.5rem; --ds-border-width-focus: 3px; }';
 document.head.append(tokenStyle);
 
 // Storybook names the category toggles "Collapse"/"Expand", which hides the category name from screen readers, and
