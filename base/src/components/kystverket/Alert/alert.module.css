@@ -7,8 +7,9 @@
   }
   .closeButton {
     flex-shrink: 0;
-    /* Keeps the button from making a one-line alert taller; follows the button's own data-size. */
+    /* Same value on both: keeps a one-line alert from growing and the button as close to the top as to the right. */
     margin-block: calc(var(--ds-size-2) * -1);
+    margin-inline-end: calc(var(--ds-size-2) * -1);
   }
   .alert {
     --dsc-alert-border-width: 0;
