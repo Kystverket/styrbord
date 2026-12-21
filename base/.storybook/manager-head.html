@@ -153,9 +153,32 @@
     margin-inline-end: 0;
   }
   /* The selected item gets a 1px-wide "Skip to content" link beside it, which pushed its badge 1px to the left. Out of
-     the flow, it takes no room; focused, it stays as Storybook shows it. */
-  .sidebar-container .sidebar-item a[href='#storybook-preview-wrapper']:not(:focus) {
+     the flow, it takes no room; focused, it covers the item. */
+  .sidebar-container .sidebar-item a[href^='#'] {
     position: absolute;
+  }
+  .sidebar-container .sidebar-item a[href^='#']:focus {
+    height: auto !important;
+    inset: 0;
+    width: auto !important;
+  }
+  /* Designsystemet's skip link (.ds-skip-link) when focused. */
+  .sidebar-container .sidebar-header > a[href^='#']:focus,
+  .sidebar-container .sidebar-item a[href^='#']:focus,
+  #storybook-preview-wrapper > a[href^='#']:focus {
+    background: var(--ds-color-primary-surface-hover) !important;
+    border-radius: var(--ds-border-radius-md);
+    box-shadow: none;
+    color: var(--ds-color-primary-text-default) !important;
+    display: grid;
+    font-size: var(--ds-font-size-3);
+    font-weight: var(--ds-font-weight-medium);
+    opacity: 1;
+    outline: none !important;
+    place-items: center;
+    text-decoration: underline;
+    text-decoration-thickness: max(1px, 0.0625rem);
+    text-underline-offset: max(5px, 0.25rem);
   }
   .sidebar-container .sidebar-item:hover {
     background: var(--ds-color-primary-surface-tinted);
@@ -221,7 +244,7 @@
     pointer-events: none;
   }
 
-  /* Also removes Storybook's background on the item the arrow keys point at; it gets the focus ring below instead. */
+  /* Also removes the background Storybook puts on the item its arrow keys point at. */
   [data-ref-id='storybook_internal']:not([data-selected='true']):is(
       [data-nodetype='component'],
       [data-nodetype='group'],
@@ -240,14 +263,9 @@
     background: var(--ds-color-primary-surface-tinted) !important;
   }
 
-  /* Designsystemet's focus ring (.ds-focus), in the room from --sidebar-focus-room. data-keyboard-highlight is set in
-     manager.ts. */
+  /* Designsystemet's focus ring (.ds-focus), in the room from --sidebar-focus-room. Not for the skip link, styled above. */
   .sidebar-container
-    :is(
-      .sidebar-item[data-keyboard-highlight],
-      .sidebar-item:has(:focus-visible),
-      [data-action='collapse-root']:focus-visible
-    ) {
+    :is(.sidebar-item:has(:focus-visible:not([href^='#'])), [data-action='collapse-root']:focus-visible) {
     box-shadow: 0 0 0 var(--ds-border-width-focus) var(--ds-color-focus-inner);
     outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer) !important;
     outline-offset: var(--ds-border-width-focus);

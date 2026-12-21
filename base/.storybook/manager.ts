@@ -48,41 +48,61 @@ new MutationObserver(fixRootToggles).observe(document.body, {
   attributeFilter: ['aria-label'],
 });
 
-// The arrow keys move Storybook's highlight through the tree without moving focus (focus sits on the menu, or on the
-// page once Storybook blurs a category toggle), so the highlight is all a keyboard user sees. Storybook marks it with a
-// background from a rule we cannot target: mark the item instead, and manager-head.html gives it the focus ring. Only
-// while the keyboard is in use and no other element shows its own focus, or there would be two rings.
-let usingKeyboard = false;
-const markHighlight = () => {
-  const tree = document.getElementById('storybook-explorer-tree');
-  const refId = tree?.getAttribute('data-highlighted-ref-id');
-  const itemId = tree?.getAttribute('data-highlighted-item-id');
-  const focused = document.activeElement;
-  const item =
-    tree && refId && itemId
-      ? tree.querySelector(`[data-ref-id="${CSS.escape(refId)}"][data-item-id="${CSS.escape(itemId)}"]`)
-      : null;
-  const focusIsElsewhere =
-    focused && focused !== document.body && focused.id !== 'storybook-explorer-menu' && !item?.contains(focused);
-  const marked = usingKeyboard && !focusIsElsewhere ? item : null;
-  for (const element of document.querySelectorAll('[data-keyboard-highlight]')) {
-    if (element !== marked) element.removeAttribute('data-keyboard-highlight');
-  }
-  if (marked && !marked.hasAttribute('data-keyboard-highlight')) marked.setAttribute('data-keyboard-highlight', '');
+// Storybook takes the menu items out of the tab order and moves a highlight with the arrow keys instead, without moving
+// focus: screen readers announce nothing, the arrows start from the last highlight rather than from where focus is, and
+// Enter opens the highlighted item. Make every item a Tab stop, as in Designsystemet's own menu, and keep the tree's
+// keys away from Storybook so the focused element handles them. The menu itself then needs no Tab stop of its own; -1
+// still lets Storybook focus it as a landmark.
+const menu = '#storybook-explorer-menu';
+const skipLinkText: Record<string, string> = {
+  'Skip to content': 'Hopp til innhold',
+  'Skip to sidebar': 'Hopp til menyen',
 };
-document.addEventListener('keydown', (event) => {
-  if (['Tab', 'ArrowUp', 'ArrowDown'].includes(event.key)) usingKeyboard = true;
-});
-document.addEventListener('pointerdown', () => {
-  usingKeyboard = false;
-  markHighlight();
-});
-document.addEventListener('focusin', markHighlight);
-document.addEventListener('focusout', () => requestAnimationFrame(markHighlight));
-new MutationObserver(markHighlight).observe(document.body, {
+const fixMenu = () => {
+  const menuElement = document.querySelector(menu);
+  if (menuElement?.getAttribute('tabindex') === '0') menuElement.setAttribute('tabindex', '-1');
+  for (const item of document.querySelectorAll(`${menu} :is(a, button)[tabindex="-1"]`)) {
+    item.setAttribute('tabindex', '0');
+  }
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    const text = link.firstChild;
+    if (text?.nodeType === Node.TEXT_NODE && text.nodeValue && text.nodeValue in skipLinkText) {
+      text.nodeValue = skipLinkText[text.nodeValue];
+    }
+  }
+};
+new MutationObserver(fixMenu).observe(document.body, {
   childList: true,
   subtree: true,
-  attributeFilter: ['data-highlighted-item-id'],
+  characterData: true,
+  attributeFilter: ['tabindex'],
+});
+document.addEventListener(
+  'keydown',
+  (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !target.closest(menu)) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' '].includes(event.key)) return;
+    event.stopPropagation();
+    const expanded = target.getAttribute('aria-expanded');
+    if ((event.key === 'ArrowRight' && expanded === 'false') || (event.key === 'ArrowLeft' && expanded === 'true')) {
+      target.click();
+    }
+  },
+  true,
+);
+
+// The skip links point at elements that cannot take focus, so focus stayed where it was. Move it there; into the
+// preview iframe when the target holds one, so the next Tab lands in the story.
+document.addEventListener('click', (event) => {
+  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+  const target = link && document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  if (!target) return;
+  const focusTarget = target.querySelector('iframe') ?? target;
+  if (!focusTarget.hasAttribute('tabindex') && focusTarget.tabIndex < 0) focusTarget.setAttribute('tabindex', '-1');
+  event.preventDefault();
+  focusTarget.focus();
 });
 
 // storybook-addon-tag-badges 3.x only reads `style`; it ignores the old `bgColor`/`fgColor`. These follow Styrbord's
