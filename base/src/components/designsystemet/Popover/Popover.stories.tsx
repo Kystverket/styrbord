@@ -154,6 +154,7 @@ DottedUnderline.parameters = {
 const VariantsMap: {
   [key: string]: { [key: string]: string };
 } = {
+  standard: {},
   neutralDefault: {
     'data-color': 'neutral',
   },
