@@ -23,16 +23,28 @@ tokenStyle.textContent +=
   ' :root { --ds-border-radius-default: 0.25rem; --ds-border-radius-md: 0.25rem; --ds-font-size-3: 0.875rem; --ds-font-weight-regular: 300; --ds-font-weight-medium: 500; --ds-font-weight-semibold: 700; --ds-font-family: Museo sans; --ds-size-2: 0.5rem; }';
 document.head.append(tokenStyle);
 
-// Storybook names the category toggles "Collapse"/"Expand", which hides the category name from screen readers.
-// React sets the label again on every toggle, so keep watching.
-const nameFromText = () => {
-  for (const toggle of document.querySelectorAll('[data-action="collapse-root"][aria-label]')) {
+// Storybook names the category toggles "Collapse"/"Expand", which hides the category name from screen readers, and
+// shows the same text as a tooltip that is not linked to the toggle. React sets both again on every toggle, so keep
+// watching. Change the text node's value, not the node: React keeps a reference to it.
+const rootToggle = '[data-action="collapse-root"]';
+const tooltipText: Record<string, string> = { Collapse: 'Skjul', Expand: 'Vis' };
+const fixRootToggles = () => {
+  for (const toggle of document.querySelectorAll(`${rootToggle}[aria-label]`)) {
     toggle.removeAttribute('aria-label');
   }
+  if (!document.querySelector(`${rootToggle}:is(:hover, :focus-visible)`)) return;
+  for (const tooltip of document.querySelectorAll('[role="tooltip"]')) {
+    const walker = document.createTreeWalker(tooltip, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      if (text.nodeValue && text.nodeValue in tooltipText) text.nodeValue = tooltipText[text.nodeValue];
+    }
+  }
 };
-new MutationObserver(nameFromText).observe(document.body, {
+new MutationObserver(fixRootToggles).observe(document.body, {
   childList: true,
   subtree: true,
+  characterData: true,
   attributeFilter: ['aria-label'],
 });
 
