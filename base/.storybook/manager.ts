@@ -20,37 +20,90 @@ tokenStyle.textContent = `:root { ${Object.entries(colors.light)
 // Only colours are exported as JS. These are the resolved values from kystverket.css at the default size.
 // The font itself is declared in manager-head.html.
 tokenStyle.textContent +=
-  ' :root { --ds-border-radius-default: 0.25rem; --ds-border-radius-md: 0.25rem; --ds-font-size-3: 0.875rem; --ds-font-weight-regular: 300; --ds-font-weight-medium: 500; --ds-font-weight-semibold: 700; --ds-font-family: Museo sans; --ds-size-2: 0.5rem; }';
+  ' :root { --ds-border-radius-default: 0.25rem; --ds-border-radius-md: 0.25rem; --ds-font-size-3: 0.875rem; --ds-font-weight-regular: 300; --ds-font-weight-medium: 500; --ds-font-weight-semibold: 700; --ds-font-family: Museo sans; --ds-size-2: 0.5rem; --ds-border-width-focus: 3px; }';
 document.head.append(tokenStyle);
 
-// The top-level categories (Foundations, Components, …) are headings, not folders, so they always stay open. Storybook
-// has no setting for that: stop the click on their toggle before it reaches React. Enter and Space end up here too,
-// since Storybook leaves those to the button's native click. The arrow is hidden in manager-head.html.
+// Storybook names the category toggles "Collapse"/"Expand", which hides the category name from screen readers, and
+// shows the same text as a tooltip that is not linked to the toggle. React sets both again on every toggle, so keep
+// watching. Change the text node's value, not the node: React keeps a reference to it.
+const rootToggle = '[data-action="collapse-root"]';
+const tooltipText: Record<string, string> = { Collapse: 'Lukk', Expand: 'Åpne' };
+const fixRootToggles = () => {
+  for (const toggle of document.querySelectorAll(`${rootToggle}[aria-label]`)) {
+    toggle.removeAttribute('aria-label');
+  }
+  if (!document.querySelector(`${rootToggle}:is(:hover, :focus-visible)`)) return;
+  for (const tooltip of document.querySelectorAll('[role="tooltip"]')) {
+    const walker = document.createTreeWalker(tooltip, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      if (text.nodeValue && text.nodeValue in tooltipText) text.nodeValue = tooltipText[text.nodeValue];
+    }
+  }
+};
+new MutationObserver(fixRootToggles).observe(document.body, {
+  childList: true,
+  subtree: true,
+  characterData: true,
+  attributeFilter: ['aria-label'],
+});
+
+// Storybook takes the menu items out of the tab order and moves a highlight with the arrow keys instead, without moving
+// focus: screen readers announce nothing, the arrows start from the last highlight rather than from where focus is, and
+// Enter opens the highlighted item. Make every item a Tab stop, as in Designsystemet's own menu, and keep the tree's
+// keys away from Storybook so the focused element handles them. The menu itself then needs no Tab stop of its own; -1
+// still lets Storybook focus it as a landmark.
+const menu = '#storybook-explorer-menu';
+const skipLinkText: Record<string, string> = {
+  'Skip to content': 'Hopp til innhold',
+  'Skip to sidebar': 'Hopp til menyen',
+};
+const fixMenu = () => {
+  const menuElement = document.querySelector(menu);
+  if (menuElement?.getAttribute('tabindex') === '0') menuElement.setAttribute('tabindex', '-1');
+  for (const item of document.querySelectorAll(`${menu} :is(a, button)[tabindex="-1"]`)) {
+    item.setAttribute('tabindex', '0');
+  }
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    const text = link.firstChild;
+    if (text?.nodeType === Node.TEXT_NODE && text.nodeValue && text.nodeValue in skipLinkText) {
+      text.nodeValue = skipLinkText[text.nodeValue];
+    }
+  }
+};
+new MutationObserver(fixMenu).observe(document.body, {
+  childList: true,
+  subtree: true,
+  characterData: true,
+  attributeFilter: ['tabindex'],
+});
 document.addEventListener(
-  'click',
+  'keydown',
   (event) => {
-    if (event.target instanceof Element && event.target.closest('[data-action="collapse-root"]')) {
-      event.stopPropagation();
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !target.closest(menu)) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' '].includes(event.key)) return;
+    event.stopPropagation();
+    const expanded = target.getAttribute('aria-expanded');
+    if ((event.key === 'ArrowRight' && expanded === 'false') || (event.key === 'ArrowLeft' && expanded === 'true')) {
+      target.click();
     }
   },
   true,
 );
 
-// To a screen reader the toggle would still be a "Collapse" button that does nothing. Turn each category into a level-3
-// heading under the sidebar's "Stories" h2: the button is disabled (out of the tab order) and made presentational,
-// which only holds without global ARIA attributes, hence the removed aria-label. Storybook renders these again when
-// the sidebar changes (search, filters), so watch for new ones.
-const toHeadings = () => {
-  for (const toggle of document.querySelectorAll<HTMLButtonElement>('[data-action="collapse-root"]:not([disabled])')) {
-    toggle.disabled = true;
-    toggle.setAttribute('role', 'none');
-    toggle.removeAttribute('aria-label');
-    toggle.removeAttribute('aria-expanded');
-    toggle.parentElement?.setAttribute('role', 'heading');
-    toggle.parentElement?.setAttribute('aria-level', '3');
-  }
-};
-new MutationObserver(toHeadings).observe(document.body, { childList: true, subtree: true });
+// The skip links point at elements that cannot take focus, so focus stayed where it was. Move it there; into the
+// preview iframe when the target holds one, so the next Tab lands in the story.
+document.addEventListener('click', (event) => {
+  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+  const target = link && document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  if (!target) return;
+  const focusTarget = target.querySelector('iframe') ?? target;
+  if (!focusTarget.hasAttribute('tabindex') && focusTarget.tabIndex < 0) focusTarget.setAttribute('tabindex', '-1');
+  event.preventDefault();
+  focusTarget.focus();
+});
 
 // storybook-addon-tag-badges 3.x only reads `style`; it ignores the old `bgColor`/`fgColor`. These follow Styrbord's
 // Tag in its outline variant: --ds-border-radius-md instead of the addon's pill shape, and a 1px border (the addon
