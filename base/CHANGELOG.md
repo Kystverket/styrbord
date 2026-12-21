@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.26.1](https://github.com/Kystverket/styrbord/compare/styrbord-v2.26.0...styrbord-v2.26.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **base:** SideSheet flytter fokus inn i panelet ved åpning og holder Tab inne ([#512](https://github.com/Kystverket/styrbord/issues/512)) ([2d4020e](https://github.com/Kystverket/styrbord/commit/2d4020e751cb8e13851868270f9e8b33a6bdc76a)), closes [#511](https://github.com/Kystverket/styrbord/issues/511)
+
 ## [2.26.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.25.0...styrbord-v2.26.0) (2026-12-21)
 
 
