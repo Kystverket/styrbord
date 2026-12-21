@@ -7,6 +7,10 @@
     box-shadow: var(--ds-shadow-lg);
   }
 
+  .ds-popover:not([data-color]) {
+    border-color: var(--ds-color-neutral-border-subtle);
+  }
+
   [data-popover='inline'] {
     text-decoration-color: var(--ds-color-primary-border-default);
   }
