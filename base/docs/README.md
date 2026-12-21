@@ -51,6 +51,8 @@ export const App = () => (
 6. **Følg et mønster** når det finnes et for det du lager.
 7. **Følg Designsystemets mønstre** for feilmeldinger, påkrevde felt, knapper, lenker og systemvarsler. De er
    oversatt til Styrbord i filene under, med lenke til kilden.
+8. **Vær sparsom med `Alert`.** Lasting, fast informasjon og feil i skjema har bedre løsninger. Se
+   [varsler.md](varsler.md#vurder-heller) før du legger til en.
 
 ## Innhold
 
@@ -60,7 +62,7 @@ export const App = () => (
 | [skjema.md](skjema.md)                   | Felt, påkrevd og valgfritt, feilmeldinger, dato og klokkeslett |
 | [knapper.md](knapper.md)                 | Plassering, rekkefølge og tekst på knapper                     |
 | [lenker.md](lenker.md)                   | Lenketekst, ny fane, eksterne lenker og filer                  |
-| [varsler.md](varsler.md)                 | Systemvarsler: feilsider, `Alert`, `Dialog`, opplesning        |
+| [varsler.md](varsler.md)                 | Når du bruker `Alert`, og hva du kan bruke i stedet            |
 | [representasjon.md](representasjon.md)   | Innlogging og å handle på vegne av andre                       |
 | [patterns/README.md](patterns/README.md) | Mønstre (skjemaer, dashbord, sider): regler og kodeeksempler   |
 | [migrering-v2.md](migrering-v2.md)       | Endringer fra 1.x til 2.x                                      |

@@ -37,6 +37,12 @@ står ofte sammen med andre komponenter, for eksempel over en liste eller et kar
 med hovedhandlingen. Sett `variant="primary"` eller en annen `data-color` bare når valget er det viktigste i
 visningen.
 
+## Alert
+
+Bruk `Alert` sparsomt: når noe brukeren ikke ventet, har skjedd, og hen trenger å vite det nå. Mens noe laster,
+for informasjon som alltid står der, og for feil i skjema finnes det bedre løsninger. Se
+[varsler.md](varsler.md#vurder-heller).
+
 ## Layout: Surface
 
 `Surface` er en flex-boks med avstand, farge, kantlinje og bredde som props. Ingenting er satt før du ber om
