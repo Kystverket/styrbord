@@ -7,6 +7,24 @@
   --dsc-button-padding: var(--ds-size-2) var(--ds-size-3);
   --dsc-button-gap: 0;
   --icon-size: var(--ds-size-7);
+
+  // Icons otherwise inherit the text weight (Icon). Button text is 500, and a 500 icon looks too heavy
+  // next to it, a 300 icon too faint, so pin it one step below the text. Same as the selected tab.
+  :global(.material-symbols-outlined) {
+    font-weight: 400;
+  }
+
+  // Must be set on Icon's outer box, not the icon itself, or the box gets too tall (same as Tabs).
+  :has(> :global(.material-symbols-outlined)) {
+    --icon-size: var(--ds-font-size-5);
+    --icon-font-size: var(--ds-font-size-5);
+  }
+
+  // Icon-only: .textContent is the span Button.tsx wraps text in.
+  &:not(:has(.textContent)) :has(> :global(.material-symbols-outlined)) {
+    --icon-size: var(--ds-font-size-6);
+    --icon-font-size: var(--ds-font-size-6);
+  }
 }
 
 .textContent {

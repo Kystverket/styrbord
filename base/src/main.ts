@@ -1,6 +1,6 @@
 import { StyrbordPaletteColor, StyrbordSemanticColor } from '@kystverket/styrbord-tokens/colors';
 import './css/index.scss';
-import '@material-symbols/font-400/outlined.css';
+import './css/material-symbols.css';
 
 export type DataColor = StyrbordSemanticColor | StyrbordPaletteColor;
 export type DataColorVariant = 'base' | 'tinted';

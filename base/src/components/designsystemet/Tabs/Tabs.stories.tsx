@@ -18,28 +18,28 @@ export default {
 export const Preview: StoryFn<typeof Tabs> = (args) => (
   <Tabs {...args}>
     <Tabs.List>
-      <Tabs.Tab value="value1">Tab 1</Tabs.Tab>
-      <Tabs.Tab value="value2">Tab 2</Tabs.Tab>
-      <Tabs.Tab value="value3">Tab 3</Tabs.Tab>
+      <Tabs.Tab value="soknad">Søknad</Tabs.Tab>
+      <Tabs.Tab value="dokumenter">Dokumenter</Tabs.Tab>
+      <Tabs.Tab value="historikk">Historikk</Tabs.Tab>
     </Tabs.List>
 
-    <Tabs.Panel value="value1">content 1</Tabs.Panel>
-    <Tabs.Panel value="value2">content 2</Tabs.Panel>
-    <Tabs.Panel value="value3">content 3</Tabs.Panel>
+    <Tabs.Panel value="soknad">Opplysningene søkeren har fylt ut.</Tabs.Panel>
+    <Tabs.Panel value="dokumenter">Vedlegg og brev i saken.</Tabs.Panel>
+    <Tabs.Panel value="historikk">Hva som er gjort i saken, og av hvem.</Tabs.Panel>
   </Tabs>
 );
 
 Preview.args = {
-  defaultValue: 'value1',
+  defaultValue: 'soknad',
 };
 
 export const withButton: StoryFn<typeof Tabs> = (args) => (
   <Tabs {...args}>
     <Surface horizontal justify="between" align="center" width="full" mb={5}>
       <Tabs.List>
-        <Tabs.Tab value="value1">Tab 1</Tabs.Tab>
-        <Tabs.Tab value="value2">Tab 2</Tabs.Tab>
-        <Tabs.Tab value="value3">Tab 3</Tabs.Tab>
+        <Tabs.Tab value="soknad">Søknad</Tabs.Tab>
+        <Tabs.Tab value="dokumenter">Dokumenter</Tabs.Tab>
+        <Tabs.Tab value="historikk">Historikk</Tabs.Tab>
       </Tabs.List>
       <Button variant="filled">
         <Icon material="add" />
@@ -47,9 +47,9 @@ export const withButton: StoryFn<typeof Tabs> = (args) => (
       </Button>
     </Surface>
 
-    <Tabs.Panel value="value1">content 1</Tabs.Panel>
-    <Tabs.Panel value="value2">content 2</Tabs.Panel>
-    <Tabs.Panel value="value3">content 3</Tabs.Panel>
+    <Tabs.Panel value="soknad">Opplysningene søkeren har fylt ut.</Tabs.Panel>
+    <Tabs.Panel value="dokumenter">Vedlegg og brev i saken.</Tabs.Panel>
+    <Tabs.Panel value="historikk">Hva som er gjort i saken, og av hvem.</Tabs.Panel>
   </Tabs>
 );
 
@@ -57,9 +57,9 @@ export const withoutUnderline: StoryFn<typeof Tabs> = (args) => (
   <Tabs {...args}>
     <Surface horizontal justify="between" align="center" width="full" mb={5}>
       <Tabs.List>
-        <Tabs.Tab value="value1">Tab 1</Tabs.Tab>
-        <Tabs.Tab value="value2">Tab 2</Tabs.Tab>
-        <Tabs.Tab value="value3">Tab 3</Tabs.Tab>
+        <Tabs.Tab value="soknad">Søknad</Tabs.Tab>
+        <Tabs.Tab value="dokumenter">Dokumenter</Tabs.Tab>
+        <Tabs.Tab value="historikk">Historikk</Tabs.Tab>
       </Tabs.List>
       <Button variant="filled">
         <Icon material="add" />
@@ -67,91 +67,80 @@ export const withoutUnderline: StoryFn<typeof Tabs> = (args) => (
       </Button>
     </Surface>
 
-    <Tabs.Panel value="value1">content 1</Tabs.Panel>
-    <Tabs.Panel value="value2">content 2</Tabs.Panel>
-    <Tabs.Panel value="value3">content 3</Tabs.Panel>
+    <Tabs.Panel value="soknad">Opplysningene søkeren har fylt ut.</Tabs.Panel>
+    <Tabs.Panel value="dokumenter">Vedlegg og brev i saken.</Tabs.Panel>
+    <Tabs.Panel value="historikk">Hva som er gjort i saken, og av hvem.</Tabs.Panel>
   </Tabs>
 );
 withoutUnderline.args = {
-  defaultValue: 'value1',
+  defaultValue: 'soknad',
   underlined: false,
 };
 export const IconsOnly: StoryFn<typeof Tabs> = () => (
-  <Tabs defaultValue="car">
+  <Tabs defaultValue="soknad">
     <Tabs.List>
-      <Tooltip content="Dine biler">
-        <Tabs.Tab value="car">
-          <Icon material="calendar_month" aria-hidden />
+      <Tooltip content="Søknad">
+        <Tabs.Tab value="soknad">
+          <Icon material="description" aria-hidden />
         </Tabs.Tab>
       </Tooltip>
-      <Tooltip content="Dine sykler">
-        <Tabs.Tab value="bicycle">
-          <Icon material="error" aria-hidden />
+      <Tooltip content="Dokumenter">
+        <Tabs.Tab value="dokumenter">
+          <Icon material="folder" aria-hidden />
         </Tabs.Tab>
       </Tooltip>
-      <Tooltip content="Dine motorsykler">
-        <Tabs.Tab value="motorcycle">
-          <Icon material="lightbulb" aria-hidden />
+      <Tooltip content="Historikk">
+        <Tabs.Tab value="historikk">
+          <Icon material="history" aria-hidden />
         </Tabs.Tab>
       </Tooltip>
     </Tabs.List>
-    <Tabs.Panel value="car">Du har ingen av denne typen registrert hos oss</Tabs.Panel>
-    <Tabs.Panel value="bicycle">Du har ingen av denne typen registrert hos oss</Tabs.Panel>
-    <Tabs.Panel value="motorcycle">Du har ingen av denne typen registrert hos oss</Tabs.Panel>
+    <Tabs.Panel value="soknad">Opplysningene søkeren har fylt ut.</Tabs.Panel>
+    <Tabs.Panel value="dokumenter">Vedlegg og brev i saken.</Tabs.Panel>
+    <Tabs.Panel value="historikk">Hva som er gjort i saken, og av hvem.</Tabs.Panel>
   </Tabs>
 );
 
 export const IconsWithText: StoryFn<typeof Tabs> = () => (
-  <Tabs defaultValue="car">
+  <Tabs defaultValue="soknad">
     <Tabs.List>
-      <Tabs.Tab value="car">
-        <Icon material="person_add" aria-hidden />
-        Biler
+      <Tabs.Tab value="soknad">
+        <Icon material="description" aria-hidden />
+        Søknad
       </Tabs.Tab>
-
-      <Tabs.Tab value="bicycle">
-        <Icon material="error" aria-hidden />
-        Sykler
+      <Tabs.Tab value="dokumenter">
+        <Icon material="folder" aria-hidden />
+        Dokumenter
       </Tabs.Tab>
-
-      <Tabs.Tab value="motorcycle">
-        <Icon material="lightbulb" aria-hidden />
-        Motorsykler
+      <Tabs.Tab value="historikk">
+        <Icon material="history" aria-hidden />
+        Historikk
       </Tabs.Tab>
     </Tabs.List>
-    <Tabs.Panel value="car">Du har ingen av denne typen registrert hos oss</Tabs.Panel>
-    <Tabs.Panel value="bicycle">Du har ingen av denne typen registrert hos oss</Tabs.Panel>
-    <Tabs.Panel value="motorcycle">Du har ingen av denne typen registrert hos oss</Tabs.Panel>
+    <Tabs.Panel value="soknad">Opplysningene søkeren har fylt ut.</Tabs.Panel>
+    <Tabs.Panel value="dokumenter">Vedlegg og brev i saken.</Tabs.Panel>
+    <Tabs.Panel value="historikk">Hva som er gjort i saken, og av hvem.</Tabs.Panel>
   </Tabs>
 );
 
 export const Controlled: StoryFn<typeof Tabs> = () => {
-  const [value, setValue] = useState('value1');
+  const [value, setValue] = useState('soknad');
 
   return (
     <>
-      <Button data-size="sm" onClick={() => setValue('value3')}>
-        Choose Tab 3
+      <Button data-size="sm" onClick={() => setValue('historikk')}>
+        Vis historikk
       </Button>
       <br />
       <Tabs value={value} onChange={setValue}>
         <Tabs.List>
-          <Tabs.Tab value="value1">
-            <Icon material="person" aria-hidden />
-            Tab 1
-          </Tabs.Tab>
-          <Tabs.Tab value="value2">
-            <Icon material="chevron_left" aria-hidden />
-            Tab 2
-          </Tabs.Tab>
-          <Tabs.Tab value="value3">
-            <Icon material="pending_actions" aria-hidden />
-            Tab 3
-          </Tabs.Tab>
+          <Tabs.Tab value="soknad">Søknad</Tabs.Tab>
+          <Tabs.Tab value="dokumenter">Dokumenter</Tabs.Tab>
+          <Tabs.Tab value="historikk">Historikk</Tabs.Tab>
         </Tabs.List>
-        <Tabs.Panel value="value1">content 1</Tabs.Panel>
-        <Tabs.Panel value="value2">content 2</Tabs.Panel>
-        <Tabs.Panel value="value3">content 3</Tabs.Panel>
+        <Tabs.Panel value="soknad">Opplysningene søkeren har fylt ut.</Tabs.Panel>
+        <Tabs.Panel value="dokumenter">Vedlegg og brev i saken.</Tabs.Panel>
+        <Tabs.Panel value="historikk">Hva som er gjort i saken, og av hvem.</Tabs.Panel>
       </Tabs>
     </>
   );
