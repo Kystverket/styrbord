@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.26.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.25.0...styrbord-v2.26.0) (2026-12-21)
+
+
+### Features
+
+* **base:** ImageHoeringFarget, illustrasjon for høringer ([#509](https://github.com/Kystverket/styrbord/issues/509)) ([b2449aa](https://github.com/Kystverket/styrbord/commit/b2449aa10efdcb8fbd677871e339e740adb11350))
+
 ## [2.25.0](https://github.com/Kystverket/styrbord/compare/styrbord-v2.24.3...styrbord-v2.25.0) (2026-12-21)
 
 
