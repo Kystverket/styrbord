@@ -54,13 +54,13 @@ const Alert = ({
           <Button
             variant="ghost"
             color="neutral"
-            size="sm"
+            size={dataSize}
             icon
             className={classes.closeButton}
             onClick={onDismiss}
             aria-label={t('alert.close')}
           >
-            <Icon material="close" />
+            <Icon material="close" size={dataSize} />
           </Button>
         ) : null}
       </Surface>
