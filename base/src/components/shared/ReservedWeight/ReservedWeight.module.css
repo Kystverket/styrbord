@@ -1,0 +1,30 @@
+@layer styrbord-modules {
+  /*
+   * Holder av bredden for tykkere tekst (Primers grep fra UnderlineNav): en usynlig kopi av teksten
+   * i den tykke vekten, med høyde 0, gjør spannet like bredt som den tykke teksten. Da flytter ikke
+   * elementet seg når vekten byttes. Vekten settes med --kyv-reserved-weight, medium er standard.
+   *
+   * Kopien ligger etter teksten (::after), så spannets grunnlinje er tekstens.
+   */
+  .reserved {
+    display: inline-flex;
+    flex-direction: column;
+    max-width: 100%;
+
+    &::after {
+      content: attr(data-label);
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      font-weight: var(--kyv-reserved-weight, var(--ds-font-weight-medium));
+      user-select: none;
+      pointer-events: none;
+    }
+  }
+
+  /* Teksten selv: blir avkortet med … når plassen ikke strekker til, som i resten av komponenten. */
+  .text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
