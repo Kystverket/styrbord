@@ -35,12 +35,7 @@
     display: none !important;
   }
 
-  button[aria-label='Collapse']:hover {
-    background: var(--ds-color-primary-surface-tinted) !important;
-    color: var(--ds-color-primary-text-default) !important;
-  }
-
-  button[aria-label='Expand']:hover {
+  button[data-action='collapse-root']:hover {
     background: var(--ds-color-primary-surface-tinted) !important;
     color: var(--ds-color-primary-text-default) !important;
   }
@@ -129,21 +124,12 @@
   .sidebar-container .sidebar-subheading {
     margin-bottom: var(--ds-size-2);
   }
-  /* Top-level categories cannot be collapsed (see manager.ts), so they get no arrow and no pointer. */
-  .sidebar-container .sidebar-subheading [data-action='collapse-root'],
-  .sidebar-container .sidebar-subheading [data-action='collapse-root']:is(:hover, :active) {
-    background: none;
+  .sidebar-container .sidebar-subheading [data-action='collapse-root'] {
     color: var(--ds-color-neutral-text-default);
-    cursor: default;
     height: auto;
     /* Storybook sets the line height to the font size and clips the overflow, which cut off descenders (the g in
        Grunnleggende). */
     line-height: 1.5;
-    /* Lines the name up with the arrows of the items below; Storybook indents those 8px. */
-    padding: 0 0 0 8px;
-  }
-  .sidebar-container .sidebar-subheading [data-action='collapse-root'] > :first-child {
-    display: none;
   }
   .sidebar-container .sidebar-item a {
     gap: 0;
