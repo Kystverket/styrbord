@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { Button, Surface } from '~/main';
 import Alert, { AlertProps } from './alert';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
 
@@ -74,6 +76,33 @@ export const NormalSize: Story = {
 
 export const LargeSizeWithDismiss: Story = {
   args: { ...defaultProps, title: 'Informativ tittel', 'data-size': 'lg', onDismiss: () => {} },
+};
+
+export const AllSizes: Story = {
+  args: defaultProps,
+  render: (args) => (
+    <Surface gap={4}>
+      <Alert {...args} title="Informativ tittel" data-size="sm" onDismiss={() => {}} />
+      <Alert {...args} title="Informativ tittel" data-size="md" onDismiss={() => {}} />
+      <Alert {...args} title="Informativ tittel" data-size="lg" onDismiss={() => {}} />
+    </Surface>
+  ),
+};
+
+export const AnnouncedAfterAction: Story = {
+  args: defaultProps,
+  render: function Render() {
+    const [saved, setSaved] = useState(false);
+    return (
+      <Surface gap={4} align="start">
+        <Button variant="outline" onClick={() => setSaved(true)}>
+          Lagre
+        </Button>
+        {/* role må stå på et element som finnes før varselet settes inn, ellers leses det ikke opp. */}
+        <div role="status">{saved && <Alert data-color="success" text="Endringene er lagret." />}</div>
+      </Surface>
+    );
+  },
 };
 
 export const DefaultKort: Story = {

@@ -7,12 +7,9 @@
   }
   .closeButton {
     flex-shrink: 0;
-    font-size: 16px;
-    padding: var(--spacing-2);
-    line-height: 0px;
-    background: transparent;
-    border: 0px;
-    cursor: pointer;
+    /* Pulls the button into the alert's padding, so it doesn't make a one-line alert taller. */
+    margin-block: calc(var(--ds-size-2) * -1);
+    margin-inline-end: calc(var(--ds-size-2) * -1);
   }
   .alert {
     --dsc-alert-border-width: 0;

@@ -5,6 +5,7 @@
     { "key": "kystverket", "checks": ["untranslated"], "languages": ["nn-NO"] },
     { "key": "organisasjonsnummer", "checks": ["untranslated"], "languages": ["nn-NO"] },
     { "key": "sentralbord", "checks": ["untranslated"], "languages": ["nn-NO"] },
+    { "key": "alert.close", "checks": ["untranslated"], "languages": ["nn-NO"] },
     { "key": "filePreviewer.download", "checks": ["untranslated"], "languages": ["nn-NO"] },
     { "key": "fileUploader.attachmentsCount", "checks": ["untranslated"], "languages": ["nn-NO"] },
     { "key": "fileUploader.buttonLabel", "checks": ["untranslated"], "languages": ["nn-NO"] },
