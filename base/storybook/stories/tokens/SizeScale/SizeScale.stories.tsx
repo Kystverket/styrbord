@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Avatar,
@@ -8,12 +8,18 @@ import {
   Checkbox,
   ChipCheckbox,
   ChipRemovable,
+  Fieldset,
   Heading,
   Icon,
+  NumberInput,
   Paragraph,
+  Radio,
+  Search,
+  Select,
   Switch,
   Tabs,
   Tag,
+  TextArea,
   TextInput,
   ToggleGroup,
 } from '~/main';
@@ -287,13 +293,55 @@ function ComponentsInMode({ mode }: Readonly<{ mode: Mode }>) {
   );
 }
 
-function ComponentsSideBySide() {
+const kommuner = [
+  { value: 'bergen', label: 'Bergen' },
+  { value: 'oslo', label: 'Oslo' },
+  { value: 'tromso', label: 'Tromsø' },
+];
+
+function FormFieldsInMode({ mode }: Readonly<{ mode: Mode }>) {
+  const radioName = useId();
+
+  return (
+    <div data-size={mode} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      <Paragraph data-size="xs" style={{ fontFamily: 'monospace' }}>
+        data-size=&quot;{mode}&quot;
+      </Paragraph>
+
+      <TextInput label="Navn" description="Slik det står i passet" value="Ola Nordmann" readOnly />
+      <TextInput label="E-post" value="ola@" error="Skriv en gyldig e-postadresse" readOnly />
+      <NumberInput label="Lengde" suffix="meter" value={12} readOnly />
+      <Select label="Kommune" options={kommuner} value="bergen" />
+      <TextArea label="Beskrivelse" value="Båten ligger ved kai." readOnly />
+
+      <Fieldset>
+        <Fieldset.Legend>Type fartøy</Fieldset.Legend>
+        <Radio name={radioName} label="Fritidsbåt" value="fritid" defaultChecked />
+        <Radio name={radioName} label="Næringsfartøy" value="naering" />
+      </Fieldset>
+
+      <Fieldset>
+        <Fieldset.Legend>Utstyr om bord</Fieldset.Legend>
+        <Checkbox label="Redningsvest" defaultChecked />
+        <Checkbox label="Brannslukker" />
+      </Fieldset>
+
+      <Search>
+        <Search.Input aria-label="Søk" defaultValue="Bergen" />
+        <Search.Clear />
+        <Search.Button size={mode} />
+      </Search>
+    </div>
+  );
+}
+
+function SideBySide({ Content }: Readonly<{ Content: (props: { mode: Mode }) => ReactNode }>) {
   return (
     <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
       {(['current', 'proposal'] as const).map((scale) => (
         <Column key={scale} scale={scale}>
           {modes.map((mode) => (
-            <ComponentsInMode key={mode} mode={mode} />
+            <Content key={mode} mode={mode} />
           ))}
         </Column>
       ))}
@@ -326,5 +374,10 @@ export const Skala: Story = {
 
 export const KomponenterSideOmSide: Story = {
   name: 'Komponenter side om side',
-  render: () => <ComponentsSideBySide />,
+  render: () => <SideBySide Content={ComponentsInMode} />,
+};
+
+export const SkjemafeltSideOmSide: Story = {
+  name: 'Skjemafelt side om side',
+  render: () => <SideBySide Content={FormFieldsInMode} />,
 };

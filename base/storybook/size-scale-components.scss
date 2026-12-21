@@ -73,6 +73,16 @@
   --dsc-field-content-spacing: var(--ds-size-3);
 }
 
+// Radio and Checkbox groups: options one step closer than the fieldset gap
+// (size-4: 8/12/14 px between lines), so the legend stands a little apart at
+// size-5. Only between toggles: text fields in a fieldset keep size-5.
+[data-size-scale='proposal']
+  .ds-fieldset
+  > .ds-field:has(> .ds-input:is([type='radio'], [type='checkbox']))
+  + .ds-field:has(> .ds-input:is([type='radio'], [type='checkbox'])) {
+  margin-block-start: var(--ds-size-4);
+}
+
 // Checkbox: the checkmark is a share of the box, the share it has on lg today.
 // Checkbox.override.scss sizes it 95% of the content box, and border and
 // padding (each size-1 / 2) shrink unevenly in the proposal, so the check was
@@ -454,8 +464,13 @@
   --search-clear-gap: var(--ds-size-3);
   --search-icon-spacing: var(--ds-size-4);
 
+  // The clear icon is as big as the magnifying glass. 0.75 is the button's
+  // scale in Search.module.css: change both together.
+  // Right margin: the icon gets as much space to the edge as above and below.
+  // Assumes the field is size-12 tall, as .ds-input is.
   [class*='_clear_'] {
-    padding: var(--ds-size-2);
+    padding: calc((var(--search-clear-size) - var(--search-icon-size) / 0.75) / 2);
+    margin-inline-end: calc((var(--ds-size-12) - var(--search-clear-size)) / 2);
   }
 }
 
