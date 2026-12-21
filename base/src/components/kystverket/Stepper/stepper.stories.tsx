@@ -187,3 +187,37 @@ export const Icons: Story = {
     ),
   ],
 };
+
+const longSteps: StepItem[] = [
+  { label: 'Opprett sak' },
+  { label: 'Fyll ut opplysninger' },
+  { label: 'Last opp vedlegg' },
+  { label: 'Ferdigstill brev' },
+  { label: 'Send til godkjenning' },
+];
+
+export const LongLabelsNarrow: Story = {
+  name: 'Lange navn i smal ramme',
+  args: { step: 3, steps: longSteps, orientation: 'horizontal', forceOrientation: true },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Navnene brytes over flere linjer i stedet for å kuttes, og strekene står midt på sirklene. ' +
+          'Smalere enn 40rem vises bare navnet på det aktive steget. De andre leses fortsatt av skjermleser.',
+      },
+    },
+  },
+  render: (args) => (
+    <Surface gap={6} p={4}>
+      {['24rem', '44rem', '60rem'].map((width) => (
+        <Surface key={width} gap={2} style={{ width, maxWidth: '100%' }}>
+          <span>{width}</span>
+          <Surface border-style="solid" radius="default" p={3}>
+            <Stepper {...args} />
+          </Surface>
+        </Surface>
+      ))}
+    </Surface>
+  ),
+};
