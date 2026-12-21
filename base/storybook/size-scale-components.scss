@@ -130,8 +130,7 @@
 //   8/12/14 px from the edge to the text. In a chip with a checkbox this is
 //   the right side only; the box sits 4 px from the edge, as above and below.
 [data-size-scale='proposal'] .ds-chip {
-  // Halfway between size-5 and size-6 (14/18/22 px): size-6 was a little big.
-  --dsc-chip-input-size: calc((var(--ds-size-5) + var(--ds-size-6)) / 2);
+  --dsc-chip-input-size: var(--ds-size-6);
   --dsc-chip-spacing: var(--ds-size-3);
   --dsc-chip-padding-inline: var(--ds-size-4);
 }
@@ -352,8 +351,10 @@
   --dsc-table-padding: var(--ds-size-3) var(--ds-size-4);
 }
 
+// Icon to text size-2. Text one step down, body-sm, as in Tooltip.
 [data-size-scale='proposal'] .ds-validation-message {
-  --dsc-validation-message-spacing: var(--ds-size-3);
+  --dsc-validation-message-spacing: var(--ds-size-2);
+  font-size: var(--ds-body-sm-font-size);
 }
 
 // Styrbord

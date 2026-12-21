@@ -301,18 +301,23 @@ const kommuner = [
 
 function FormFieldsInMode({ mode }: Readonly<{ mode: Mode }>) {
   const radioName = useId();
+  const [name, setName] = useState('Ola Nordmann');
+  const [email, setEmail] = useState('ola@');
+  const [length, setLength] = useState<number | undefined>(12);
+  const [kommune, setKommune] = useState('bergen');
+  const [description, setDescription] = useState('Båten ligger ved kai.');
 
   return (
-    <div data-size={mode} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+    <div data-size={mode} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <Paragraph data-size="xs" style={{ fontFamily: 'monospace' }}>
         data-size=&quot;{mode}&quot;
       </Paragraph>
 
-      <TextInput label="Navn" description="Slik det står i passet" value="Ola Nordmann" readOnly />
-      <TextInput label="E-post" value="ola@" error="Skriv en gyldig e-postadresse" readOnly />
-      <NumberInput label="Lengde" suffix="meter" value={12} readOnly />
-      <Select label="Kommune" options={kommuner} value="bergen" />
-      <TextArea label="Beskrivelse" value="Båten ligger ved kai." readOnly />
+      <TextInput label="Navn" description="Slik det står i passet" value={name} onChange={setName} />
+      <TextInput label="E-post" value={email} onChange={setEmail} error="Skriv en gyldig e-postadresse" />
+      <NumberInput label="Lengde" suffix="meter" value={length} onChange={setLength} />
+      <Select label="Kommune" options={kommuner} value={kommune} onChange={setKommune} />
+      <TextArea label="Beskrivelse" value={description} onChange={setDescription} />
 
       <Fieldset>
         <Fieldset.Legend>Type fartøy</Fieldset.Legend>
