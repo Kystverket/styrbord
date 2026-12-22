@@ -6,27 +6,41 @@
     width: 500px;
   }
   .closeButton {
+    --dsc-button-size: var(--ds-size-11);
     flex-shrink: 0;
-    /* Pulls the button into the alert's padding, so it doesn't make a one-line alert taller,
-       with the icon on the padding edge and centred on the first line. --ds-icon-size must
-       match the Icon's size, and 1lh needs the inherited line-height. */
-    line-height: inherit;
-    margin-block: calc((1lh - var(--dsc-button-size)) / 2) calc((var(--ds-icon-size) - var(--dsc-button-size)) / 2);
-    margin-inline-end: calc((var(--ds-icon-size) - var(--dsc-button-size)) / 2);
+    /* Centred on the alert icon, as far from the side as from the top; the bottom margin keeps a one-line alert from growing. */
+    --_kyv-alert-close-top: calc(
+      var(--dsc-alert-padding-block) + (var(--dsc-alert-icon-size) - var(--dsc-button-size)) / 2
+    );
+    margin-block: calc((var(--dsc-alert-icon-size) - var(--dsc-button-size)) / 2);
+    margin-inline-end: calc(var(--_kyv-alert-close-top) - var(--dsc-alert-padding-inline-end));
   }
   .alert {
     --dsc-alert-border-width: 0;
     --dsc-alert-icon-size: var(--ds-size-7);
     --dsc-alert-border-radius: var(--ds-border-radius-lg);
-    --dsc-alert-padding-block: var(--ds-size-5);
-    --dsc-alert-padding-inline-end: var(--ds-size-5);
+    --dsc-alert-padding-block: calc(var(--ds-size-3) * 2);
+    --dsc-alert-padding-inline-end: calc(var(--ds-size-3) + var(--ds-size-5));
     --dsc-alert-spacing: var(--ds-size-3);
+    padding-inline-start: calc(var(--ds-size-6) + var(--dsc-alert-icon-size) + var(--dsc-alert-spacing));
   }
 
-  /* The icon sits on the padding edge, as far from the top as from the side,
-     instead of being centred on the first line. */
+  /* The icon sits on the padding edge. */
   .alert::before {
     translate: none;
+  }
+
+  /* The first line is as tall as the icon, so the icon, the title and the close button share a centre line. */
+  .title,
+  .text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--dsc-alert-icon-size);
+  }
+
+  .alert:not(.bordered) {
+    --dsc-alert-border-radius: 0;
   }
 
   .bordered {

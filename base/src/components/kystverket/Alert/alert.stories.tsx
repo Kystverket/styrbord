@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { Button, Surface } from '~/main';
+import { Button, Header, Surface } from '~/main';
 import Alert, { AlertProps } from './alert';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
 
@@ -62,10 +62,6 @@ export const Danger: Story = {
   args: { ...defaultProps, 'data-color': 'danger' },
 };
 
-export const DangerAlt: Story = {
-  args: { ...defaultProps, 'data-color': 'danger' },
-};
-
 export const SmallSize: Story = {
   args: { ...defaultProps, title: 'Informativ tittel', 'data-size': 'sm' },
 };
@@ -120,14 +116,21 @@ export const WithErrorDismiss: Story = {
 };
 
 export const WithoutBorderAndRoundedCorners: Story = {
+  parameters: { layout: 'fullscreen' },
   args: {
     ...defaultProps,
-    title: '',
-    text: 'Feil under opplasting',
-    'data-color': 'danger',
+    title: 'Planlagt vedlikehold',
+    text: 'Tjenesten er utilgjengelig torsdag 8. januar kl. 18–20.',
+    'data-color': 'warning',
     'border-style': 'none',
-    onDismiss: () => {},
+    width: 'full',
   },
+  render: (args) => (
+    <>
+      <Alert {...args} />
+      <Header logo={{ product: 'Selvbetjening', url: '/' }} />
+    </>
+  ),
 };
 
 export const Lyng: Story = {
