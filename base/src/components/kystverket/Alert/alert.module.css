@@ -7,14 +7,26 @@
   }
   .closeButton {
     flex-shrink: 0;
-    /* Pulls the button into the alert's padding, so it doesn't make a one-line alert taller. */
-    margin-block: calc(var(--ds-size-2) * -1);
-    margin-inline-end: calc(var(--ds-size-2) * -1);
+    /* Pulls the button into the alert's padding, so it doesn't make a one-line alert taller,
+       with the icon on the padding edge and centred on the first line. --ds-icon-size must
+       match the Icon's size, and 1lh needs the inherited line-height. */
+    line-height: inherit;
+    margin-block: calc((1lh - var(--dsc-button-size)) / 2) calc((var(--ds-icon-size) - var(--dsc-button-size)) / 2);
+    margin-inline-end: calc((var(--ds-icon-size) - var(--dsc-button-size)) / 2);
   }
   .alert {
     --dsc-alert-border-width: 0;
     --dsc-alert-icon-size: var(--ds-size-7);
     --dsc-alert-border-radius: var(--ds-border-radius-lg);
+    --dsc-alert-padding-block: var(--ds-size-5);
+    --dsc-alert-padding-inline-end: var(--ds-size-5);
+    --dsc-alert-spacing: var(--ds-size-3);
+  }
+
+  /* The icon sits on the padding edge, as far from the top as from the side,
+     instead of being centred on the first line. */
+  .alert::before {
+    translate: none;
   }
 
   .bordered {
