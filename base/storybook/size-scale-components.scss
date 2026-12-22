@@ -351,9 +351,9 @@
   --dsc-table-padding: var(--ds-size-3) var(--ds-size-4);
 }
 
-// Icon to text size-2. Text one step down, body-sm, as in Tooltip.
+// Icon to text size-1. Text one step down, body-sm, as in Tooltip.
 [data-size-scale='proposal'] .ds-validation-message {
-  --dsc-validation-message-spacing: var(--ds-size-2);
+  --dsc-validation-message-spacing: var(--ds-size-1);
   font-size: var(--ds-body-sm-font-size);
 }
 
@@ -548,10 +548,9 @@
 }
 
 // Select: the chevron from the same icon set as Search's magnifying glass and
-// clear icon, at the same size (icon-size) and stroke. Select.override.scss
+// clear icon. Select.override.scss
 // stretched a 12 × 7 shape to 1em × 0.5em, so it got flatter and heavier with
-// the text size. As far from the edge as the text is on the left
-// (--dsc-input-padding-inline), then the button's icon-text gap (size-3).
+// the text size. Then the button's icon-text gap (size-3) before the text.
 // Functional, so text-default like the clear icon. A data: SVG cannot read a
 // token: the fill is --ds-color-neutral-text-default from styrbord-tokens,
 // light and dark. Change it if the token changes. !important beats
@@ -573,10 +572,14 @@
 }
 
 [data-size-scale='proposal'] .override.ds-input:is(select) {
-  --_kyv-select-icon-end: var(--dsc-input-padding-inline);
-  background-size: var(--ds-icon-size) !important;
+  // One step closer to the edge than the text on the left (size-4): the
+  // chevron has no hover box, so it looks further in than the clear icon.
+  --_kyv-select-icon-end: var(--ds-size-3);
+  // One step above icon-size (size-6), so the chevron is easier to see.
+  --_kyv-select-icon: var(--ds-size-7);
+  background-size: var(--_kyv-select-icon) !important;
   background-position: right var(--_kyv-select-icon-end) center;
-  padding-inline-end: calc(var(--_kyv-select-icon-end) + var(--ds-icon-size) + var(--ds-size-3));
+  padding-inline-end: calc(var(--_kyv-select-icon-end) + var(--_kyv-select-icon) + var(--ds-size-3));
   @include kyv-select-chevron-colour('1e2c45');
 }
 

@@ -357,7 +357,6 @@ function FormFieldsInMode({ mode }: Readonly<{ mode: Mode }>) {
       <Search>
         <Search.Input aria-label="Søk" defaultValue="Bergen" />
         <Search.Clear />
-        <Search.Button size={mode} />
       </Search>
     </div>
   );
