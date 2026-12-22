@@ -121,7 +121,7 @@ export const WithoutBorderAndRoundedCorners: Story = {
     ...defaultProps,
     title: 'Planlagt vedlikehold',
     text: 'Tjenesten er utilgjengelig torsdag 8. januar kl. 18–20.',
-    'data-color': 'warning',
+    'data-color': 'info',
     'border-style': 'none',
     width: 'full',
   },

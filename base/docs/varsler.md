@@ -32,6 +32,8 @@ Et viktig varsel bør ikke kunne lukkes (`onDismiss`). Kan det lukkes, vurder om
 | Deler er utilgjengelige, men navigasjonen virker                         | `Alert data-color="warning"` øverst                                  |
 | Informasjon: planlagt vedlikehold, ny versjon                            | `Alert data-color="info"`                                            |
 
+- En `Alert` for hele tjenesten, rett over eller under `Header`, får `width="full"` og `border-style="none"`
+  (ingen kant og rette hjørner).
 - `Alert` som eneste innhold på en side er sjelden riktig. Da passer en feilside bedre.
 - `Dialog` passer dårlig for meldinger som kommer ofte eller kan vente.
 - Varsler om liv og helse går foran systemvarsler, og bør ikke se ut som dem.

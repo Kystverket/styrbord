@@ -25,7 +25,7 @@
     padding-inline-start: calc(var(--ds-size-6) + var(--dsc-alert-icon-size) + var(--dsc-alert-spacing));
   }
 
-  /* The icon sits on the padding edge. */
+  /* Turns off Designsystemet's own centring; .title and .text line up with the icon instead. */
   .alert::before {
     translate: none;
   }
