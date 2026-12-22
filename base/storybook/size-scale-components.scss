@@ -464,13 +464,23 @@
 [data-size-scale='proposal'] [class*='_search_'] {
   --search-clear-gap: var(--ds-size-3);
   --search-icon-spacing: var(--ds-size-4);
+  // The clear icon (functional) is sized on its own, not tied to the
+  // magnifying glass (decorative). Both are icon-size today.
+  --_kyv-search-clear-icon: var(--ds-icon-size);
 
-  // The clear icon is as big as the magnifying glass. 0.75 is the button's
-  // scale in Search.module.css: change both together.
+  // The magnifying glass is decorative: text-subtle, so it is not more visible
+  // than the text. The clear icon keeps the text colour.
+  &::after {
+    background: var(--ds-color-neutral-text-subtle);
+  }
+
+  // 0.75 is the button's scale in Search.module.css: change both together.
   // Right margin: the icon sits as far from the edge as the magnifying glass.
   [class*='_clear_'] {
-    padding: calc((var(--search-clear-size) - var(--search-icon-size) / 0.75) / 2);
-    margin-inline-end: calc(var(--search-icon-spacing) - (var(--search-clear-size) - var(--search-icon-size)) / 2);
+    padding: calc((var(--search-clear-size) - var(--_kyv-search-clear-icon) / 0.75) / 2);
+    margin-inline-end: calc(
+      var(--search-icon-spacing) - (var(--search-clear-size) - var(--_kyv-search-clear-icon)) / 2
+    );
   }
 }
 
@@ -542,15 +552,56 @@
 // stretched a 12 × 7 shape to 1em × 0.5em, so it got flatter and heavier with
 // the text size. As far from the edge as the text is on the left
 // (--dsc-input-padding-inline), then the button's icon-text gap (size-3).
-// Same fill as Select.override.scss, which needs !important to win.
+// Functional, so text-default like the clear icon. A data: SVG cannot read a
+// token: the fill is --ds-color-neutral-text-default from styrbord-tokens,
+// light and dark. Change it if the token changes. !important beats
+// Select.override.scss.
+@function kyv-select-chevron($direction, $fill) {
+  $path: 'M5.97 9.47a.75.75 0 0 1 1.06 0L12 14.44l4.97-4.97a.75.75 0 1 1 1.06 1.06l-5.5 5.5a.75.75 0 0 1-1.06 0l-5.5-5.5a.75.75 0 0 1 0-1.06';
+  @if $direction == up {
+    $path: 'M11.47 8.47a.75.75 0 0 1 1.06 0l5.5 5.5a.75.75 0 1 1-1.06 1.06L12 10.06l-4.97 4.97a.75.75 0 0 1-1.06-1.06z';
+  }
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath fill='%23#{$fill}' d='#{$path}'/%3E%3C/svg%3E");
+}
+
+@mixin kyv-select-chevron-colour($fill) {
+  background-image: kyv-select-chevron(down, $fill) !important;
+
+  &.select-open {
+    background-image: kyv-select-chevron(up, $fill) !important;
+  }
+}
+
 [data-size-scale='proposal'] .override.ds-input:is(select) {
   --_kyv-select-icon-end: var(--dsc-input-padding-inline);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath fill='%235B5C6B' d='M5.97 9.47a.75.75 0 0 1 1.06 0L12 14.44l4.97-4.97a.75.75 0 1 1 1.06 1.06l-5.5 5.5a.75.75 0 0 1-1.06 0l-5.5-5.5a.75.75 0 0 1 0-1.06'/%3E%3C/svg%3E") !important;
   background-size: var(--ds-icon-size) !important;
   background-position: right var(--_kyv-select-icon-end) center;
   padding-inline-end: calc(var(--_kyv-select-icon-end) + var(--ds-icon-size) + var(--ds-size-3));
+  @include kyv-select-chevron-colour('1e2c45');
+}
 
-  &.select-open {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath fill='%235B5C6B' d='M11.47 8.47a.75.75 0 0 1 1.06 0l5.5 5.5a.75.75 0 1 1-1.06 1.06L12 10.06l-4.97 4.97a.75.75 0 0 1-1.06-1.06z'/%3E%3C/svg%3E") !important;
+// The scale and the colour scheme can each sit on <html> or on a wrapper.
+:is([data-size-scale='proposal'] [data-color-scheme='dark'], [data-color-scheme='dark'] [data-size-scale='proposal'])
+  .override.ds-input:is(select) {
+  @include kyv-select-chevron-colour('ebf3ff');
+}
+
+@media (prefers-color-scheme: dark) {
+  :is([data-size-scale='proposal'] [data-color-scheme='auto'], [data-color-scheme='auto'] [data-size-scale='proposal'])
+    .override.ds-input:is(select) {
+    @include kyv-select-chevron-colour('ebf3ff');
   }
+}
+
+// Icons in a prefix or suffix: the same size as Search's magnifying glass.
+// Icon sizes itself in rem (21 px for md), whatever the field's size.
+[data-size-scale='proposal'] .ds-field-affix > [class*='_container_'] {
+  --icon-size: var(--ds-icon-size);
+  --icon-font-size: var(--ds-icon-size);
+}
+
+// A prefix or suffix with an icon has the magnifying glass's space to the edge
+// (size-4). Text affixes keep size-5.
+[data-size-scale='proposal'] .ds-field-affix:has(> [class*='_container_']) {
+  --dsc-field-affix-padding-inline: var(--ds-size-4);
 }

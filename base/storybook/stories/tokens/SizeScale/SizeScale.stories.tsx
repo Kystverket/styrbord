@@ -8,9 +8,12 @@ import {
   Checkbox,
   ChipCheckbox,
   ChipRemovable,
+  Field,
   Fieldset,
   Heading,
   Icon,
+  Input,
+  Label,
   NumberInput,
   Paragraph,
   Radio,
@@ -316,6 +319,26 @@ function FormFieldsInMode({ mode }: Readonly<{ mode: Mode }>) {
       <TextInput label="Navn" description="Slik det står i passet" value={name} onChange={setName} />
       <TextInput label="E-post" value={email} onChange={setEmail} error="Skriv en gyldig e-postadresse" />
       <NumberInput label="Lengde" suffix="meter" value={length} onChange={setLength} />
+
+      {/* TextInput's prefix and suffix take text only, so icons need Field.Affixes directly. */}
+      <Field>
+        <Label>E-post med ikon før</Label>
+        <Field.Affixes>
+          <Field.Affix>
+            <Icon material="mail" />
+          </Field.Affix>
+          <Input defaultValue="ola@nordmann.no" />
+        </Field.Affixes>
+      </Field>
+      <Field>
+        <Label>Dato med ikon etter</Label>
+        <Field.Affixes>
+          <Input defaultValue="22.12.2026" />
+          <Field.Affix>
+            <Icon material="calendar_month" />
+          </Field.Affix>
+        </Field.Affixes>
+      </Field>
       <Select label="Kommune" options={kommuner} value={kommune} onChange={setKommune} />
       <TextArea label="Beskrivelse" value={description} onChange={setDescription} />
 
