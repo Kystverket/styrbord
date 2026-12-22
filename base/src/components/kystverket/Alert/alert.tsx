@@ -53,7 +53,6 @@ const Alert = ({
         {onDismiss ? (
           <Button
             variant="ghost"
-            color="neutral"
             size={dataSize}
             icon
             className={classes.closeButton}

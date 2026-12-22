@@ -13,6 +13,8 @@
   }
   .alert {
     --dsc-alert-border-width: 0;
+    --dsc-alert-icon-size: var(--ds-size-7);
+    --dsc-alert-border-radius: var(--ds-border-radius-lg);
   }
 
   .bordered {
@@ -33,4 +35,14 @@
   .alert[data-color='danger'] {
     --dsc-alert-icon-url: url('data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M21.4287%208.0752V15.9248L15.9248%2021.4287H8.0752L2.57129%2015.9248V8.0752L8.0752%202.57129H15.9248L21.4287%208.0752ZM12%2010.7881L8.74902%207.53711L7.53711%208.74902L10.7881%2012L7.53711%2015.251L8.74902%2016.4629L12%2013.2119L15.251%2016.4629L16.4629%2015.251L13.2119%2012L16.4629%208.74902L15.251%207.53711L12%2010.7881Z%22%20fill%3D%22currentColor%22%2F%3E%3C%2Fsvg%3E');
   }
+}
+
+/* Outside the layer on purpose: Button.module.scss is unlayered, so its ghost hover
+   (surface-tinted, the same as the alert's background) would otherwise win. */
+.alert .closeButton:hover {
+  background-color: var(--ds-color-surface-hover);
+}
+
+.alert .closeButton:active {
+  background-color: var(--ds-color-surface-active);
 }
