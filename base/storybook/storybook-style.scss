@@ -65,14 +65,17 @@
 // scale on every [data-size] element, so each mode is matched explicitly.
 // ---------------------------------------------------------------------------
 
-// Token name → px, per mode.
+// Token name → px, per mode. Adjusted where the shared scale made components
+// look wrong: small's lowest steps go in twos (2/4/6/8 instead of 1/2/4/8),
+// and large's size-3 and size-4 are 10 and 14 (instead of 12 and 16), so the
+// small spacings don't grow too big. Elsewhere it is the shared scale.
 $proposal-size-scale: (
   lg: (
     0: 0,
     1: 4,
     2: 8,
-    3: 12,
-    4: 16,
+    3: 10,
+    4: 14,
     5: 20,
     6: 24,
     7: 28,
@@ -113,9 +116,9 @@ $proposal-size-scale: (
   ),
   sm: (
     0: 0,
-    1: 1,
-    2: 2,
-    3: 4,
+    1: 2,
+    2: 4,
+    3: 6,
     4: 8,
     5: 12,
     6: 16,
