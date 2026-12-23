@@ -1,29 +1,7 @@
-// ---------------------------------------------------------------------------
-// SAK-1157: component adjustments for the proposed size scale. Storybook only.
-//
-// The scale itself is in storybook-style.scss. This file holds what a component
-// needs on top of it, one section per component, so each adjustment is a
-// decision we can carry over when the scale is implemented for real.
-//
-// Rules for a section:
-// - Scope it to [data-size-scale='proposal'], so "Dagens skala" stays as it is.
-//   The attribute is also on <html>, so popovers and tooltips in portals match.
-// - Prefer the component's own --dsc-* variables over overriding properties.
-// - Use --ds-size-* tokens, not px.
-// - Add a line on why, and where in Figma, if there is one.
-// ---------------------------------------------------------------------------
+// SAK-1157: component adjustments for the proposed size scale (storybook-style.scss). Storybook only.
+// Scope every rule to [data-size-scale='proposal']; the attribute is also on <html>, so portals match.
 
-// Button: uneven padding, one token per side. Button.module.scss pads the text
-// itself on top of the button's padding, so edge to text was two tokens added
-// up and grew 8 px per size. Here the text has no padding of its own: a side
-// with text gets size-5, a side with an icon size-4, and icon to text is the
-// gap. Every distance is one token, so it follows the scale.
-//              sm   md   lg
-// Edge–text    12   16   20  (size-5)
-// Edge–icon     8   12   14  (size-4)
-// Icon–text     6    8   10  (size-3)
-// Height (size-12) is unchanged: 40/44/48 px. Icon-only buttons have no text
-// span and keep Designsystemet's square shape.
+// Button: Button.module.scss also pads the text span, so that padding is removed here.
 [data-size-scale='proposal'] .ds-button:has([class*='textContent']) {
   --dsc-button-padding: var(--ds-size-2) var(--ds-size-5);
   --dsc-button-gap: var(--ds-size-3);
@@ -43,39 +21,26 @@
   }
 }
 
-// ToggleGroup: the same padding as the button. Its items are Designsystemet's
-// .ds-button with no text span, so the rule above does not reach them.
-// Edge–text size-5, icon–text size-3. An icon before the text (the input is
-// always first, so an element right after it is an icon) gets size-4 on that
-// side. Icon-only items ([data-icon]) keep their square shape.
+// ToggleGroup: items have no text span, so the Button rule above does not reach them.
 [data-size-scale='proposal'] :is(.ds-toggle-group, .ds-togglegroup) > .ds-button:not([data-icon]) {
   --dsc-button-padding: var(--ds-size-2) var(--ds-size-5);
   --dsc-button-gap: var(--ds-size-3);
 
+  // The input is always first, so an element right after it is an icon.
   &:has(> input:first-child + *) {
     padding-inline-start: var(--ds-size-4);
   }
 }
 
-// Text field, textarea, select: same padding left/right as the icon side of
-// the button (size-4), one step up from Designsystemet (size-3).
-//              sm   md   lg
-// Edge–text     8   12   14  (size-4)
-// Toggles have their own padding and are not affected.
 [data-size-scale='proposal'] .ds-input {
   --dsc-input-padding-inline: var(--ds-size-4);
 }
 
-// Field spacing one step up (--dsc-field-content-spacing size-2 → size-3).
-// The variable sets every gap in a field: label, description, input and error
-// message in text fields, and control to label in Checkbox, Radio and Switch.
+// Sets every gap in a field, including control to label in Checkbox, Radio and Switch.
 [data-size-scale='proposal'] .ds-field {
   --dsc-field-content-spacing: var(--ds-size-3);
 }
 
-// Radio and Checkbox groups: options one step closer than the fieldset gap
-// (size-4: 8/12/14 px between lines), so the legend stands a little apart at
-// size-5. Only between toggles: text fields in a fieldset keep size-5.
 [data-size-scale='proposal']
   .ds-fieldset
   > .ds-field:has(> .ds-input:is([type='radio'], [type='checkbox']))
@@ -83,67 +48,33 @@
   margin-block-start: var(--ds-size-4);
 }
 
-// Checkbox: the checkmark is a share of the box, the share it has on lg today.
-// Checkbox.override.scss sizes it 95% of the content box, and border and
-// padding (each size-1 / 2) shrink unevenly in the proposal, so the check was
-// as big on md as on lg and filled the box on sm.
-//              sm    md    lg
-// Before      12.4  15.2  15.2  (77/76/63 % of the box)
-// Now         10.1  12.7  15.2  (63 % of the box: 95% × 16 / 24 on lg)
-// Centred: with less room around the check, the right alignment showed.
+// 0.633 is the checkmark's share of the box; the chip checkmark below uses it too.
 [data-size-scale='proposal'] .ds-input[type='checkbox']:checked:not([role='switch']):not(.ds-chip > input) {
   background-size: calc(var(--dsc-input-size--toggle) * 0.633) auto;
   background-position: center;
 }
 
-// Checkbox and chip checkbox: the same corners checked and unchecked.
-// Checkbox.override.scss rounds only the checked box (border-radius-default,
-// 4 px); unchecked kept Designsystemet's border-radius-sm (2 px), so the box
-// changed shape when ticked. Not a size change: it belongs in the library on
-// its own if we keep it.
+// Not a size change: Checkbox.override.scss rounds only the checked box.
 [data-size-scale='proposal'] .ds-input[type='checkbox']:not([role='switch']) {
   border-radius: var(--ds-border-radius-default);
 }
 
-// Checkbox, Radio, Switch (and the chip's box): the same 1.5 px border in every
-// size. Designsystemet uses max(border-width-default, size-1 / 2), which grows
-// with the scale: 1/1/2 px in the proposal, 1.5/1.5/2 px today.
 [data-size-scale='proposal'] .ds-input:is([type='checkbox'], [type='radio']) {
   --dsc-input-border-width--toggle: calc(var(--ds-border-width-default) * 1.5);
 }
 
-// Chip checkbox: looks like a plain checkbox.
-// - Box one step up (--dsc-chip-input-size size-5 → size-6): 16/20/24 px, the
-//   checkbox's size, so the 4 px corners match too. The chip itself keeps its
-//   height (size-8); the box gets 4 px above and below.
-// - Kystverket's checkmark instead of Designsystemet's two strokes, at the same
-//   63% of the box. A data: SVG cannot take the chip's colour, which is why
-//   chips kept Designsystemet's (Checkbox.override.scss). So the check is cut
-//   out of the light box as a hole (mask, composite exclude), and the chip's
-//   checked background shows through. That is base-default, the colour
-//   Designsystemet draws the check in, and it follows data-color, hover and
-//   dark mode by itself. Focus is drawn on the chip, so the mask clips nothing.
-// - Box to text: Designsystemet reuses the space above the box (3 px once the
-//   box is bigger). It gets the checkbox's control-to-label gap instead,
-//   size-3: 6/8/10 px.
-// - Padding left/right one step up (--dsc-chip-padding-inline size-3 → size-4):
-//   8/12/14 px from the edge to the text. In a chip with a checkbox this is
-//   the right side only; the box sits 4 px from the edge, as above and below.
+// Chip: the box is the checkbox's size (size-6), so the corners match too.
 [data-size-scale='proposal'] .ds-chip {
   --dsc-chip-input-size: var(--ds-size-6);
   --dsc-chip-spacing: var(--ds-size-3);
   --dsc-chip-padding-inline: var(--ds-size-4);
 }
 
-// - After the text, one step less (size-3: 6/8/10 px). Removable chips are left
-//   alone: there the space after the text belongs to the remove icon.
+// Removable chips are left out: the space after the text holds the remove icon.
 [data-size-scale='proposal'] .ds-chip:not([data-removable]) {
   padding-inline-end: var(--ds-size-3);
 }
 
-// - Removable chip: text to icon one step less than box to text in a checkbox
-//   chip, size-2 (4/4/8 px). Icon to edge is a scale token, size-3 (6/8/10 px),
-//   instead of Designsystemet's centring, which left it 4 px in every size.
 [data-size-scale='proposal'] .ds-chip[data-removable] {
   --dsc-chip-spacing: var(--ds-size-2);
   --_kyv-chip-remove-end: calc(var(--ds-size-3) - var(--dsc-chip-border-width));
@@ -154,25 +85,20 @@
   }
 }
 
-// Tabs: icon to text is the button's gap, size-3 (6/8/10 px). Tabs.override.scss
-// uses size-2, which on today's scale is 6/7/8 px.
 [data-size-scale='proposal'] :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > :is([role='tab'], u-tab, button) {
   gap: var(--ds-size-3);
 }
 
-// Tabs: the hover and focus surface is one step lower: the inset uses size-4
-// where Tabs.override.scss uses size-3. Keep the + and - size-1, which match
-// the text's lift (padding-bottom in Tabs.override.scss).
+// The ± size-1 matches the text's lift (padding-bottom in Tabs.override.scss); change both together.
 [data-size-scale='proposal'] :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > :is([role='tab'], u-tab)::before {
   inset-block: calc(var(--ds-size-4) / 2 - var(--ds-size-1)) calc(var(--ds-size-4) / 2 + var(--ds-size-1));
 }
 
-// Tag: padding left/right one step up (--dsc-tag-padding size-2 → size-3),
-// 6/8/10 px from the edge to the text. Height (size-8) is unchanged.
 [data-size-scale='proposal'] .ds-tag {
   --dsc-tag-padding: 0 var(--ds-size-3);
 }
 
+// A data: SVG cannot take the chip's colour, so the checkmark is cut out of the box as a hole.
 [data-size-scale='proposal'] .ds-chip > input[type='checkbox']:checked {
   background-image: none;
   mask-image: var(--kyv-checkbox-checkmark-light), linear-gradient(#000 0 0);
@@ -184,29 +110,18 @@
   mask-composite: exclude;
 }
 
-// Badge: padding left/right one step up. Designsystemet uses size-1 × 1.5,
-// which sits between two steps; the next step up is size-2. Size is unchanged.
 [data-size-scale='proposal'] .ds-badge {
   --dsc-badge-padding: 0 var(--ds-size-2);
 }
 
-// Badge with a count is always round with one character, and a pill with more.
-// - line-height 1: the 1.3 line (18 px at 14 px text) was taller than the 16 px
-//   badge on sm and made it oval. The text is centred by place-items.
-// - One character gets no padding, so min-width (= the height) decides and it
-//   stays a circle; padding only widens it from two characters on. Without
-//   this, 8 px padding around one digit made the lg badge 25 × 24 px.
-// - Text in medium (500) instead of the inherited light (300). Not a size
-//   change: it can go to the library on its own if we keep it.
-// - Text size font-size-3 (12/14/16 px) instead of font-size-minus-1, which
-//   stops at 14 px and left 14 px text in the 16 px sm badge. md and lg are
-//   unchanged.
+// line-height 1 keeps the sm badge round; the 1.3 line is taller than the badge.
 [data-size-scale='proposal'] .ds-badge[data-count]:not([data-count=''])::before {
   line-height: 1;
   font-weight: var(--ds-font-weight-medium);
   font-size: var(--ds-font-size-3);
 }
 
+// One character: no padding, so min-width (the height) keeps it a circle.
 [data-size-scale='proposal']
   .ds-badge:is(
     [data-count='0'],
@@ -223,29 +138,17 @@
   --dsc-badge-padding: 0;
 }
 
-// Tooltip: padding left/right two steps up (size-2 → size-4: 8/12/14 px). SAK-1157
-// suggested one step; one more was wanted once the text got smaller.
 [data-size-scale='proposal'] .ds-tooltip {
   --dsc-tooltip-padding: var(--ds-size-1) var(--ds-size-4);
-  // Arrow one step up (size-2 → size-3).
   --dsc-tooltip-arrow-size: var(--ds-size-3);
-  // Text one step down: body-sm instead of the inherited body-md. The font-size
-  // tokens already scale with data-size, so one token covers every size.
   font-size: var(--ds-body-sm-font-size);
-  // At least as tall as a Tag (size-8: 24/28/32 px). The space above and below
-  // the text grows to fill it, so one line stays centred; longer text wraps and
-  // keeps the size-1 padding.
+  // At least as tall as a Tag (size-8); one line stays centred, longer text keeps size-1.
   min-height: var(--ds-size-8);
   padding-block: max(var(--ds-size-1), calc((var(--ds-size-8) - 1lh) / 2));
 }
 
-// ---------------------------------------------------------------------------
-// Spacings on the four lowest steps go one step up (size-1 → size-2 up to
-// size-4 → size-5): the proposal's md is close to today's sm on those steps.
-// From size-5 the two scales are within 1.5 px on md, so those stay.
-// Styrbord's CSS modules are matched on [class*='_name_'], Vite's dev naming
-// (_name_hash_line). A renamed class in a module stops the rule silently.
-// ---------------------------------------------------------------------------
+// Below: spacings on the four lowest steps go one step up.
+// Styrbord's CSS modules are matched on [class*='_name_'] (Vite's dev naming): a renamed class stops the rule silently.
 
 // Designsystemet
 [data-size-scale='proposal'] .ds-alert {
@@ -351,7 +254,6 @@
   --dsc-table-padding: var(--ds-size-3) var(--ds-size-4);
 }
 
-// Icon to text size-1. Text one step down, body-sm, as in Tooltip.
 [data-size-scale='proposal'] .ds-validation-message {
   --dsc-validation-message-spacing: var(--ds-size-1);
   font-size: var(--ds-body-sm-font-size);
@@ -464,18 +366,13 @@
 [data-size-scale='proposal'] [class*='_search_'] {
   --search-clear-gap: var(--ds-size-3);
   --search-icon-spacing: var(--ds-size-4);
-  // The clear icon (functional) is sized on its own, not tied to the
-  // magnifying glass (decorative). Both are icon-size today.
   --_kyv-search-clear-icon: var(--ds-icon-size);
 
-  // The magnifying glass is decorative: text-subtle, so it is not more visible
-  // than the text. The clear icon keeps the text colour.
   &::after {
     background: var(--ds-color-neutral-text-subtle);
   }
 
   // 0.75 is the button's scale in Search.module.css: change both together.
-  // Right margin: the icon sits as far from the edge as the magnifying glass.
   [class*='_clear_'] {
     padding: calc((var(--search-clear-size) - var(--_kyv-search-clear-icon) / 0.75) / 2);
     margin-inline-end: calc(
@@ -547,14 +444,8 @@
   padding-top: var(--ds-size-3);
 }
 
-// Select: the chevron from the same icon set as Search's magnifying glass and
-// clear icon. Select.override.scss
-// stretched a 12 × 7 shape to 1em × 0.5em, so it got flatter and heavier with
-// the text size. Then the button's icon-text gap (size-3) before the text.
-// Functional, so text-default like the clear icon. A data: SVG cannot read a
-// token: the fill is --ds-color-neutral-text-default from styrbord-tokens,
-// light and dark. Change it if the token changes. !important beats
-// Select.override.scss.
+// Select chevron. A data: SVG cannot read a token: the fill is --ds-color-neutral-text-default
+// (light and dark) from styrbord-tokens; change it if the token changes. !important beats Select.override.scss.
 @function kyv-select-chevron($direction, $fill) {
   $path: 'M5.97 9.47a.75.75 0 0 1 1.06 0L12 14.44l4.97-4.97a.75.75 0 1 1 1.06 1.06l-5.5 5.5a.75.75 0 0 1-1.06 0l-5.5-5.5a.75.75 0 0 1 0-1.06';
   @if $direction == up {
@@ -572,10 +463,7 @@
 }
 
 [data-size-scale='proposal'] .override.ds-input:is(select) {
-  // One step closer to the edge than the text on the left (size-4): the
-  // chevron has no hover box, so it looks further in than the clear icon.
   --_kyv-select-icon-end: var(--ds-size-3);
-  // One step above icon-size (size-6), so the chevron is easier to see.
   --_kyv-select-icon: var(--ds-size-7);
   background-size: var(--_kyv-select-icon) !important;
   background-position: right var(--_kyv-select-icon-end) center;
@@ -596,15 +484,12 @@
   }
 }
 
-// Icons in a prefix or suffix: the same size as Search's magnifying glass.
-// Icon sizes itself in rem (21 px for md), whatever the field's size.
+// Icon sizes itself in rem whatever the field's size, so it is set here.
 [data-size-scale='proposal'] .ds-field-affix > [class*='_container_'] {
   --icon-size: var(--ds-icon-size);
   --icon-font-size: var(--ds-icon-size);
 }
 
-// A prefix or suffix with an icon has the magnifying glass's space to the edge
-// (size-4). Text affixes keep size-5.
 [data-size-scale='proposal'] .ds-field-affix:has(> [class*='_container_']) {
   --dsc-field-affix-padding-inline: var(--ds-size-4);
 }
