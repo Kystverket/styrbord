@@ -281,17 +281,17 @@ function ComponentsInMode({ mode }: Readonly<{ mode: Mode }>) {
         <ToggleGroup.Item value="arkiv">Arkiv</ToggleGroup.Item>
       </ToggleGroup>
 
-      <Tabs defaultValue="biler">
+      <Tabs defaultValue="båter">
         <Tabs.List>
-          <Tabs.Tab value="biler">
-            <Icon material="directions_car" aria-hidden />
-            Biler
+          <Tabs.Tab value="båter">
+            <Icon material="directions_boat" aria-hidden />
+            Båter
           </Tabs.Tab>
-          <Tabs.Tab value="sykler">
-            <Icon material="pedal_bike" aria-hidden />
-            Sykler
+          <Tabs.Tab value="seilbåter">
+            <Icon material="sailing" aria-hidden />
+            Seilbåter
           </Tabs.Tab>
-          <Tabs.Tab value="båter">Båter</Tabs.Tab>
+          <Tabs.Tab value="fyr">Fyr</Tabs.Tab>
         </Tabs.List>
       </Tabs>
     </div>
