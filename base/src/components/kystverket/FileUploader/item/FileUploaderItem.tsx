@@ -1,5 +1,5 @@
 import { ExtraFileInfo, FileInfo, FileUploaderFileAction } from '../FileUploader.types';
-import { Surface, Button, Icon, Paragraph, Spinner, ValidationMessage } from '~/main';
+import { Surface, IconButton, Icon, Paragraph, Spinner, ValidationMessage } from '~/main';
 import classes from './FileUploaderItem.module.css';
 import { MaterialIconProps } from '~/components/kystverket/Icon/icon';
 import { convertBytesToReadable } from '~/utils/convertBytesToReadable';
@@ -42,39 +42,36 @@ export function FileUploaderItem({ file, extraInfo, t, onDeleteFile, onPreviewFi
       <Surface align="center" horizontal className={classes.buttonContainer}>
         {file.status === 'uploaded' &&
           actions?.map((action) => (
-            <Button
+            <IconButton
               key={action.label}
               onClick={() => action.onClick(file)}
               aria-label={action.label}
               disabled={action.disabled}
-              icon
               variant="ghost"
               color="neutral"
             >
               <Icon material={action.icon} />
-            </Button>
+            </IconButton>
           ))}
         {onPreviewFile && file.status === 'uploaded' && (
-          <Button
+          <IconButton
             onClick={onPreviewFile}
             aria-label={t('previewFileAriaLabel', { fileName })}
-            icon
             variant="ghost"
             color="neutral"
           >
             <Icon material="visibility" />
-          </Button>
+          </IconButton>
         )}
         {(file.status === 'uploaded' || file.status === 'error') && (
-          <Button
+          <IconButton
             onClick={() => onDeleteFile(file)}
             aria-label={t('removeFileAriaLabel', { fileName })}
-            icon
             variant="ghost"
             color="neutral"
           >
             <Icon material="delete" />
-          </Button>
+          </IconButton>
         )}
         {file.status === 'uploading' && <Spinner aria-label={t('uploading')} data-size="xs" data-color="neutral" />}
       </Surface>

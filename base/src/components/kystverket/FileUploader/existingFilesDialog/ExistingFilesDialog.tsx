@@ -3,6 +3,7 @@ import {
   Surface,
   FileInfo,
   Button,
+  IconButton,
   Checkbox,
   Heading,
   Paragraph,
@@ -163,15 +164,14 @@ export const ExistingFilesDialog = forwardRef<ExistingFilesDialogHandle, Existin
               {selectedFileCollection !== undefined && (
                 <>
                   <Surface gap={2} horizontal align={'center'}>
-                    <Button
+                    <IconButton
                       onClick={() => setSelectedFileCollection(undefined)}
                       aria-label={t('existingFiles.goBackToCollectionAriaLabel')}
-                      icon
                       color={'neutral'}
                       variant="ghost"
                     >
-                      <Icon size="xl" material="chevron_left" />
-                    </Button>
+                      <Icon material="chevron_left" />
+                    </IconButton>
                     <Heading>
                       {t('existingFiles.inMenuTitle')} "{selectedFileCollection.title}"
                     </Heading>

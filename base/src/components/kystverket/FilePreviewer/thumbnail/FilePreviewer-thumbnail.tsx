@@ -1,7 +1,8 @@
 import { useContext, useEffect } from 'react';
 import { FPContext } from '../FilePreviewer-context';
 import { FileInfo } from '../FilePreviewer.types';
-import { Surface, Button, Icon, Paragraph, Tooltip } from '~/main';
+import { Surface, IconButton, Icon, Paragraph, Tooltip } from '~/main';
+import { useTranslation } from '~/translations';
 import classes from './FilePreviewer-thumbnail.module.css';
 import { FileRenderer } from '../renderer/FileRenderer';
 import { convertBytesToReadable } from '~/utils/convertBytesToReadable';
@@ -20,6 +21,8 @@ export interface FilePreviewerThumbnailProps {
 
 export const FilePreviewerThumbnail = ({ file, index }: FilePreviewerThumbnailProps) => {
   const { setFiles, ref } = useContext(FPContext);
+  const { scopedT } = useTranslation();
+  const t = scopedT('filePreviewer');
   if (!file) return;
   if (!FPContext) throw new Error('Missing context!');
 
@@ -62,32 +65,32 @@ export const FilePreviewerThumbnail = ({ file, index }: FilePreviewerThumbnailPr
       <div className={classes.thumbnail}>
         <FileRenderer file={file} />
         <Surface className={classes.buttonGroup} horizontal>
-          <Button
+          <IconButton
             variant="ghost"
             color="neutral"
             size="sm"
             className={classes.button}
-            icon
+            aria-label={t('openInNewTab')}
             onClick={(e) => {
               e.stopPropagation();
               openFileInNewTab(file);
             }}
           >
             <Icon material="open_in_new" />
-          </Button>
-          <Button
+          </IconButton>
+          <IconButton
             variant="ghost"
             color="neutral"
             size="sm"
             className={classes.button}
-            icon
+            aria-label={t('download')}
             onClick={(e) => {
               e.stopPropagation();
               handleDownload(file);
             }}
           >
             <Icon material="download" />
-          </Button>
+          </IconButton>
         </Surface>
       </div>
       <Surface className={classes.fileInfoContainer}>
