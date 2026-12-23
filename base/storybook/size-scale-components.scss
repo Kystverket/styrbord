@@ -51,7 +51,9 @@
 // 0.633 is the checkmark's share of the box; the chip checkmark below uses it too.
 [data-size-scale='proposal'] .ds-input[type='checkbox']:checked:not([role='switch']):not(.ds-chip > input) {
   background-size: calc(var(--dsc-input-size--toggle) * 0.633) auto;
-  background-position: center;
+  // The drawing is off-centre in its viewBox (Checkbox.override.scss); this centres the drawing itself.
+  background-position: calc(50% + var(--dsc-input-size--toggle) * 0.017)
+    calc(50% + var(--dsc-input-size--toggle) * 0.008);
 }
 
 // Not a size change: Checkbox.override.scss rounds only the checked box.
@@ -63,11 +65,15 @@
   --dsc-input-border-width--toggle: calc(var(--ds-border-width-default) * 1.5);
 }
 
-// Chip: the box is the checkbox's size (size-6), so the corners match too.
+// Chip box: size-5, but size-6 on sm. Matches the nearest data-size='sm', so a md chip inside sm gets it too.
 [data-size-scale='proposal'] .ds-chip {
-  --dsc-chip-input-size: var(--ds-size-6);
+  --dsc-chip-input-size: var(--ds-size-5);
   --dsc-chip-spacing: var(--ds-size-3);
   --dsc-chip-padding-inline: var(--ds-size-4);
+}
+
+[data-size-scale='proposal'] :is([data-size='sm'] .ds-chip, .ds-chip[data-size='sm']) {
+  --dsc-chip-input-size: var(--ds-size-6);
 }
 
 // Removable chips are left out: the space after the text holds the remove icon.
