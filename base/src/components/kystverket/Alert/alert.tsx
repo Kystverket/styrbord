@@ -1,9 +1,8 @@
 import classes from './alert.module.css';
 import React from 'react';
 import Icon from '../Icon/icon';
-import { Surface, DataColor, Heading, Button } from '~/main';
+import { Surface, DataColor, Heading, IconButton } from '~/main';
 import { Alert as DsAlert, AlertProps as DsAlertProps } from '@digdir/designsystemet-react';
-import { smaller } from '../../../utils/sizing';
 import { useTranslation } from '~/translations';
 
 export type AlertProps = DsAlertProps & {
@@ -40,28 +39,30 @@ const Alert = ({
 
   return (
     <DsAlert className={classNames.join(' ')} style={props.style} {...props} data-size={dataSize}>
-      <Surface horizontal justify="between" align="start" gap={2}>
+      <Surface horizontal justify="between" align="start" gap={5}>
         <Surface horizontal align="start" gap={2}>
-          <Surface gap={1}>
-            {title && <Heading data-size={smaller(smaller(dataSize))}>{title}</Heading>}
-            <div data-size={dataSize}>
+          <Surface gap={2}>
+            {title && (
+              <Heading data-size="xs" className={classes.title}>
+                {title}
+              </Heading>
+            )}
+            <div data-size={dataSize} className={classes.text}>
               {text}
               {props.children}
             </div>
           </Surface>
         </Surface>
         {onDismiss ? (
-          <Button
+          <IconButton
             variant="ghost"
-            color="neutral"
             size={dataSize}
-            icon
             className={classes.closeButton}
             onClick={onDismiss}
             aria-label={t('alert.close')}
           >
-            <Icon material="close" size={dataSize} />
-          </Button>
+            <Icon material="close" />
+          </IconButton>
         ) : null}
       </Surface>
     </DsAlert>
