@@ -1,7 +1,7 @@
 import classes from './alert.module.css';
 import React from 'react';
 import Icon from '../Icon/icon';
-import { Surface, DataColor, Heading, Button } from '~/main';
+import { Surface, DataColor, Heading, IconButton } from '~/main';
 import { Alert as DsAlert, AlertProps as DsAlertProps } from '@digdir/designsystemet-react';
 import { useTranslation } from '~/translations';
 
@@ -54,16 +54,15 @@ const Alert = ({
           </Surface>
         </Surface>
         {onDismiss ? (
-          <Button
+          <IconButton
             variant="ghost"
             size={dataSize}
-            icon
             className={classes.closeButton}
             onClick={onDismiss}
             aria-label={t('alert.close')}
           >
-            <Icon material="close" size={dataSize} />
-          </Button>
+            <Icon material="close" />
+          </IconButton>
         ) : null}
       </Surface>
     </DsAlert>
