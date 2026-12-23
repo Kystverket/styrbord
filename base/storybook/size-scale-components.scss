@@ -1,0 +1,516 @@
+// SAK-1157: component adjustments for the proposed size scale (storybook-style.scss). Storybook only.
+// Scope every rule to [data-size-scale='proposal']; the attribute is also on <html>, so portals match.
+
+// Button: Button.module.scss also pads the text span, so that padding is removed here.
+[data-size-scale='proposal'] .ds-button:has([class*='textContent']) {
+  --dsc-button-padding: var(--ds-size-2) var(--ds-size-5);
+  --dsc-button-gap: var(--ds-size-3);
+
+  [class*='textContent'] {
+    padding-inline: 0;
+  }
+
+  // Icon before the text.
+  &:has(> :first-child:not([class*='textContent'])) {
+    padding-inline-start: var(--ds-size-4);
+  }
+
+  // Icon after the text.
+  &:has(> :last-child:not([class*='textContent'])) {
+    padding-inline-end: var(--ds-size-4);
+  }
+}
+
+// ToggleGroup: items have no text span, so the Button rule above does not reach them.
+[data-size-scale='proposal'] :is(.ds-toggle-group, .ds-togglegroup) > .ds-button:not([data-icon]) {
+  --dsc-button-padding: var(--ds-size-2) var(--ds-size-5);
+  --dsc-button-gap: var(--ds-size-3);
+
+  // The input is always first, so an element right after it is an icon.
+  &:has(> input:first-child + *) {
+    padding-inline-start: var(--ds-size-4);
+  }
+}
+
+[data-size-scale='proposal'] .ds-input {
+  --dsc-input-padding-inline: var(--ds-size-4);
+}
+
+// Sets every gap in a field, including control to label in Checkbox, Radio and Switch.
+[data-size-scale='proposal'] .ds-field {
+  --dsc-field-content-spacing: var(--ds-size-3);
+}
+
+[data-size-scale='proposal']
+  .ds-fieldset
+  > .ds-field:has(> .ds-input:is([type='radio'], [type='checkbox']))
+  + .ds-field:has(> .ds-input:is([type='radio'], [type='checkbox'])) {
+  margin-block-start: var(--ds-size-4);
+}
+
+// 0.633 is the checkmark's share of the box; the offsets below depend on it.
+[data-size-scale='proposal'] .ds-input[type='checkbox']:checked:not([role='switch']):not(.ds-chip > input) {
+  background-size: calc(var(--dsc-input-size--toggle) * 0.633) auto;
+  // The drawing is off-centre in its viewBox (Checkbox.override.scss); this centres the drawing itself.
+  background-position: calc(50% + var(--dsc-input-size--toggle) * 0.017)
+    calc(50% + var(--dsc-input-size--toggle) * 0.008);
+}
+
+// Not a size change: Checkbox.override.scss rounds only the checked box.
+[data-size-scale='proposal'] .ds-input[type='checkbox']:not([role='switch']) {
+  border-radius: var(--ds-border-radius-default);
+}
+
+[data-size-scale='proposal'] .ds-chip > .ds-input[type='checkbox'] {
+  border-radius: var(--ds-border-radius-sm);
+}
+
+// Gives 1/1.5/1.5 px on sm/md/lg with the proposal's size-6 (16/20/24); recheck if size-6 changes.
+[data-size-scale='proposal'] .ds-input:is([type='checkbox'], [type='radio']) {
+  --dsc-input-border-width--toggle: min(
+    var(--ds-size-6) / 8 - var(--ds-border-width-default),
+    var(--ds-border-width-default) * 1.5
+  );
+}
+
+[data-size-scale='proposal'] .ds-chip {
+  --dsc-chip-input-size: var(--ds-size-5);
+  --dsc-chip-spacing: var(--ds-size-3);
+  --dsc-chip-padding-inline: var(--ds-size-4);
+}
+
+// Removable chips are left out: the space after the text holds the remove icon.
+[data-size-scale='proposal'] .ds-chip:not([data-removable]) {
+  padding-inline-end: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] .ds-chip[data-removable] {
+  --dsc-chip-spacing: var(--ds-size-2);
+  --_kyv-chip-remove-end: calc(var(--ds-size-3) - var(--dsc-chip-border-width));
+  padding-inline-end: calc(var(--dsc-chip-spacing) + var(--dsc-chip-icon-size) + var(--_kyv-chip-remove-end));
+
+  &::after {
+    inset-inline-end: var(--_kyv-chip-remove-end);
+  }
+}
+
+[data-size-scale='proposal'] :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > :is([role='tab'], u-tab, button) {
+  gap: var(--ds-size-3);
+}
+
+// Tab icon: the standard icon size, as in Designsystemet. Set on Icon's outer box, like Tabs.override.scss.
+[data-size-scale='proposal']
+  :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist)
+  > :is([role='tab'], u-tab)
+  :has(> .material-symbols-outlined) {
+  --icon-size: var(--ds-icon-size);
+  --icon-font-size: var(--ds-icon-size);
+}
+
+// The ± size-1 matches the text's lift (padding-bottom in Tabs.override.scss); change both together.
+[data-size-scale='proposal'] :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > :is([role='tab'], u-tab)::before {
+  inset-block: calc(var(--ds-size-4) / 2 - var(--ds-size-1)) calc(var(--ds-size-4) / 2 + var(--ds-size-1));
+}
+
+[data-size-scale='proposal'] .ds-tag {
+  --dsc-tag-padding: 0 var(--ds-size-3);
+}
+
+// A data: SVG cannot take the chip's colour, so the checkmark is cut out of the box as a hole.
+[data-size-scale='proposal'] .ds-chip > input[type='checkbox']:checked {
+  background-image: none;
+  mask-image: var(--kyv-checkbox-checkmark-light), linear-gradient(#000 0 0);
+  mask-size:
+    calc(var(--dsc-input-size--toggle) * 0.75) auto,
+    100% 100%;
+  // Offsets as in the checkbox rule above, scaled to the 0.75 share; change together.
+  mask-position:
+    calc(50% + var(--dsc-input-size--toggle) * 0.02) calc(50% + var(--dsc-input-size--toggle) * 0.0095),
+    center;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+}
+
+[data-size-scale='proposal'] .ds-badge {
+  --dsc-badge-padding: 0 var(--ds-size-2);
+}
+
+// line-height 1 keeps the sm badge round; the 1.3 line is taller than the badge.
+[data-size-scale='proposal'] .ds-badge[data-count]:not([data-count=''])::before {
+  line-height: 1;
+  font-weight: var(--ds-font-weight-medium);
+  font-size: var(--ds-font-size-3);
+}
+
+// One character: no padding, so min-width (the height) keeps it a circle.
+[data-size-scale='proposal']
+  .ds-badge:is(
+    [data-count='0'],
+    [data-count='1'],
+    [data-count='2'],
+    [data-count='3'],
+    [data-count='4'],
+    [data-count='5'],
+    [data-count='6'],
+    [data-count='7'],
+    [data-count='8'],
+    [data-count='9']
+  ) {
+  --dsc-badge-padding: 0;
+}
+
+[data-size-scale='proposal'] .ds-tooltip {
+  --dsc-tooltip-padding: var(--ds-size-1) var(--ds-size-4);
+  --dsc-tooltip-arrow-size: var(--ds-size-3);
+  font-size: var(--ds-body-sm-font-size);
+  // At least as tall as a Tag (size-8); one line stays centred, longer text keeps size-1.
+  min-height: var(--ds-size-8);
+  padding-block: max(var(--ds-size-1), calc((var(--ds-size-8) - 1lh) / 2));
+}
+
+// Below: spacings on the four lowest steps go one step up.
+// Styrbord's CSS modules are matched on [class*='_name_'] (Vite's dev naming): a renamed class stops the rule silently.
+
+// Designsystemet
+[data-size-scale='proposal'] .ds-alert {
+  --dsc-alert-spacing: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] .ds-avatar {
+  --dsc-avatar-padding: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] .ds-breadcrumbs {
+  --dsc-breadcrumbs-spacing: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] .ds-avatar-stack {
+  --dsc-avatar-stack-overlap: var(--ds-size-4);
+  --dsc-avatar-stack-suffix-gap: var(--ds-size-4);
+}
+
+[data-size-scale='proposal'] .ds-card {
+  --dsc-card-content-margin-block: var(--ds-size-4) 0;
+}
+
+[data-size-scale='proposal'] .ds-details {
+  --dsc-details-icon-gap: var(--ds-size-3);
+  --dsc-details-padding: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] .ds-dialog {
+  --dsc-dialog-icon-spacing: var(--ds-size-4);
+}
+
+[data-size-scale='proposal'] .ds-dropdown {
+  --dsc-dropdown-arrow-size: var(--ds-size-3);
+  --dsc-dropdown-item-padding: var(--ds-size-3) var(--ds-size-5);
+  --dsc-dropdown-padding: var(--ds-size-4) var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] .ds-field-affixes {
+  --dsc-field-affix-padding-inline: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] .ds-fieldset {
+  --dsc-fieldset-gap: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] .ds-file-upload > .ds-button {
+  margin-top: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] .ds-popover {
+  --dsc-popover-arrow-size: var(--ds-size-4);
+}
+
+[data-size-scale='proposal'] :is(.ds-skiplink, .ds-skip-link) {
+  --dsc-skiplink-padding: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] .ds-tabs {
+  --dsc-tabs-content-padding: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] .ds-error-summary :is(h1, h2, h3, h4, h5, h6) {
+  margin-bottom: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] :is(.ds-file-upload:not(:has(> svg))::before, .ds-file-upload > svg) {
+  margin-bottom: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] .ds-input {
+  --dsc-input-padding-block: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] .ds-list {
+  --dsc-list-margin-top: var(--ds-size-4);
+  --dsc-list-margin-top-nested: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] .ds-pagination {
+  --dsc-pagination-gap: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] :is(.ds-search, .ds-suggestion) {
+  --_ds-floating-arrow-size: var(--ds-size-3);
+  --dsc-suggestion-chip-gap: var(--ds-size-2);
+  --dsc-suggestion-clear-gap: var(--ds-size-3);
+  --dsc-suggestion-clear-padding: var(--ds-size-2);
+  --dsc-suggestion-list-gap: var(--ds-size-2);
+  --dsc-suggestion-list-offset: var(--ds-size-2);
+  --dsc-suggestion-list-padding: var(--ds-size-4) var(--ds-size-3);
+  --dsc-suggestion-option-gap: var(--ds-size-3);
+  --dsc-suggestion-option-padding: var(--ds-size-4);
+  --dsc-suggestion-search-icon-spacing: var(--ds-size-4);
+  --dsc-suggestion-chip-padding: 0 var(--ds-size-4);
+
+  &[data-multiple]:has(data) {
+    row-gap: var(--ds-size-2);
+  }
+}
+
+[data-size-scale='proposal'] .ds-table {
+  --dsc-table-padding: var(--ds-size-3) var(--ds-size-4);
+}
+
+[data-size-scale='proposal'] .ds-validation-message {
+  --dsc-validation-message-spacing: var(--ds-size-1);
+  font-size: var(--ds-body-sm-font-size);
+}
+
+// Styrbord
+[data-size-scale='proposal'] [class*='_compact_'] {
+  --dsc-details-icon-gap: var(--ds-size-2);
+
+  > :not(summary, u-summary) {
+    margin-top: var(--ds-size-3);
+  }
+}
+
+[data-size-scale='proposal'] [class*='_card_']:has([class*='_action_']) {
+  gap: var(--ds-size-3);
+
+  &[data-size='sm'] {
+    padding: var(--ds-size-5);
+  }
+
+  [class*='_header_'] {
+    gap: var(--ds-size-4);
+  }
+}
+
+[data-size-scale='proposal'] [class*='_pageHeading_'] {
+  gap: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] [class*='_panel_'] {
+  gap: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] [class*='_topRightButtonContainer_'] > div {
+  gap: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] [class*='_itemWrapper_'] {
+  gap: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] [class*='_slotDialogOverrides_'] {
+  > .ds-button:first-child {
+    top: var(--ds-size-4);
+    right: var(--ds-size-4);
+  }
+
+  [class*='_headerBlock_']:not([class*='_longContent_']) {
+    padding-bottom: var(--ds-size-4);
+  }
+}
+
+[data-size-scale='proposal'] [class*='_itemActions_'] {
+  padding: var(--ds-size-4);
+}
+
+// Styrbord's Popover override; a dropdown is a .ds-popover too and has its own.
+[data-size-scale='proposal'] .ds-popover:not(.ds-dropdown) {
+  padding-block: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] [class*='_table_'] {
+  tr :is(td, th):first-child {
+    padding-left: var(--ds-size-5);
+  }
+
+  // !important because Table.module.scss uses it here.
+  tr[data-unread] td:first-child {
+    padding-left: var(--ds-size-4) !important;
+  }
+
+  &[class*='_cell-padding-sm_'] tbody td {
+    padding-block: var(--ds-size-4);
+    padding-inline: var(--ds-size-5);
+  }
+
+  &[class*='_cell-padding-md_'] tbody td {
+    padding-block: var(--ds-size-5);
+  }
+}
+
+// role='toolbar': SaksbehandlingShell has a _toolbar_ class too.
+[data-size-scale='proposal'] [class*='_toolbar_'][role='toolbar'] {
+  gap: var(--ds-size-2);
+  padding: var(--ds-size-3);
+
+  [class*='_divider_'] {
+    margin-inline: var(--ds-size-3);
+  }
+
+  [class*='_undoRedoGroup_'] {
+    gap: var(--ds-size-2);
+  }
+}
+
+[data-size-scale='proposal'] [class*='_input_']:is(input) {
+  padding-block: var(--ds-size-2);
+}
+
+[data-size-scale='proposal'] [class*='_buttonGroup_'] {
+  gap: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] [class*='_fileInfoContainer_'] {
+  gap: var(--ds-size-2);
+  padding-inline: var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] [class*='_search_'] {
+  --search-clear-gap: var(--ds-size-3);
+  --search-icon-spacing: var(--ds-size-4);
+  --_kyv-search-clear-icon: var(--ds-icon-size);
+
+  &::after {
+    background: var(--ds-color-neutral-text-subtle);
+  }
+
+  // 0.75 is the button's scale in Search.module.css: change both together.
+  [class*='_clear_'] {
+    padding: calc((var(--search-clear-size) - var(--_kyv-search-clear-icon) / 0.75) / 2);
+    margin-inline-end: calc(
+      var(--search-icon-spacing) - (var(--search-clear-size) - var(--_kyv-search-clear-icon)) / 2
+    );
+  }
+}
+
+[data-size-scale='proposal'] [class*='_headerRow_'] {
+  gap: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] [class*='_mainLinkButton_'] {
+  gap: var(--ds-size-2);
+  padding: var(--ds-size-4) var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] [class*='_headerContainer_'] .ds-button[data-variant='tertiary'] {
+  --dsc-button-gap: var(--ds-size-2);
+  --dsc-button-padding: var(--ds-size-4) var(--ds-size-5);
+}
+
+[data-size-scale='proposal'] [class*='_dropdownButton_'] {
+  padding: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] [class*='_list_'] {
+  > [class*='_title_'] {
+    padding-block: var(--ds-size-4);
+  }
+
+  [class*='_valueText_'] {
+    padding-block: var(--ds-size-5);
+  }
+
+  [class*='_contentLabel_'] {
+    padding-top: var(--ds-size-5);
+  }
+
+  [class*='_contentArea_'] {
+    padding-block: var(--ds-size-2) var(--ds-size-5);
+  }
+
+  [class*='_error_'] {
+    padding-bottom: var(--ds-size-5);
+  }
+}
+
+[data-size-scale='proposal'] [class*='_editButton_'] {
+  gap: var(--ds-size-2);
+}
+
+// Same breakpoint as summary.module.css. Must come after the _valueText_ rule above.
+@media screen and (max-width: 640px) {
+  [data-size-scale='proposal'] [class*='_list_'] [class*='_valueText_'] {
+    padding-top: var(--ds-size-2);
+  }
+}
+
+[data-size-scale='proposal'] [class*='_counter_'].ds-validation-message {
+  padding-top: var(--ds-size-3);
+}
+
+[data-size-scale='proposal'] [class*='_with-icon_'] {
+  gap: var(--ds-size-2);
+}
+
+[data-size-scale='proposal'] [class*='_error_'].ds-validation-message {
+  padding-top: var(--ds-size-3);
+}
+
+// Select chevron. A data: SVG cannot read a token: the fill is --ds-color-neutral-text-default
+// (light and dark) from styrbord-tokens; change it if the token changes. !important beats Select.override.scss.
+@function kyv-select-chevron($direction, $fill) {
+  $path: 'M5.97 9.47a.75.75 0 0 1 1.06 0L12 14.44l4.97-4.97a.75.75 0 1 1 1.06 1.06l-5.5 5.5a.75.75 0 0 1-1.06 0l-5.5-5.5a.75.75 0 0 1 0-1.06';
+  @if $direction == up {
+    $path: 'M11.47 8.47a.75.75 0 0 1 1.06 0l5.5 5.5a.75.75 0 1 1-1.06 1.06L12 10.06l-4.97 4.97a.75.75 0 0 1-1.06-1.06z';
+  }
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath fill='%23#{$fill}' d='#{$path}'/%3E%3C/svg%3E");
+}
+
+@mixin kyv-select-chevron-colour($fill) {
+  background-image: kyv-select-chevron(down, $fill) !important;
+
+  &.select-open {
+    background-image: kyv-select-chevron(up, $fill) !important;
+  }
+}
+
+[data-size-scale='proposal'] .override.ds-input:is(select) {
+  --_kyv-select-icon-end: var(--ds-size-3);
+  --_kyv-select-icon: var(--ds-size-7);
+  background-size: var(--_kyv-select-icon) !important;
+  background-position: right var(--_kyv-select-icon-end) center;
+  padding-inline-end: calc(var(--_kyv-select-icon-end) + var(--_kyv-select-icon) + var(--ds-size-3));
+  @include kyv-select-chevron-colour('1e2c45');
+}
+
+// The scale and the colour scheme can each sit on <html> or on a wrapper.
+:is([data-size-scale='proposal'] [data-color-scheme='dark'], [data-color-scheme='dark'] [data-size-scale='proposal'])
+  .override.ds-input:is(select) {
+  @include kyv-select-chevron-colour('ebf3ff');
+}
+
+@media (prefers-color-scheme: dark) {
+  :is([data-size-scale='proposal'] [data-color-scheme='auto'], [data-color-scheme='auto'] [data-size-scale='proposal'])
+    .override.ds-input:is(select) {
+    @include kyv-select-chevron-colour('ebf3ff');
+  }
+}
+
+// Icon sizes itself in rem whatever the field's size, so it is set here.
+[data-size-scale='proposal'] .ds-field-affix > [class*='_container_'] {
+  --icon-size: var(--ds-icon-size);
+  --icon-font-size: var(--ds-icon-size);
+}
+
+[data-size-scale='proposal'] .ds-field-affix:has(> [class*='_container_']) {
+  --dsc-field-affix-padding-inline: var(--ds-size-4);
+}

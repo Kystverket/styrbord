@@ -71,8 +71,8 @@ $proposal-size-scale: (
     0: 0,
     1: 4,
     2: 8,
-    3: 12,
-    4: 16,
+    3: 10,
+    4: 14,
     5: 20,
     6: 24,
     7: 28,
@@ -113,9 +113,9 @@ $proposal-size-scale: (
   ),
   sm: (
     0: 0,
-    1: 1,
-    2: 2,
-    3: 4,
+    1: 2,
+    2: 4,
+    3: 6,
     4: 8,
     5: 12,
     6: 16,
@@ -156,3 +156,5 @@ $proposal-size-scale: (
 [data-size-scale='proposal'] [data-size='lg'] {
   @include proposal-size-tokens(lg);
 }
+
+@include meta.load-css('size-scale-components');

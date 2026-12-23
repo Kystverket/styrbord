@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
+  Alert,
   Avatar,
   AvatarStack,
   Badge,
@@ -8,12 +9,24 @@ import {
   Checkbox,
   ChipCheckbox,
   ChipRemovable,
+  ErrorSummary,
+  Field,
+  Fieldset,
   Heading,
   Icon,
+  Input,
+  Label,
+  NumberInput,
   Paragraph,
+  Radio,
+  Search,
+  Select,
   Switch,
+  Tabs,
   Tag,
+  TextArea,
   TextInput,
+  ToggleGroup,
 } from '~/main';
 import cat1 from '@assets/img/cats/Cat 1.jpg';
 import cat2 from '@assets/img/cats/Cat 2.jpg';
@@ -36,8 +49,10 @@ const scaleLabel: Record<Scale, string> = {
   proposal: 'Forslag',
 };
 
+const scales = ['current', 'proposal'] as const;
+
 const cellStyle: CSSProperties = {
-  padding: '0.25rem 0.75rem',
+  padding: '0.625rem 0.75rem',
   textAlign: 'right',
   fontVariantNumeric: 'tabular-nums',
   borderBottom: '1px solid var(--ds-color-neutral-border-subtle)',
@@ -49,8 +64,12 @@ const headerCellStyle: CSSProperties = {
   borderBottom: '1px solid var(--ds-color-neutral-border-default)',
 };
 
-/** Resolves `--ds-size-{token}` to px inside the given scale and mode. */
-function ResolvedSize({ token, mode, scale }: Readonly<{ token: number; mode: Mode; scale: Scale }>) {
+const groupStartStyle: CSSProperties = {
+  borderInlineStart: '1px solid var(--ds-color-neutral-border-default)',
+};
+
+/** Measures `--ds-size-{token}` in px inside the given scale and mode. */
+function useResolvedSize(token: number, mode: Mode, scale: Scale) {
   const probe = useRef<HTMLSpanElement>(null);
   const [px, setPx] = useState<string>('');
 
@@ -61,23 +80,44 @@ function ResolvedSize({ token, mode, scale }: Readonly<{ token: number; mode: Mo
     if (next !== px) setPx(next);
   });
 
+  const element = (
+    <span data-size-scale={scale} style={{ display: 'contents' }}>
+      <span
+        ref={probe}
+        data-size={mode}
+        aria-hidden
+        style={{ position: 'absolute', visibility: 'hidden', width: `var(--ds-size-${token})` }}
+      />
+    </span>
+  );
+
+  return [px, element] as const;
+}
+
+/** Proposal values that differ from today's are bold, so it needs both. */
+function ResolvedSize({
+  token,
+  mode,
+  scale,
+  groupStart,
+}: Readonly<{ token: number; mode: Mode; scale: Scale; groupStart: boolean }>) {
+  const [currentPx, currentProbe] = useResolvedSize(token, mode, 'current');
+  const [proposalPx, proposalProbe] = useResolvedSize(token, mode, 'proposal');
+  const px = scale === 'current' ? currentPx : proposalPx;
+  const changed = scale === 'proposal' && px !== '' && px !== currentPx;
   const onGrid = px !== '' && Number(px) % 4 === 0;
 
   return (
     <td
       style={{
         ...cellStyle,
+        ...(groupStart && groupStartStyle),
+        fontWeight: changed ? 700 : undefined,
         color: onGrid ? 'var(--ds-color-neutral-text-default)' : 'var(--ds-color-danger-text-subtle)',
       }}
     >
-      <span data-size-scale={scale} style={{ display: 'contents' }}>
-        <span
-          ref={probe}
-          data-size={mode}
-          aria-hidden
-          style={{ position: 'absolute', visibility: 'hidden', width: `var(--ds-size-${token})` }}
-        />
-      </span>
+      {currentProbe}
+      {proposalProbe}
       {px}
     </td>
   );
@@ -90,8 +130,8 @@ function ScaleTable() {
         Størrelsesskala: dagens og forslaget
       </Heading>
       <Paragraph>
-        Verdiene er px. Rødt betyr at verdien ikke er delelig med 4. I forslaget bruker large den felles 4 px-skalaen
-        direkte, mens medium ligger ett trinn ned og small to trinn ned.
+        Verdiene er px. Fet skrift betyr at forslaget endrer verdien. Rødt betyr at verdien ikke er delelig med 4. I
+        forslaget bruker large den felles 4 px-skalaen direkte, mens medium ligger ett trinn ned og small to trinn ned.
       </Paragraph>
       <table style={{ borderCollapse: 'collapse', width: 'max-content', position: 'relative' }}>
         <thead>
@@ -99,17 +139,17 @@ function ScaleTable() {
             <th style={{ ...headerCellStyle, textAlign: 'left' }} rowSpan={2}>
               Token
             </th>
-            {modes.map((mode) => (
-              <th key={mode} style={{ ...headerCellStyle, textAlign: 'center' }} colSpan={2}>
-                {mode}
+            {scales.map((scale) => (
+              <th key={scale} style={{ ...headerCellStyle, ...groupStartStyle, textAlign: 'center' }} colSpan={3}>
+                {scaleLabel[scale]}
               </th>
             ))}
           </tr>
           <tr>
-            {modes.map((mode) =>
-              (['current', 'proposal'] as const).map((scale) => (
-                <th key={`${mode}-${scale}`} style={headerCellStyle}>
-                  {scaleLabel[scale]}
+            {scales.map((scale) =>
+              modes.map((mode, i) => (
+                <th key={`${scale}-${mode}`} style={{ ...headerCellStyle, ...(i === 0 && groupStartStyle) }}>
+                  {mode}
                 </th>
               )),
             )}
@@ -119,9 +159,9 @@ function ScaleTable() {
           {tokens.map((token) => (
             <tr key={token}>
               <td style={{ ...cellStyle, textAlign: 'left', fontFamily: 'monospace' }}>--ds-size-{token}</td>
-              {modes.map((mode) =>
-                (['current', 'proposal'] as const).map((scale) => (
-                  <ResolvedSize key={`${mode}-${scale}`} token={token} mode={mode} scale={scale} />
+              {scales.map((scale) =>
+                modes.map((mode, i) => (
+                  <ResolvedSize key={`${scale}-${mode}`} token={token} mode={mode} scale={scale} groupStart={i === 0} />
                 )),
               )}
             </tr>
@@ -233,17 +273,138 @@ function ComponentsInMode({ mode }: Readonly<{ mode: Mode }>) {
       </div>
 
       <TextInput label="Navn" value="Ola Nordmann" readOnly />
+
+      {/* Neutral secondary: the proposed Styrbord default (draft PR), set here by hand. */}
+      <ToggleGroup defaultValue="innboks" aria-label="Mappe" data-color="neutral" variant="secondary">
+        <ToggleGroup.Item value="innboks">Innboks</ToggleGroup.Item>
+        <ToggleGroup.Item value="utkast">Utkast</ToggleGroup.Item>
+        <ToggleGroup.Item value="arkiv">Arkiv</ToggleGroup.Item>
+      </ToggleGroup>
+
+      <Tabs defaultValue="båter">
+        <Tabs.List>
+          <Tabs.Tab value="båter">
+            <Icon material="directions_boat" aria-hidden />
+            Båter
+          </Tabs.Tab>
+          <Tabs.Tab value="seilbåter">
+            <Icon material="sailing" aria-hidden />
+            Seilbåter
+          </Tabs.Tab>
+          <Tabs.Tab value="fyr">Fyr</Tabs.Tab>
+        </Tabs.List>
+      </Tabs>
     </div>
   );
 }
 
-function ComponentsSideBySide() {
+const kommuner = [
+  { value: 'bergen', label: 'Bergen' },
+  { value: 'oslo', label: 'Oslo' },
+  { value: 'tromso', label: 'Tromsø' },
+];
+
+function FormFieldsInMode({ mode }: Readonly<{ mode: Mode }>) {
+  const radioName = useId();
+  const [name, setName] = useState('Ola Nordmann');
+  const [email, setEmail] = useState('ola@');
+  const [length, setLength] = useState<number | undefined>(12);
+  const [kommune, setKommune] = useState('bergen');
+  const [description, setDescription] = useState('Båten ligger ved kai.');
+
+  return (
+    <div data-size={mode} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+      <Paragraph data-size="xs" style={{ fontFamily: 'monospace' }}>
+        data-size=&quot;{mode}&quot;
+      </Paragraph>
+
+      <TextInput label="Navn" description="Slik det står i passet" value={name} onChange={setName} />
+      <TextInput label="E-post" value={email} onChange={setEmail} error="Skriv en gyldig e-postadresse" />
+      <NumberInput label="Lengde" suffix="meter" value={length} onChange={setLength} />
+
+      {/* TextInput's prefix and suffix take text only, so icons need Field.Affixes directly. */}
+      <Field>
+        <Label>E-post med ikon før</Label>
+        <Field.Affixes>
+          <Field.Affix>
+            <Icon material="mail" />
+          </Field.Affix>
+          <Input defaultValue="ola@nordmann.no" />
+        </Field.Affixes>
+      </Field>
+      <Field>
+        <Label>Dato med ikon etter</Label>
+        <Field.Affixes>
+          <Input defaultValue="22.12.2026" />
+          <Field.Affix>
+            <Icon material="calendar_month" />
+          </Field.Affix>
+        </Field.Affixes>
+      </Field>
+      <Select label="Kommune" options={kommuner} value={kommune} onChange={setKommune} />
+      <TextArea label="Beskrivelse" value={description} onChange={setDescription} />
+
+      <Fieldset>
+        <Fieldset.Legend>Type fartøy</Fieldset.Legend>
+        <Radio name={radioName} label="Fritidsbåt" value="fritid" defaultChecked />
+        <Radio name={radioName} label="Næringsfartøy" value="naering" />
+      </Fieldset>
+
+      <Fieldset>
+        <Fieldset.Legend>Utstyr om bord</Fieldset.Legend>
+        <Checkbox label="Redningsvest" defaultChecked />
+        <Checkbox label="Brannslukker" />
+      </Fieldset>
+
+      <Search>
+        <Search.Input aria-label="Søk" defaultValue="Bergen" />
+        <Search.Clear />
+      </Search>
+    </div>
+  );
+}
+
+function FeedbackInMode({ mode }: Readonly<{ mode: Mode }>) {
+  return (
+    <div data-size={mode} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+      <Paragraph data-size="xs" style={{ fontFamily: 'monospace' }}>
+        data-size=&quot;{mode}&quot;
+      </Paragraph>
+
+      {/* Alert's data-size only reaches its text, so it is set here as well as on the wrapper. */}
+      <Alert data-size={mode} data-color="info" title="Søknaden er lagret" text="Du kan fortsette der du slapp." />
+      <Alert data-size={mode} data-color="success" text="Endringene er lagret." />
+      <Alert
+        data-size={mode}
+        data-color="warning"
+        title="Fristen nærmer seg"
+        text="Søknaden må sendes innen 1. februar."
+        onDismiss={() => {}}
+      />
+      <Alert data-size={mode} data-color="danger" text="Noe gikk galt. Prøv igjen senere." />
+
+      <ErrorSummary>
+        <ErrorSummary.Heading>For å sende søknaden må du rette opp dette:</ErrorSummary.Heading>
+        <ErrorSummary.List>
+          <ErrorSummary.Item>
+            <ErrorSummary.Link href="#">Skriv inn fullt navn</ErrorSummary.Link>
+          </ErrorSummary.Item>
+          <ErrorSummary.Item>
+            <ErrorSummary.Link href="#">Velg kommune</ErrorSummary.Link>
+          </ErrorSummary.Item>
+        </ErrorSummary.List>
+      </ErrorSummary>
+    </div>
+  );
+}
+
+function SideBySide({ Content }: Readonly<{ Content: (props: { mode: Mode }) => ReactNode }>) {
   return (
     <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
       {(['current', 'proposal'] as const).map((scale) => (
         <Column key={scale} scale={scale}>
           {modes.map((mode) => (
-            <ComponentsInMode key={mode} mode={mode} />
+            <Content key={mode} mode={mode} />
           ))}
         </Column>
       ))}
@@ -276,5 +437,15 @@ export const Skala: Story = {
 
 export const KomponenterSideOmSide: Story = {
   name: 'Komponenter side om side',
-  render: () => <ComponentsSideBySide />,
+  render: () => <SideBySide Content={ComponentsInMode} />,
+};
+
+export const SkjemafeltSideOmSide: Story = {
+  name: 'Skjemafelt side om side',
+  render: () => <SideBySide Content={FormFieldsInMode} />,
+};
+
+export const TilbakemeldingSideOmSide: Story = {
+  name: 'Tilbakemelding side om side',
+  render: () => <SideBySide Content={FeedbackInMode} />,
 };
