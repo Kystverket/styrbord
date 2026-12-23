@@ -68,7 +68,7 @@ export const FilePreviewerThumbnail = ({ file, index }: FilePreviewerThumbnailPr
           <IconButton
             variant="ghost"
             color="neutral"
-            size="sm"
+            size="md"
             className={classes.button}
             aria-label={t('openInNewTab')}
             onClick={(e) => {
@@ -81,7 +81,7 @@ export const FilePreviewerThumbnail = ({ file, index }: FilePreviewerThumbnailPr
           <IconButton
             variant="ghost"
             color="neutral"
-            size="sm"
+            size="md"
             className={classes.button}
             aria-label={t('download')}
             onClick={(e) => {

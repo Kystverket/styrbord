@@ -46,7 +46,7 @@
   overflow: hidden;
   background-color: var(--ds-color-neutral-surface-tinted);
 
-  & span {
+  & span:not(.buttonGroup *) {
     color: var(--ds-color-neutral-text-subtle);
   }
 }
@@ -60,6 +60,7 @@
 }
 
 .button {
+  --dsc-button-size: var(--ds-size-11);
   border-radius: var(--ds-border-radius-default);
   &:not(:hover):not(:active) {
     background-color: var(--ds-color-neutral-surface-default);
