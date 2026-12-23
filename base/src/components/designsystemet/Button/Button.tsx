@@ -37,6 +37,7 @@ export type ButtonProps = {
    * examples need translating through the table above. Use this list, not theirs.
    */
   variant?: 'filled' | 'subtle' | 'outline' | 'ghost' | 'dashed';
+  /** Ikonknapper lages med `IconButton` og er som oftest `ghost` og `neutral`. Se `docs/knapper.md`. */
   color?: DataColor;
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
