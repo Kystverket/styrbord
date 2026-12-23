@@ -65,8 +65,12 @@
   border-radius: var(--ds-border-radius-sm);
 }
 
+// Gives 1/1.5/1.5 px on sm/md/lg with the proposal's size-6 (16/20/24); recheck if size-6 changes.
 [data-size-scale='proposal'] .ds-input:is([type='checkbox'], [type='radio']) {
-  --dsc-input-border-width--toggle: calc(var(--ds-border-width-default) * 1.5);
+  --dsc-input-border-width--toggle: min(
+    var(--ds-size-6) / 8 - var(--ds-border-width-default),
+    var(--ds-border-width-default) * 1.5
+  );
 }
 
 [data-size-scale='proposal'] .ds-chip {
@@ -92,6 +96,15 @@
 
 [data-size-scale='proposal'] :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist) > :is([role='tab'], u-tab, button) {
   gap: var(--ds-size-3);
+}
+
+// Tab icon: the standard icon size, as in Designsystemet. Set on Icon's outer box, like Tabs.override.scss.
+[data-size-scale='proposal']
+  :is(.ds-tabs [role='tablist'], .ds-tabs u-tablist)
+  > :is([role='tab'], u-tab)
+  :has(> .material-symbols-outlined) {
+  --icon-size: var(--ds-icon-size);
+  --icon-font-size: var(--ds-icon-size);
 }
 
 // The ± size-1 matches the text's lift (padding-bottom in Tabs.override.scss); change both together.
