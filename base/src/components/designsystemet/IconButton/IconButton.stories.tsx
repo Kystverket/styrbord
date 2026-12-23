@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { IconButton } from './IconButton';
 import StyrbordDecorator from '../../../../storybook/styrbordDecorator';
-import { Icon } from '~/main';
+import { Icon, Surface } from '~/main';
 
 const meta = {
   title: 'Komponenter/Handlinger/IconButton',
@@ -64,4 +64,36 @@ export const WithTooltip: Story = {
     tooltip: 'Lagre',
     children: <Icon material="file_save" />,
   },
+};
+
+export const Neutral: Story = {
+  name: 'Nøytrale ikonknapper',
+  args: {
+    'aria-label': 'Lukk panel',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Ikonknapper er som oftest `ghost` og nøytrale. Lukkeknappen har et `aria-label` som sier hva som ' +
+          'lukkes. På en farget flate kan ikonknappen følge flatens fargeskala, slik krysset i `Alert` gjør.',
+      },
+    },
+  },
+  render: () => (
+    <Surface horizontal gap={2} align="center">
+      <IconButton variant="ghost" data-color="neutral" aria-label="Lukk panel">
+        <Icon material="close" />
+      </IconButton>
+      <IconButton variant="ghost" data-color="neutral" aria-label="Flere valg">
+        <Icon material="more_vert" />
+      </IconButton>
+      <IconButton variant="outline" data-color="neutral" aria-label="Rediger">
+        <Icon material="edit" />
+      </IconButton>
+      <IconButton variant="outline" data-color="neutral" aria-label="Last ned">
+        <Icon material="download" />
+      </IconButton>
+    </Surface>
+  ),
 };
