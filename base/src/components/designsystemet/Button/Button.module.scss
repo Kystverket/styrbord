@@ -25,6 +25,11 @@
     --icon-size: var(--kyv-icon-only-size, var(--ds-font-size-6));
     --icon-font-size: var(--kyv-icon-only-size, var(--ds-font-size-6));
   }
+
+  // Icon-only on a light surface: filled (data-variant="primary" without .subtle) keeps 400.
+  &:not(:has(.textContent)):not([data-variant='primary']:not(.subtle)) :global(.material-symbols-outlined) {
+    font-weight: 300;
+  }
 }
 
 .textContent {
