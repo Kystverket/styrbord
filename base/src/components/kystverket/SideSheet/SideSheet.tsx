@@ -1,5 +1,5 @@
 import { forwardRef, useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
-import { Surface, Button, Heading, PHONE_SIZE_BREAKPOINT, Tooltip, useMediaQuery } from '~/main';
+import { Surface, IconButton, Heading, PHONE_SIZE_BREAKPOINT, Tooltip, useMediaQuery } from '~/main';
 import { useTranslation } from '~/translations';
 import Icon from '~/components/kystverket/Icon/icon';
 import { useBodyScrollLock } from '~/hooks/useBodyScrollLock';
@@ -320,16 +320,15 @@ const SideSheetRoot = forwardRef<HTMLElement, SideSheetProps>(function SideSheet
             <div className={classes.headerRow}>
               {showBackButton && (
                 <Tooltip content={t('sideSheet.back')} placement="bottom">
-                  <Button
+                  <IconButton
                     variant="ghost"
                     color="neutral"
                     size="sm"
-                    icon
                     onClick={onBack}
                     aria-label={t('sideSheet.back')}
                   >
-                    <Icon material="arrow_back" size="md" />
-                  </Button>
+                    <Icon material="arrow_back" />
+                  </IconButton>
                 </Tooltip>
               )}
 
@@ -344,32 +343,30 @@ const SideSheetRoot = forwardRef<HTMLElement, SideSheetProps>(function SideSheet
 
                 {pinnable && !isPhone && (
                   <Tooltip content={isPinned ? t('sideSheet.unpin') : t('sideSheet.pin')} placement="bottom">
-                    <Button
+                    <IconButton
                       variant="ghost"
                       color="neutral"
                       size="sm"
-                      icon
                       onClick={handlePinToggle}
                       aria-label={isPinned ? t('sideSheet.unpin') : t('sideSheet.pin')}
                       aria-pressed={isPinned}
                     >
-                      <Icon material={getPinIcon()} size="md" />
-                    </Button>
+                      <Icon material={getPinIcon()} />
+                    </IconButton>
                   </Tooltip>
                 )}
 
                 {showCloseButton && (
                   <Tooltip content={t('sideSheet.close')} placement="bottom">
-                    <Button
+                    <IconButton
                       variant="ghost"
                       color="neutral"
                       size="sm"
-                      icon
                       onClick={onClose}
                       aria-label={t('sideSheet.close')}
                     >
-                      <Icon material="close" size="md" />
-                    </Button>
+                      <Icon material="close" />
+                    </IconButton>
                   </Tooltip>
                 )}
               </div>
