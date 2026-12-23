@@ -48,7 +48,7 @@
   margin-block-start: var(--ds-size-4);
 }
 
-// 0.633 is the checkmark's share of the box; the chip checkmark below uses it too.
+// 0.633 is the checkmark's share of the box; the offsets below depend on it.
 [data-size-scale='proposal'] .ds-input[type='checkbox']:checked:not([role='switch']):not(.ds-chip > input) {
   background-size: calc(var(--dsc-input-size--toggle) * 0.633) auto;
   // The drawing is off-centre in its viewBox (Checkbox.override.scss); this centres the drawing itself.
@@ -61,19 +61,18 @@
   border-radius: var(--ds-border-radius-default);
 }
 
+[data-size-scale='proposal'] .ds-chip > .ds-input[type='checkbox'] {
+  border-radius: var(--ds-border-radius-sm);
+}
+
 [data-size-scale='proposal'] .ds-input:is([type='checkbox'], [type='radio']) {
   --dsc-input-border-width--toggle: calc(var(--ds-border-width-default) * 1.5);
 }
 
-// Chip box: size-5, but size-6 on sm. Matches the nearest data-size='sm', so a md chip inside sm gets it too.
 [data-size-scale='proposal'] .ds-chip {
   --dsc-chip-input-size: var(--ds-size-5);
   --dsc-chip-spacing: var(--ds-size-3);
   --dsc-chip-padding-inline: var(--ds-size-4);
-}
-
-[data-size-scale='proposal'] :is([data-size='sm'] .ds-chip, .ds-chip[data-size='sm']) {
-  --dsc-chip-input-size: var(--ds-size-6);
 }
 
 // Removable chips are left out: the space after the text holds the remove icon.
@@ -109,9 +108,12 @@
   background-image: none;
   mask-image: var(--kyv-checkbox-checkmark-light), linear-gradient(#000 0 0);
   mask-size:
-    calc(var(--dsc-input-size--toggle) * 0.633) auto,
+    calc(var(--dsc-input-size--toggle) * 0.75) auto,
     100% 100%;
-  mask-position: center;
+  // Offsets as in the checkbox rule above, scaled to the 0.75 share; change together.
+  mask-position:
+    calc(50% + var(--dsc-input-size--toggle) * 0.02) calc(50% + var(--dsc-input-size--toggle) * 0.0095),
+    center;
   mask-repeat: no-repeat;
   mask-composite: exclude;
 }
