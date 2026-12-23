@@ -1,6 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
+  Alert,
   Avatar,
   AvatarStack,
   Badge,
@@ -8,6 +9,7 @@ import {
   Checkbox,
   ChipCheckbox,
   ChipRemovable,
+  ErrorSummary,
   Field,
   Fieldset,
   Heading,
@@ -362,6 +364,40 @@ function FormFieldsInMode({ mode }: Readonly<{ mode: Mode }>) {
   );
 }
 
+function FeedbackInMode({ mode }: Readonly<{ mode: Mode }>) {
+  return (
+    <div data-size={mode} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+      <Paragraph data-size="xs" style={{ fontFamily: 'monospace' }}>
+        data-size=&quot;{mode}&quot;
+      </Paragraph>
+
+      {/* Alert's data-size only reaches its text, so it is set here as well as on the wrapper. */}
+      <Alert data-size={mode} data-color="info" title="Søknaden er lagret" text="Du kan fortsette der du slapp." />
+      <Alert data-size={mode} data-color="success" text="Endringene er lagret." />
+      <Alert
+        data-size={mode}
+        data-color="warning"
+        title="Fristen nærmer seg"
+        text="Søknaden må sendes innen 1. februar."
+        onDismiss={() => {}}
+      />
+      <Alert data-size={mode} data-color="danger" text="Noe gikk galt. Prøv igjen senere." />
+
+      <ErrorSummary>
+        <ErrorSummary.Heading>For å sende søknaden må du rette opp dette:</ErrorSummary.Heading>
+        <ErrorSummary.List>
+          <ErrorSummary.Item>
+            <ErrorSummary.Link href="#">Skriv inn fullt navn</ErrorSummary.Link>
+          </ErrorSummary.Item>
+          <ErrorSummary.Item>
+            <ErrorSummary.Link href="#">Velg kommune</ErrorSummary.Link>
+          </ErrorSummary.Item>
+        </ErrorSummary.List>
+      </ErrorSummary>
+    </div>
+  );
+}
+
 function SideBySide({ Content }: Readonly<{ Content: (props: { mode: Mode }) => ReactNode }>) {
   return (
     <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
@@ -407,4 +443,9 @@ export const KomponenterSideOmSide: Story = {
 export const SkjemafeltSideOmSide: Story = {
   name: 'Skjemafelt side om side',
   render: () => <SideBySide Content={FormFieldsInMode} />,
+};
+
+export const TilbakemeldingSideOmSide: Story = {
+  name: 'Tilbakemelding side om side',
+  render: () => <SideBySide Content={FeedbackInMode} />,
 };
